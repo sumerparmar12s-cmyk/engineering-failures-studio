@@ -112,3 +112,12 @@ Script formula:
 7. Stakes now: real heat-map style overlay, arrows of heat rising, "2027 could become the hottest year" big number.
 Motion: slow continuous drift on a satellite globe, elements glide in with motion trails; lines DRAW progressively; soft glow on every overlay.
 SFX: whoosh on each new element, soft wind bed under the trade winds, rain/thunder when clouds pop, tick per thermometer, projector rattle for history, riser before the big number.
+
+## Reference 6: Why the 13 colonies united (ref8, 168 s)  <- user: "make THIS type, about the USA"
+- Satellite base map (crisp) with FLAT bold territory fills (light blue colonies, red Britain), thin dark outlines, serif labels.
+- PERSONIFIED COUNTRIES: country shapes get googly eyes, mouths and cartoon arms/hands holding props (torch, letter, tea);
+  many small eyes on the colonies; characters talk (voiced lines) and react (eye rolls, angry eyebrows).
+- Document props (parchment "Sugar Act 1764", "Stamp Act 1765"), lists with TAXED stamps, quick cutaways to illustrated scenes.
+- Hook: a provocative question ("Why did these 13 colonies unite...?"). Rule from user: NEVER reuse the same hook template;
+  vary hook style every video (shock fact, question, paradox, "just imagine", cold open on the climax, etc.).
+- Length for this user: 70-75 s.
