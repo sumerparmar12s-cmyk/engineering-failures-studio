@@ -49,7 +49,9 @@ def pill(img, xy, txt, bg, fg=(255, 255, 255), size=42, sc=1.0):
     def mk():
         f = F('SemiBold', size); tw = ImageDraw.Draw(Image.new('RGBA', (4, 4))).textlength(txt, font=f)
         im = Image.new('RGBA', (int(tw + 46), int(size * 1.6)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 10, fill=bg + (240,)); d.text((im.width / 2, im.height / 2), txt, font=f, fill=fg, anchor='mm'); return TO.sticker(im, ow=3)
+        im = Image.new('RGBA', (int(tw + 64), int(size * 1.6)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 12, fill=(18, 20, 26, 245)); d.rounded_rectangle([0, 0, 14, im.height - 1], 6, fill=bg + (255,))
+        d.text((im.width / 2 + 7, im.height / 2), txt, font=f, fill=(255, 255, 255), anchor='mm'); return TO.sticker(im, ow=3)
     im = art(('pill', txt, bg, fg, size), mk); x = min(max(xy[0], im.width * sc / 2 + 24), W - im.width * sc / 2 - 24); y = min(max(xy[1], 150), 1690)
     for (ax, ay, aw, ah) in SLOTS:
         if abs(x - ax) < (aw + im.width * sc) / 2 and abs(y - ay) < (ah + im.height * sc) / 2 + 6: y = ay + (ah + im.height * sc) / 2 + 10
@@ -132,7 +134,7 @@ def subtitle(img, t):
     for g in GROUPS:
         if g[0]['s'] - 0.05 <= t < g[-1]['e'] + 0.15:
             txt = ' '.join(x['w'] for x in g); f = F('SemiBold', 44); tw = ImageDraw.Draw(Image.new('RGBA', (4, 4))).textlength(txt, font=f)
-            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.rounded_rectangle([W / 2 - tw / 2 - 26, 1765, W / 2 + tw / 2 + 26, 1838], 18, fill=(0, 0, 0, 110))
+            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.rounded_rectangle([W / 2 - tw / 2 - 26, 1765, W / 2 + tw / 2 + 26, 1838], 18, fill=(12, 14, 20, 215))
             d.text((W / 2, 1801), txt, font=f, fill=(255, 255, 255, 255), anchor='mm'); img.alpha_composite(lay); break
 def blink(t, seed): return 1.0 if ((t * 0.7 + seed * 0.37) % 3.1) < 0.12 else 0.0
 # ---------------- frame ----------------
