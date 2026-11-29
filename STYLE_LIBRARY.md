@@ -125,3 +125,5 @@ SFX: whoosh on each new element, soft wind bed under the trade winds, rain/thund
 ## Rules added (War of 1812 reel)
 - Never a round globe for country maps: use a flat map tilted in 3D (flat3d.py), countries filled with their era-correct flags.
 - Text must contrast with whatever is under it: labels are dark boxes + white text + thin colour strip; subtitles on a dark box (alpha ~215). Never red text/box on a red flag.
+- Captions: big bold white words (black stroke), spoken word in yellow, 3 words max; placed in the safe zone y~890-1420 (never bottom, FB UI hides it); one fixed y per caption line chosen in a pre-pass so it never covers characters, bubbles, labels or titles.
+- Labels: bright yellow box, bold black text.

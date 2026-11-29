@@ -42,26 +42,30 @@ def paste(img, im, cx, cy, sc=1.0, rot=0, anchor='c'):
     cx = min(max(cx, i.width / 2 + 16), W - i.width / 2 - 16)
     y = cy - i.height / 2 if anchor == 'c' else cy - i.height
     y = min(max(y, 110), H - 200 - i.height)
+    OCC.append((cx, y + i.height / 2, i.width, i.height))
     img.alpha_composite(i, (int(cx - i.width / 2), int(y)))
-SLOTS = []
+SLOTS = []; OCC = []; DRY = [False]
 def pill(img, xy, txt, bg, fg=(255, 255, 255), size=42, sc=1.0):
     if sc <= 0.02: return
     def mk():
-        f = F('SemiBold', size); tw = ImageDraw.Draw(Image.new('RGBA', (4, 4))).textlength(txt, font=f)
+        f = F('Bold', size); tw = ImageDraw.Draw(Image.new('RGBA', (4, 4))).textlength(txt, font=f)
         im = Image.new('RGBA', (int(tw + 46), int(size * 1.6)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         im = Image.new('RGBA', (int(tw + 64), int(size * 1.6)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 12, fill=(18, 20, 26, 245)); d.rounded_rectangle([0, 0, 14, im.height - 1], 6, fill=bg + (255,))
-        d.text((im.width / 2 + 7, im.height / 2), txt, font=f, fill=(255, 255, 255), anchor='mm'); return TO.sticker(im, ow=3)
+        d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 12, fill=(255, 214, 0, 255)); d.rounded_rectangle([0, 0, 14, im.height - 1], 6, fill=bg + (255,))
+        d.text((im.width / 2 + 7, im.height / 2), txt, font=f, fill=(10, 10, 12), anchor='mm'); return TO.sticker(im, ow=4)
     im = art(('pill', txt, bg, fg, size), mk); x = min(max(xy[0], im.width * sc / 2 + 24), W - im.width * sc / 2 - 24); y = min(max(xy[1], 150), 1690)
-    for (ax, ay, aw, ah) in SLOTS:
-        if abs(x - ax) < (aw + im.width * sc) / 2 and abs(y - ay) < (ah + im.height * sc) / 2 + 6: y = ay + (ah + im.height * sc) / 2 + 10
-    SLOTS.append((x, y, im.width * sc, im.height * sc)); paste(img, im, x, y, sc)
+    y = min(y, 1420)
+    for _ in range(6):
+        hit = [(ax, ay, aw, ah) for (ax, ay, aw, ah) in SLOTS + OCC if abs(x - ax) < (aw + im.width * sc) / 2 and abs(y - ay) < (ah + im.height * sc) / 2 + 6]
+        if not hit: break
+        ax, ay, aw, ah = hit[0]; y = ay + (ah + im.height * sc) / 2 + 12 if ay + (ah + im.height * sc) / 2 + 12 < 1420 else ay - (ah + im.height * sc) / 2 - 12
+    SLOTS.append((x, y, im.width * sc, im.height * sc)); paste(img, im, x, y, sc); OCC.pop()
 def title(img, txt, t, t0, t1=None, size=92, y=240, col=(255, 255, 255)):
     a = eout((t - t0) / 0.25) * (1 if t1 is None else clamp((t1 - t) / 0.25))
     if a <= 0.01: return
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); fo = F('play', size)
     d.text((W // 2 + 3, y + 5), txt, font=fo, fill=(0, 0, 0, int(200 * a)), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0, int(150 * a))); lay = lay.filter(ImageFilter.GaussianBlur(6))
-    ImageDraw.Draw(lay).text((W // 2, y), txt, font=fo, fill=col + (int(255 * a),), anchor='mm'); img.alpha_composite(lay)
+    ImageDraw.Draw(lay).text((W // 2, y), txt, font=fo, fill=col + (int(255 * a),), anchor='mm'); img.alpha_composite(lay); OCC.append((W // 2, y, ImageDraw.Draw(lay).textlength(txt, font=fo) + 40, size * 1.3))
 def stamp(img, txt, t, t0, col=(205, 30, 40), y=900, size=110, rot=-7):
     if t < t0: return
     p = eout((t - t0) / 0.14); sc = 1.8 - 0.8 * p; f = F('oswald', int(size * sc)); tw = ImageDraw.Draw(Image.new('RGBA', (4, 4))).textlength(txt, font=f)
@@ -128,19 +132,46 @@ def talking(t, voice):
 GROUPS, cur = [], []
 for w in WORDS:
     cur.append(w)
-    if len(cur) == 4 or w['w'][-1] in '.?:!,': GROUPS.append(cur); cur = []
+    if len(cur) == 3 or w['w'][-1] in '.?:!,': GROUPS.append(cur); cur = []
 if cur: GROUPS.append(cur)
+CAPF = lambda: F('ExtraBold', 66)
+def cap_words(g): return [x['w'] for x in g]
+def cap_size(g):
+    f = CAPF(); d = ImageDraw.Draw(Image.new('RGBA', (4, 4))); return d.textlength(' '.join(cap_words(g)), font=f) + 40, 100
+CANDS = [1330, 1220, 1110, 1420, 1000, 890]
+def place_captions():
+    """one fixed y per caption line, chosen so it never covers characters, bubbles, labels or titles at any moment it is on screen"""
+    path = f'{R}/work/capy.json'
+    if os.path.exists(path): return {int(k): v for k, v in json.load(open(path)).items()}
+    DRY[0] = True; out = {}
+    for gi, g in enumerate(GROUPS):
+        a, b = g[0]['s'] - 0.05, g[-1]['e'] + 0.15; occ = []
+        for tt in np.linspace(a, b - 0.01, 5): occ += frame(float(tt))
+        w, h = cap_size(g); best = None
+        for y in CANDS:
+            ov = sum(max(0, min(W / 2 + w / 2, ax + aw / 2) - max(W / 2 - w / 2, ax - aw / 2)) * max(0, min(y + h / 2, ay + ah / 2) - max(y - h / 2, ay - ah / 2)) for ax, ay, aw, ah in occ)
+            if best is None or ov < best[0] - 1: best = (ov, y)
+            if ov == 0: break
+        out[gi] = best[1]
+    DRY[0] = False; json.dump(out, open(path, 'w')); return out
+CAPY = None
 def subtitle(img, t):
-    for g in GROUPS:
+    global CAPY
+    if CAPY is None: CAPY = place_captions()
+    for gi, g in enumerate(GROUPS):
         if g[0]['s'] - 0.05 <= t < g[-1]['e'] + 0.15:
-            txt = ' '.join(x['w'] for x in g); f = F('SemiBold', 44); tw = ImageDraw.Draw(Image.new('RGBA', (4, 4))).textlength(txt, font=f)
-            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.rounded_rectangle([W / 2 - tw / 2 - 26, 1765, W / 2 + tw / 2 + 26, 1838], 18, fill=(12, 14, 20, 215))
-            d.text((W / 2, 1801), txt, font=f, fill=(255, 255, 255, 255), anchor='mm'); img.alpha_composite(lay); break
+            f = CAPF(); ws = cap_words(g); d0 = ImageDraw.Draw(Image.new('RGBA', (4, 4))); sp = d0.textlength(' ', font=f)
+            wl = [d0.textlength(w, font=f) for w in ws]; tot = sum(wl) + sp * (len(ws) - 1); x = W / 2 - tot / 2; y = CAPY[gi]
+            pin = eout((t - g[0]['s'] + 0.05) / 0.12); lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            for w, wd, wo in zip(ws, wl, g):
+                on = wo['s'] - 0.02 <= t < wo['e'] + 0.05
+                d.text((x, y), w, font=f, fill=(255, 214, 0, 255) if on else (255, 255, 255, 255), anchor='lm', stroke_width=8, stroke_fill=(0, 0, 0, 255)); x += wd + sp
+            img.alpha_composite(lay); break
 def blink(t, seed): return 1.0 if ((t * 0.7 + seed * 0.37) % 3.1) < 0.12 else 0.0
 # ---------------- frame ----------------
 def frame(t):
-    SLOTS.clear(); cam = cam_at(t)
-    img = FL.render(cam, TEX, W, H).convert('RGBA')
+    SLOTS.clear(); OCC.clear(); cam = cam_at(t)
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 255)) if DRY[0] else FL.render(cam, TEX, W, H).convert('RGBA')
     night = 0.0
     if T('bombard') - 0.4 <= t < T('dawn') + 0.6: night = clamp((t - T('bombard') + 0.4) / 0.4) * clamp((T('dawn') + 0.6 - t) / 0.8)
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -148,8 +179,8 @@ def frame(t):
     far = cam.dist > 70
     # ---- personified faces (wide shots) ----
     def char(geom_anchor, sz, expr, look, seed, col, arms=()):
-        x, y = P(cam, *geom_anchor); CH.face(c, x, y, sz, expr, look, blink(t, seed))
-        for (dx0, dy0, dx1, dy1, kind) in arms: CH.arm(c, x + dx0, y + dy0, x + dx1, y + dy1, sz * 0.9, col, kind)
+        x, y = P(cam, *geom_anchor); CH.face(c, x, y, sz, expr, look, blink(t, seed)); OCC.append((x, y + sz * 0.3, sz * 5.2, sz * 3.6))
+        for (dx0, dy0, dx1, dy1, kind) in arms: CH.arm(c, x + dx0, y + dy0, x + dx1, y + dy1, sz * 0.9, col, kind); OCC.append((x + (dx0 + dx1) / 2, y + (dy0 + dy1) / 2, abs(dx1 - dx0) + sz * 2.5, abs(dy1 - dy0) + sz * 2.5))
         return x, y
     UKS = []
     if far and t >= T('1812') - 0.2:
@@ -272,6 +303,7 @@ def frame(t):
         if t >= T('America', 2) - 0.1: paste(img, art('b_us2', lambda: CH.bubble('We won!', 54)), x + 60, y - 200, pop(t, T('America', 2) - 0.1))
         if t >= T('Canada', 3) - 0.1: x2, y2 = P(cam, -98, 56.5); paste(img, art('b_ca2', lambda: CH.bubble('No, WE won!', 54, tail='right')), x2 + 20, y2 - 190, pop(t, T('Canada', 3) - 0.1))
         if t >= T('Sorry') - 0.1: x3, y3 = W - 230, 1330; paste(img, art('b_br2', lambda: CH.bubble('Sorry,\nwhat war?', 50, tail='right')), x3 - 60, y3 - 300, pop(t, T('Sorry') - 0.1))
+    if DRY[0]: return list(SLOTS + OCC)
     subtitle(img, t)
     d = ImageDraw.Draw(img); d.rectangle([0, H - 9, int(W * t / END), H], fill=(220, 40, 50, 255))
     return img.convert('RGB')
