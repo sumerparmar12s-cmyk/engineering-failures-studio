@@ -121,3 +121,7 @@ SFX: whoosh on each new element, soft wind bed under the trade winds, rain/thund
 - Hook: a provocative question ("Why did these 13 colonies unite...?"). Rule from user: NEVER reuse the same hook template;
   vary hook style every video (shock fact, question, paradox, "just imagine", cold open on the climax, etc.).
 - Length for this user: 70-75 s.
+
+## Rules added (War of 1812 reel)
+- Never a round globe for country maps: use a flat map tilted in 3D (flat3d.py), countries filled with their era-correct flags.
+- Text must contrast with whatever is under it: labels are dark boxes + white text + thin colour strip; subtitles on a dark box (alpha ~215). Never red text/box on a red flag.
