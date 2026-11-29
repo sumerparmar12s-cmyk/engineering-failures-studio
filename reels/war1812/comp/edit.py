@@ -5,9 +5,9 @@ import numpy as np, cairo
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from shapely.geometry import shape, box
 from shapely.ops import unary_union
-import earth as E, fx as X, toons as TO, chars as CH
-from earth import Camera as Cm
-R = E.R; W, H, FPS = 1080, 1920, 30
+import flat3d as FL, fx as X, toons as TO, chars as CH
+Cm = FL.Camera
+R = FL.R; W, H, FPS = 1080, 1920, 30
 WORDS = json.load(open(f'{R}/vo/vo.mp3.words.json')); SEGS = json.load(open(f'{R}/work/segments.json')); END = round(WORDS[-1]['e'] + 1.6, 2)
 FONTS = '/home/user/engineering-failures-studio/.toolchain/fonts'
 def F(name, size):
@@ -74,7 +74,10 @@ WEST = ['Missouri', 'Arkansas', 'Iowa', 'Minnesota', 'Oklahoma', 'Kansas', 'Nebr
 USA = unary_union([ST[n] for n in EAST if n in ST]).buffer(0); USW = unary_union([ST[n] for n in WEST if n in ST]).buffer(0)
 LAKES = unary_union([shape(f['geometry']) for f in json.load(open(f'{R}/work/lakes50.geojson'))['features'] if shape(f['geometry']).area > 0.3]).buffer(0)
 USA = USA.difference(LAKES); USW = USW.difference(LAKES)
-CAN = C50['Canada'].intersection(box(-141, 41, -52, 62)).difference(LAKES); UK = C50['United Kingdom']
+CAN = C50['Canada'].intersection(box(-141, 41, -52, 72)).difference(LAKES); UK = C50['United Kingdom']
+US_ALL = unary_union([USA, USW]).buffer(0)
+TEX = f'{R}/work/flat_tex.npy'
+FL.build([(US_ALL, FL.flag_us15, (-98, 25, -67, 49.5)), (CAN, FL.flag_union, (-100, 41, -52, 64))], TEX, LAKES.intersection(box(-130, 4, -44, 72)))
 BLUE, LBLUE, RED = (0.22, 0.44, 0.92), (0.55, 0.7, 0.98), (0.86, 0.16, 0.2)
 PL = {'Washington': (-77.04, 38.9), 'York': (-79.38, 43.65), 'Detroit': (-83.05, 42.33), 'Baltimore': (-76.58, 39.26), 'New Orleans': (-90.07, 29.95)}
 def poly(c, cam, g, fill, alpha=0.82, lw=3.0, tol=0.02):
@@ -99,13 +102,15 @@ def uk_sticker(expr, look, bl, sc=300):
     CH.face(cc, (-1.8 + 8.6) * k * 0.6 + 20, (61 - 53.2) * k + 20, sc * 0.085, expr, look, bl)
     return TO.sticker(TO._pil(su), ow=6)
 # ---------------- camera ----------------
-KEYS = [(0, Cm(-77.0, 38.9, 900, 10, 0)), (T('fire') + 0.3, Cm(-77.0, 38.9, 1000, 10, 0)), (T('rewind') + 0.6, Cm(-74, 44, 8500, 6, 0)),
-        (T('Britain') + 0.6, Cm(-77, 45, 7200, 7, 0)), (T('ships') + 0.3, Cm(-77, 45, 7000, 7, 0)), (T('taking') - 0.2, Cm(-77, 45, 6500, 8, 0)), (T('here') + 0.3, Cm(-77, 45, 6300, 8, 0)),
-        (T('Thomas') - 0.1, Cm(-78, 44, 6000, 8, 0)), (T('first') - 0.2, Cm(-82, 42.6, 1600, 10, 0)), (T('Detroit') + 0.4, Cm(-81.5, 42.8, 1700, 10, 0)), (T('Then', 2) - 0.1, Cm(-79.4, 43.4, 1300, 10, 0)),
-        (T('Toronto') + 0.4, Cm(-79.4, 43.4, 1400, 10, 0)), (T('You') - 0.2, Cm(-77, 45, 7200, 7, 0)), (T('yours') + 0.3, Cm(-77, 45, 7000, 7, 0)),
-        (T('August') - 0.1, Cm(-77.0, 38.9, 1100, 10, 0)), (T('torch') + 0.6, Cm(-77.0, 38.9, 950, 10, 0)), (T('Weeks') - 0.2, Cm(-76.6, 39.2, 950, 10, 0)),
-        (T('Francis') - 0.1, Cm(-76.6, 39.2, 1000, 10, 0)), (T('Then', 3) - 0.2, Cm(-77, 45, 7000, 7, 0)), (T('But') - 0.2, Cm(-90, 30.5, 1700, 10, 0)),
-        (T('anyway') + 0.6, Cm(-90, 30.8, 1800, 10, 0)), (T('So') - 0.2, Cm(-77, 45, 7200, 7, 0)), (END, Cm(-77, 45, 7000, 7, 0))]
+WIDE, WIDE2 = Cm(-80, 41.5, 118, 32), Cm(-80, 42, 112, 30)
+DC0, DC1 = Cm(-77.2, 38.4, 30, 40), Cm(-77.2, 38.5, 34, 36)
+KEYS = [(0, DC0), (T('fire') + 0.3, DC1), (T('rewind') + 0.6, WIDE),
+        (T('Britain') + 0.6, WIDE2), (T('ships') + 0.3, WIDE), (T('taking') - 0.2, Cm(-79, 44, 100, 40)), (T('here') + 0.3, Cm(-79, 44.5, 96, 40)),
+        (T('Thomas') - 0.1, Cm(-80, 43, 105, 38)), (T('first') - 0.2, Cm(-81.8, 41.8, 36, 42)), (T('Detroit') + 0.4, Cm(-81.2, 42, 38, 40)), (T('Then', 2) - 0.1, Cm(-79.4, 42.6, 32, 42)),
+        (T('Toronto') + 0.4, Cm(-79.4, 42.7, 34, 40)), (T('You') - 0.2, WIDE), (T('yours') + 0.3, WIDE2),
+        (T('August') - 0.1, Cm(-77.2, 38.4, 34, 40)), (T('torch') + 0.6, DC0), (T('Weeks') - 0.2, Cm(-76.7, 38.6, 30, 40)),
+        (T('Francis') - 0.1, Cm(-76.7, 38.7, 32, 38)), (T('Then', 3) - 0.2, WIDE), (T('But') - 0.2, Cm(-89.8, 30.0, 36, 40)),
+        (T('anyway') + 0.6, Cm(-89.8, 30.3, 40, 38)), (T('So') - 0.2, WIDE), (END, WIDE2)]
 def cam_at(t):
     for (t0, a), (t1, b) in zip(KEYS, KEYS[1:]):
         if t < t1: return a.lerp(b, ease((t - t0) / max(0.01, t1 - t0)))
@@ -133,17 +138,12 @@ def blink(t, seed): return 1.0 if ((t * 0.7 + seed * 0.37) % 3.1) < 0.12 else 0.
 # ---------------- frame ----------------
 def frame(t):
     SLOTS.clear(); cam = cam_at(t)
-    img = E.render(cam, W, H).convert('RGBA')
+    img = FL.render(cam, TEX, W, H).convert('RGBA')
     night = 0.0
     if T('bombard') - 0.4 <= t < T('dawn') + 0.6: night = clamp((t - T('bombard') + 0.4) / 0.4) * clamp((T('dawn') + 0.6 - t) / 0.8)
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
     gs = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); gl = cairo.Context(gs)
-    far = cam.dist > 3500
-    # ---- territories ----
-    if t >= T('1812') - 0.4 or not far:
-        a = (0.8 if t >= T('1812') - 0.4 else 0.5) if far else 0.6
-        poly(c, cam, USW, LBLUE, a * 0.75, 2.0, 0.05 if far else 0.01); poly(c, cam, USA, BLUE, a, 2.5, 0.05 if far else 0.008)
-        if t >= T('Canada') - 0.3 or not far: poly(c, cam, CAN, RED, 0.72 if far else 0.6, 2.5, 0.06 if far else 0.01)
+    far = cam.dist > 70
     # ---- personified faces (wide shots) ----
     def char(geom_anchor, sz, expr, look, seed, col, arms=()):
         x, y = P(cam, *geom_anchor); CH.face(c, x, y, sz, expr, look, blink(t, seed))
@@ -154,10 +154,10 @@ def frame(t):
         us_expr = 'furious' if T('furious') - 0.2 <= t < T('Thomas') else ('worried' if T('first') <= t < T('You') else ('shout' if talking(t, 'am_adam') else ('happy' if t >= T('So') else 'neutral')))
         us_arms = [(60, 40, 200, -170, 'point')] if T('That\'s') - 0.1 <= t < T('Thomas') else ([(60, 40, 170, -60, 'open')] if t >= T('So') else [])
         if t >= T('So') and talking(t, 'am_adam'): us_expr = 'shout'
-        char((-81, 38.5), 26 * pop(t, T('1812') - 0.2) if t < T('1812') + 0.4 else 26, us_expr, (0.5, -0.3) if t < T('So') else (0.6, -0.5), 1, BLUE, us_arms)
+        char((-81, 38.5), 34 * pop(t, T('1812') - 0.2) if t < T('1812') + 0.4 else 34, us_expr, (0.5, -0.3) if t < T('So') else (0.6, -0.5), 1, BLUE, us_arms)
         if t >= T('Canada') - 0.3:
             ca_expr = 'worried' if T('Canada') <= t < T('Thomas') else ('smug' if t >= T('So') + 1.5 else 'neutral')
-            char((-71, 51.5), 24, ca_expr, (0.3, 0.6) if t < T('Thomas') else (0.5, 0.5), 2, RED, [(-60, 40, -140, -40, 'open')] if T('Excuse') - 0.1 <= t < T('Thomas') else [])
+            char((-71, 51.5), 32, ca_expr, (0.3, 0.6) if t < T('Thomas') else (0.5, 0.5), 2, RED, [(-60, 40, -140, -40, 'open')] if T('Excuse') - 0.1 <= t < T('Thomas') else [])
         if t >= T('Britain') - 0.3 and (t < T('Thomas') or T('You') - 0.3 <= t < T('August') or t >= T('Sorry') - 0.6):
             br_expr = 'furious' if T('You') - 0.3 <= t < T('August') else ('smug' if t < T('Thomas') else 'confused')
             UKS.append((br_expr,))
@@ -192,7 +192,7 @@ def frame(t):
         title(img, '1812', t, T('1812') - 0.2, T('The', 2) - 0.1 if False else T('furious') + 0.2, 120)
         if t >= T('36') - 0.1: x, y = P(cam, -84, 35); pill(img, (x, y + 90), 'USA: 36 years old', (40, 80, 180), size=40, sc=pop(t, T('36') - 0.1))
         if t >= T('navy') - 0.2:
-            k = eout((t - T('navy') + 0.2) / 2.2); x0, y0 = W + 120, 1150; x1, y1 = P(cam, -69, 40); xs, ys = x0 + (x1 - x0) * k, y0 + (y1 - y0) * k
+            k = eout((t - T('navy') + 0.2) / 2.2); x0, y0 = W + 120, 1500; x1, y1 = P(cam, -69, 40); xs, ys = x0 + (x1 - x0) * k, y0 + (y1 - y0) * k
             paste(img, art('shipBR', lambda: CH.ship(200)), xs, ys)
             if t >= T('seizing') - 0.1: pill(img, (W // 2, 420), 'British navy seizes U.S. sailors', (170, 30, 35), size=38, sc=pop(t, T('seizing') - 0.1))
     if T('That\'s') - 0.2 <= t < T('Thomas') - 0.1:
