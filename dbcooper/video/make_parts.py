@@ -1,21 +1,28 @@
-# Build the series parts: part 1 = start..cut1 with PART 1 badge; parts 2-3 = original hook (0..H) with PART n badge + their segment.
+# Series parts: [intro (hook+recap) or PART-1 badge] + story segment + end card (follow CTA).
 import subprocess
-SRC, H = "out/dbcooper.mp4", 9.17
-CUTS = [0, 57.14, 118.3, 174.66]
-def run(n, a, b):
-    d = round(b - a, 2)
-    badge = f"[1:v]format=rgba,fade=t=in:st=0.1:d=0.25:alpha=1,fade=t=out:st=2.8:d=0.3:alpha=1[bd];"
-    if n == 1:
-        fc = (badge + f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[s];[s][bd]overlay=0:0:eof_action=pass,format=yuv420p[v];"
-              f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=out:st={d-0.25}:d=0.25[au]")
+SRC = "out/dbcooper.mp4"
+CUTS = [0, 66.67, 118.3, 174.66]
+ENC = ["-c:v", "libx264", "-crf", "21", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart"]
+def seg(a, b, out, badge=None):
+    d = round(b - a, 3)
+    af = f"afade=t=in:d=0.06,afade=t=out:st={d - 0.2}:d=0.2"
+    if badge:
+        fc = (f"[1:v]format=rgba,fade=t=in:st=0.1:d=0.25:alpha=1,fade=t=out:st=2.8:d=0.3:alpha=1[bd];"
+              f"[0:v][bd]overlay=0:0:eof_action=pass[v];[0:a]{af}[a]")
+        cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", SRC, "-loop", "1", "-t", "3.2", "-i", badge, "-filter_complex", fc, "-map", "[v]", "-map", "[a]"]
     else:
-        fc = (badge + f"[0:v]trim=0:{H},setpts=PTS-STARTPTS[h];[h][bd]overlay=0:0:eof_action=pass,format=yuv420p[hv];"
-              f"[0:a]atrim=0:{H},asetpts=PTS-STARTPTS,afade=t=out:st={H-0.2}:d=0.2[ha];"
-              f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,format=yuv420p[pv];"
-              f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st={d-0.25}:d=0.25[pa];"
-              f"[hv][ha][pv][pa]concat=n=2:v=1:a=1[v][au]")
-    subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",SRC,"-loop","1","-t","3.2","-i",f"out/badge{n}.png","-filter_complex",fc,
-                    "-map","[v]","-map","[au]","-c:v","libx264","-crf","21","-preset","veryfast","-c:a","aac","-b:a","192k",
-                    "-movflags","+faststart",f"out/parts/dbcooper_part{n}.mp4"],check=True)
-for n in (1, 2, 3):
-    run(n, CUTS[n-1], CUTS[n])
+        cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", SRC, "-af", af]
+    subprocess.run(cmd + ENC + [out], check=True)
+def norm(src, out):  # same encoding for clean concat
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src] + ENC + [out], check=True)
+def concat(parts, out):
+    open("out/list.txt", "w").write("".join(f"file '{p.split('/', 1)[1]}'\n" for p in parts))
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "out/list.txt", "-c", "copy", "-movflags", "+faststart", out], check=True)
+for c in ("intro2", "intro3", "cta1", "cta2", "cta3"):
+    norm(f"out/{c}.mp4", f"out/n_{c}.mp4")
+seg(CUTS[0], CUTS[1], "out/s1.mp4", badge="out/badge1.png")
+seg(CUTS[1], CUTS[2], "out/s2.mp4")
+seg(CUTS[2], CUTS[3], "out/s3.mp4")
+concat(["out/s1.mp4", "out/n_cta1.mp4"], "out/parts/dbcooper_part1.mp4")
+concat(["out/n_intro2.mp4", "out/s2.mp4", "out/n_cta2.mp4"], "out/parts/dbcooper_part2.mp4")
+concat(["out/n_intro3.mp4", "out/s3.mp4", "out/n_cta3.mp4"], "out/parts/dbcooper_part3.mp4")
