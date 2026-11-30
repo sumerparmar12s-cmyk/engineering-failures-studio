@@ -12,7 +12,7 @@
 **2.** No doors were broken. Not a single guard heard a thing. And when they searched the cells the next morning, all they found in the beds… were three fake heads.
 > हिंदी: न जेल का कोई दरवाज़ा टूटा, न किसी गार्ड को इसकी भनक लगी… बिस्तरों पर तीन नकली सिर मिले।
 
-**3.** So how did they get out? And the bigger question… did they actually make it across the water to freedom?
+**3.** So how did they get out? And the bigger question: did they actually make it across the water to freedom?
 > हिंदी: आखिर ये तीनों कैदी जेल से फरार कैसे हुए? और सबसे बड़ा सवाल… क्या वे समुद्र पार करके सच में आज़ाद हो गए?
 
 **4.** It all happened on the night of June 11th, 1962, when three men pulled off an escape from the infamous Alcatraz prison. A plan so bold, it stunned the entire world.
@@ -33,7 +33,7 @@
 **9.** For months, the four of them planned their way out. Little by little, they widened the air vents at the back of their cells, carving a path to the utility corridor behind the cell block.
 > हिंदी: इन चारों ने कई महीनों तक… सर्विस कॉरिडोर तक पहुँचने का रास्ता बनाया।
 
-**10.** To pull it off, they made small tools out of whatever they could find inside the prison. According to the FBI, they even rigged up a homemade drill… using the motor from a vacuum cleaner.
+**10.** To pull it off, they made small tools out of whatever they could find inside the prison. According to the FBI, they even rigged up a homemade drill, using the motor from a vacuum cleaner.
 > हिंदी: इस काम के लिए उन्होंने… वैक्यूम क्लीनर की मोटर की मदद से बनाया गया था।
 
 **11.** But breaking out of the building was only half the plan. They knew the real challenge would come next: crossing the water.
@@ -42,7 +42,7 @@
 **12.** So they collected more than fifty raincoats from around the prison, and turned them into a makeshift raft. According to the FBI, it was about six feet wide and fourteen feet long. They also made paddles to push through the water, and life vests to keep themselves afloat.
 > हिंदी: इसके लिए उन्होंने जेल से 50 से ज्यादा रेनकोट इकट्ठे किए…
 
-**13.** But there was still one more problem. At night, guards regularly checked on every inmate in their bed. If they noticed an empty cell, the whole plan would be over… right then and there.
+**13.** But there was still one more problem. At night, guards regularly checked on every inmate in their bed. If they noticed an empty cell, the whole plan would be over right then and there.
 > हिंदी: लेकिन उनके सामने एक और समस्या थी…
 
 **14.** So they came up with something genius.
@@ -51,7 +51,7 @@
 **15.** Using plaster, skin-colored paint, and real human hair, they built fake heads. On the night of the escape, they tucked them into their beds, so that from a distance, it looked like they were sound asleep.
 > हिंदी: उन्होंने प्लास्टर, त्वचा जैसे रंग और असली इंसानी बालों की मदद से नकली सिर बनाए…
 
-**16.** Finally, on the night of June 11th, 1962… it was time.
+**16.** Finally, on the night of June 11th, 1962, it was time.
 > हिंदी: आखिरकार 11 जून 1962 की रात उनकी योजना पर अमल करने का समय आ गया।
 
 **17.** The three men slipped out of their cells and made their way through the passage inside the prison. But their fourth partner, Allen West, couldn't get out in time. The others had no choice. They left him behind.
@@ -63,10 +63,10 @@
 **19.** Before long, they reached the edge of the island. They had their raincoat raft. And now, the only thing standing between them and freedom… was the bay.
 > हिंदी: कुछ ही समय बाद वे द्वीप के किनारे पहुँच चुके थे…
 
-**20.** The plan was to paddle to Angel Island first, and from there, make it to the mainland. But what happened next… is still a mystery to this day.
+**20.** The plan was to paddle to Angel Island first, and from there, make it to the mainland. But what happened next is still a mystery to this day.
 > हिंदी: उनकी योजना पहले एंजेल आइलैंड पहुँचने… वह आज भी एक रहस्य है।
 
-**21.** The next morning, June 12th, 1962, the guards checked the cells… and three inmates were gone. When they found the fake heads in the beds, officials realized they'd been completely fooled.
+**21.** The next morning, June 12th, 1962, the guards checked the cells, and three inmates were gone. When they found the fake heads in the beds, officials realized they'd been completely fooled.
 > हिंदी: अगली सुबह 12 जून 1962 को… उनके साथ बहुत बड़ा धोखा हुआ है।
 
 **22.** A full lockdown and search of the prison began, and the case quickly landed with the FBI. Investigators launched a massive manhunt across the San Francisco Bay and the surrounding areas.
