@@ -137,3 +137,14 @@ Used already (do NOT reuse these styles next):
 Fresh styles to rotate: wrong-answer quiz ("Most Americans think X. Wrong."), countdown/number ("3 mistakes that..."),
 character speaks first (a country says a funny line before narration), myth-bust ("Your history book lied about..."),
 "What if" alternate history, object POV ("This cannonball..."), visual mystery (show a strange map, ask what happened), price/stat shock.
+
+## Reference 9 (Congress / hands-from-states map) + user rules (DO NOT FORGET)
+- Map: natural-colour satellite (NASA Blue Marble, 500 m tile for close-ups) on a flat plane, gently tilted 3D camera; thin white
+  state borders only (no coastline outline). NO flag fills by default; flags only where a country/place truly needs one.
+- Camera: slow smooth glides (smootherstep), zoom in / zoom out / slide sideways; a whoosh on every move.
+- Show everything on the map: highlight states (fill + white outline + glow), hand-drawn circles that draw themselves,
+  route lines that draw themselves, pins popping, labels at the right places.
+- Characters/props must be real 3D (Blender, comp/assets3d.py in reels/dccap) and MOVE realistically: walk/run/gallop cycles,
+  buildings rise from the ground. Never just pop 2D cartoons up.
+- No text on top of other text or objects; bubbles placed beside, never over buildings/characters.
+- Story: retention-first, simple, funny, not clickbait, not violent, platform-safe.
