@@ -1,0 +1,23 @@
+# Engineering Failures Studio — video rules
+
+Short documentary videos for **Facebook Reels**, in the style of the reference (animated maps + chibi characters + captions).
+The owner writes scripts in Hindi; the video is narrated in **US English**.
+
+## Must-follow rules (from the owner)
+- **Length: 2:45–2:55. Never 3:00 or longer.** If a script would run long, shorten it: drop parts that aren't needed to tell the story.
+- **Format:** 1080×1920 (9:16), 30 fps, Facebook Reels.
+- **Safe zones:** nothing important in the top ~14% or bottom ~35% (Facebook UI). Captions at y≈1200.
+- **No overlapping text.** Labels, tags, titles and captions must never sit on top of each other. Check stills before rendering.
+- **Maps must be sharp.** No blurry upscaled maps, no fog/blur overlays on the map. Use high-res tiles (z15+) for any area the camera zooms into.
+- **Voice:** natural US English male documentary narrator (Kokoro `am_michael`), no long pauses, pacing varied by section; translate the Hindi script naturally (not word-for-word).
+- **Clips:** when asked to split, cut at sentence gaps into ~30 s parts, **no "Part 1/2" text** on the clips.
+- Deliver a compressed copy of the full video too (≈30–40 MB), the full render is too big to download.
+- Titles/hashtags for Facebook: short, emoji ok, factual, no clickbait, no violent wording, 5 hashtags.
+
+## Pipeline (see alcatraz-escape/ for a full example)
+1. `script-en.md` (English narration) + storyboard.
+2. Voice: kokoro-onnx → trim/squeeze pauses → EQ/compress/loudnorm (-16 LUFS).
+3. faster-whisper word timings → `align.py` → `words.json`, `captions.json`.
+4. Assets: SD-Turbo (3D clay/chibi style, white bg) + rembg cut-outs; maps from Esri World Imagery + Light Gray Canvas (water mask → parchment style).
+5. Remotion project (`video/src`): every visual and SFX cued to a spoken word via `w(phrase, paragraph)`.
+6. Render with `npx remotion render`, check contact sheet of stills, then compress + split.
