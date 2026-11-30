@@ -85,7 +85,7 @@ props (burning stake, lanterns etc.), hands/arrows animations, scene cuts to ill
 Sound: whoosh on every move, sword clashes, hooves, crowd, shouts, comic stings on jokes, voiced character lines.
 
 ## How to reuse (rotate per video)
-- Always: strong "Just imagine..." or paradox hook + open loop; voiced character lines in other Kokoro voices
+- Always: a strong hook (style must differ from the last videos, see HOOK LOG) + open loop; voiced character lines in other Kokoro voices
   (British characters: bm_george / bm_lewis; American: am_adam; narrator am_michael); one game-UI chat gag;
   counters; moving riders/vehicles along routes on the Point-Roberts-style map; whoosh on moves; comic stings.
 
@@ -127,3 +127,13 @@ SFX: whoosh on each new element, soft wind bed under the trade winds, rain/thund
 - Text must contrast with whatever is under it: labels are dark boxes + white text + thin colour strip; subtitles on a dark box (alpha ~215). Never red text/box on a red flag.
 - Captions: big bold white words (black stroke), spoken word in yellow, 3 words max; placed in the safe zone y~890-1420 (never bottom, FB UI hides it); one fixed y per caption line chosen in a pre-pass so it never covers characters, bubbles, labels or titles.
 - Labels: bright yellow box, bold black text.
+
+## HOOK LOG (user: "हर बार हुक अलग रखो" — never repeat a hook style; check this list before writing a script)
+Used already (do NOT reuse these styles next):
+- "Just imagine..." (Emu War, Korea, others) — BANNED now, overused
+- "This is X. And this is Y." (Point Roberts/Alaska)
+- Paradox ("bought one city... got the whole territory") (Alaska)
+- Cold open on the climax ("In 1814, British soldiers ate the President's dinner...") (War of 1812)
+Fresh styles to rotate: wrong-answer quiz ("Most Americans think X. Wrong."), countdown/number ("3 mistakes that..."),
+character speaks first (a country says a funny line before narration), myth-bust ("Your history book lied about..."),
+"What if" alternate history, object POV ("This cannonball..."), visual mystery (show a strange map, ask what happened), price/stat shock.
