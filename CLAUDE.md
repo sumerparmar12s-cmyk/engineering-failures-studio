@@ -9,6 +9,7 @@ The owner writes scripts in Hindi; the video is narrated in **US English**.
 - **Safe zones:** nothing important in the top ~14% or bottom ~35% (Facebook UI). Captions at y≈1200.
 - **No overlapping text.** Labels, tags, titles and captions must never sit on top of each other. Check stills before rendering.
 - **Maps must be sharp.** No blurry upscaled maps, no fog/blur overlays on the map. Use high-res tiles (z15+) for any area the camera zooms into.
+- **Colorful, lively visuals.** Brighter palette than the Alcatraz video: colored tags and labels, color-coded routes and highlights, vivid icons, richer map colors (greener land, bluer water), colorful backgrounds for stage scenes instead of plain paper everywhere. Keep it readable and consistent, not noisy.
 - **Voice:** natural US English male documentary narrator (Kokoro `am_michael`), no long pauses, pacing varied by section; translate the Hindi script naturally (not word-for-word).
 - **Clips:** when asked to split, cut at sentence gaps into ~30 s parts, **no "Part 1/2" text** on the clips.
 - Deliver a compressed copy of the full video too (≈30–40 MB), the full render is too big to download.
