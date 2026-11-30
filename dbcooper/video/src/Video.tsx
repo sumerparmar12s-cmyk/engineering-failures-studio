@@ -4,7 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import captions from '../captions.json';
 import {Check, Circle, clamp, Draw, ease, easeOut, END, Hand, lerp, P, PE, Poof, Pop, Serif, Spr, Svg, Tag, TCtx, track, useT, w, Win, XMark} from './kit';
-import {BigQ, Bill, NewsCard, Note, PlaneSide, PlaneTop, Pin, Rain, Stamp, Stars, Ticket} from './props';
+import {Chute, Pines, Photo, BigQ, Bill, NewsCard, Note, PlaneSide, PlaneTop, Pin, Rain, Stamp, Stars, Ticket} from './props';
 import {MapWorld, PT} from './world';
 
 // ======================= CUES =======================
@@ -58,10 +58,10 @@ const CAM: number[][] = [
 	[c5.handed - 0.4, 2240, 2000, 0.6, 0],
 	[c5.fbi, SEA[0], SEA[1] + 40, 0.9, 0],
 	[P[6], SEA[0], SEA[1] + 40, 0.9, 0],
-	[c6.mexico, 2950, 5400, 0.13, 0],
-	[PE[6], 3000, 5500, 0.12, 0],
-	[c7.between + 1.2, 3050, 5400, 0.125, 0],
-	[P[8], 3500, 7400, 0.15, 0],
+	[c6.mexico, 3100, 5700, 0.15, 0],
+	[PE[6], 3100, 5700, 0.15, 0],
+	[c7.between + 1.2, 3100, 5700, 0.155, 0],
+	[P[8], 3600, 7500, 0.17, 0],
 	[c8.reno, RNO[0], RNO[1] - 300, 0.24, 0],
 	[PE[8], RNO[0], RNO[1] - 300, 0.25, 0],
 	[P[9], JMP[0], JMP[1] + 60, 1.3, 0],
@@ -92,7 +92,7 @@ const along = (pts: Pt[], k: number): [number, number, number] => {
 const dpath = (pts: Pt[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ');
 const R_PDX_SEA: Pt[] = [PDX, [2200, 2600], [2280, 1900], SEA];
 const R_SEA_RNO: Pt[] = [SEA, [2230, 2100], JMP, [2350, 4300], [3300, 7000], RNO];
-const R_MEX: Pt[] = [SEA, [2230, 2100], JMP, [2350, 4300], [3300, 7000], MEX];
+const R_MEX: Pt[] = [SEA, [2230, 2100], JMP, [2350, 4300], [3150, 6600], [3400, 7600]];
 
 const PlaneOnRoute: React.FC<{pts: Pt[]; a: number; b: number; size?: number; out?: number}> = ({pts, a, b, size = 90, out}) => {
 	const t = useT();
@@ -124,17 +124,17 @@ const WorldItems: React.FC = () => {
 					<Spr src="moneybag" h={150} />
 				</Pop>
 				<Pop at={c5.handed + 0.2} x={SEA[0] + 90} y={SEA[1] + 120} bob={4}>
-					<Spr src="parachute" h={150} />
+					<Chute h={150} />
 				</Pop>
 			</Win>
 			<Win a={P[6]} b={PE[8]}>
 				<Svg w={10} h={10}>
 					<Draw d={dpath(R_MEX)} at={c6.mexico - 0.6} dur={1.6} out={P[7]} color="#ffb020" w={12} dash="30 20" />
-					<XMark at={c6.never + 0.3} out={P[7]} cx={MEX[0]} cy={MEX[1] - 250} r={260} w={22} />
+					<XMark at={c6.never + 0.3} out={P[7]} cx={3050} cy={6000} r={330} w={22} />
 					<Draw d={dpath(R_SEA_RNO)} at={c7.between} dur={1.6} color="#ff3d6e" w={12} dash="30 20" />
 				</Svg>
 				<Pin x={SEA[0]} y={SEA[1]} at={P[6]} label="Seattle" color="#ff3d6e" />
-				<Tag at={c6.mexico + 0.6} out={P[7]} x={MEX[0] - 300} y={MEX[1] - 900} text="↓ MEXICO CITY" size={44} bg="#ffb020" color="#14213d" />
+				<Tag at={c6.mexico + 0.6} out={P[7]} x={3050} y={6000} text="MEXICO CITY ↓" size={44} bg="#ffb020" color="#14213d" />
 				<Pin x={RNO[0]} y={RNO[1]} at={c7.between + 0.4} label="Reno" color="#24b47e" side="left" />
 				<PlaneOnRoute pts={R_SEA_RNO.slice(0, 3)} a={P[6] + 0.3} b={c7.lowered} size={80} out={c7.lowered + 0.2} />
 				<PlaneOnRoute pts={[JMP, [2350, 4300], [3300, 7000], RNO]} a={P[8]} b={c8.reno} size={80} />
@@ -160,7 +160,7 @@ const WorldItems: React.FC = () => {
 					[-170, -60], [150, 40], [-110, 130], [190, -150], [-220, 200],
 				].map(([dx, dy], i) => (
 					<Pop key={i} at={c9.searchers + i * 0.12} x={JMP[0] + dx} y={JMP[1] + dy} scale={0.55}>
-						<Spr src="forest" h={200} />
+						<Pines h={200} />
 					</Pop>
 				))}
 				<Pop at={c9.searchers + 0.4} x={JMP[0] - 40} y={JMP[1] + 190} anchor="bottom" scale={0.6}>
@@ -172,7 +172,7 @@ const WorldItems: React.FC = () => {
 			</Win>
 			<Win a={P[10]} b={c10.five}>
 				<Pin x={TEN[0]} y={TEN[1]} at={c10.columbia} label="Columbia River" color="#1f6fe0" />
-				<Pop at={c10.boy} x={TEN[0] + 34} y={TEN[1] + 34} anchor="bottom" scale={0.7}>
+				<Pop at={c10.boy} x={TEN[0] - 30} y={TEN[1] + 70} anchor="bottom" scale={0.7}>
 					<Spr src="boy" h={260} />
 				</Pop>
 			</Win>
@@ -278,13 +278,13 @@ const STAGES: StageDef[] = [
 				{(
 					[
 						['cooper', c2.body, 200],
-						['parachute', c2.chute, 540],
+						['chute', c2.chute, 540],
 						['moneybag', c2.money, 880],
 					] as [string, number, number][]
 				).map(([s, at, x]) => (
 					<React.Fragment key={s}>
 						<Pop at={at} out={c2.where - 0.1} x={x} y={790} anchor="bottom" bob={3}>
-							<Spr src={s} h={250} />
+							{s === 'chute' ? <Chute h={230} /> : <Spr src={s} h={250} />}
 						</Pop>
 						<Pop at={at + 0.4} out={c2.where - 0.1} x={x} y={880}>
 							<Stamp text="NOT FOUND" k={1} size={36} />
@@ -355,7 +355,7 @@ const STAGES: StageDef[] = [
 				<Hand at={c4.demands} x={540} y={360} text="his demands:" size={96} rot={-4} />
 				{[0, 1, 2, 3].map((i) => (
 					<Pop key={i} at={c4.four + i * 0.15} x={180 + i * 240} y={570} bob={4}>
-						<Spr src="parachute" h={190} />
+						<Chute h={190} />
 					</Pop>
 				))}
 				<Tag at={c4.four + 0.6} x={540} y={720} text="4 PARACHUTES" size={48} bg="#fff" color="#14213d" />
@@ -428,7 +428,7 @@ const STAGES: StageDef[] = [
 		el: (
 			<Stage bg={BG.sand} a={c10.five} b={PE[10]}>
 				<Pop at={c10.five - 0.2} x={360} y={600} bob={3}>
-					<Spr src="sandmoney" h={300} />
+					<Photo src={staticFile('img/sandphoto.jpg')} w={340} h={260} />
 				</Pop>
 				<Tag at={c10.five + 0.3} x={360} y={800} text="$5,800" size={70} bg="#24b47e" color="#fff" />
 				<Pop at={c10.five - 0.1} x={850} y={880} anchor="bottom" bob={3}>
@@ -489,17 +489,17 @@ const STAGES: StageDef[] = [
 				<div style={{position: 'absolute', left: 0, top: 0, width: 540, height: 1920, background: BG.green}} />
 				<div style={{position: 'absolute', left: 536, top: 0, width: 8, height: 1920, background: '#fff'}} />
 				<Pop at={P[14]} x={270} y={620} bob={6}>
-					<Spr src="parachute" h={230} />
+					<Chute h={230} />
 				</Pop>
 				<Pop at={c14.survived - 0.2} x={270} y={900} anchor="bottom" scale={0.8}>
 					<Spr src="cooper" h={300} />
 				</Pop>
 				<Tag at={c14.survived} x={270} y={1000} text="SURVIVED?" size={52} bg="#fff" color="#24b47e" />
 				<Pop at={c14.died - 0.2} x={810} y={720} bob={6}>
-					<Spr src="parachute" h={200} />
+					<Chute h={200} />
 				</Pop>
 				<Pop at={c14.died} x={810} y={940} scale={0.7}>
-					<Spr src="forest" h={240} />
+					<Pines h={240} />
 				</Pop>
 				<Tag at={c14.died + 0.2} x={810} y={1080} text="LOST THAT NIGHT?" size={42} bg="#e8352b" color="#fff" />
 			</Stage>
@@ -514,7 +514,7 @@ const STAGES: StageDef[] = [
 				<Stars />
 				<EndPlane />
 				<Pop at={c15.leap} out={c15.mysteries - 0.1} x={540} y={720} bob={8}>
-					<Spr src="parachute" h={260} />
+					<Chute h={260} />
 				</Pop>
 				<Pop at={c15.mysteries} x={540} y={700}>
 					<BigQ size={340} />
@@ -548,7 +548,7 @@ function HookJumper() {
 		<>
 			{chute > 0 && (
 				<div style={{position: 'absolute', left: x, top: y - 150, transform: `translate(-50%,-50%) scale(${chute})`}}>
-					<Spr src="parachute" h={210} />
+					<Chute h={210} />
 				</div>
 			)}
 			<div style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)'}}>
@@ -620,7 +620,7 @@ function JumpScene() {
 				<>
 					{chute > 0 && (
 						<div style={{position: 'absolute', left: x, top: y - 150, transform: `translate(-50%,-50%) scale(${chute})`}}>
-							<Spr src="parachute" h={220} />
+							<Chute h={220} />
 						</div>
 					)}
 					<div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${clamp((t - c7.strapped) / 0.3)})`}}>

@@ -33,7 +33,7 @@ export const MapWorld: React.FC<{cam: number[]; night: number; children?: React.
 				</svg>
 				<ZCtx.Provider value={z}>{children}</ZCtx.Provider>
 			</div>
-			{night > 0 && <div style={{position: 'absolute', inset: 0, background: '#1b2f6e', mixBlendMode: 'multiply', opacity: night * 0.78}} />}
+			{night > 0 && <div style={{position: 'absolute', inset: 0, background: '#4a63d6', mixBlendMode: 'multiply', opacity: night * 0.7}} />}
 		</div>
 	);
 };

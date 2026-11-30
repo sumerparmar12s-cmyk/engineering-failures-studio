@@ -164,3 +164,38 @@ export const BigQ: React.FC<{size?: number; color?: string}> = ({size = 300, col
 export const Stamp: React.FC<{text: string; k: number; color?: string; size?: number}> = ({text, k, color = '#e23b3b', size = 90}) => (
 	<div style={{border: `${size / 9}px solid ${color}`, color, fontFamily: 'Inter', fontWeight: 800, fontSize: size, padding: `0 ${size / 4}px`, borderRadius: size / 8, transform: `rotate(-12deg) scale(${1 + (1 - k) * 1.3})`, opacity: k, background: 'rgba(255,255,255,.85)', whiteSpace: 'nowrap'}}>{text}</div>
 );
+
+/** colorful striped parachute canopy with a harness point (crisp SVG) */
+export const Chute: React.FC<{h: number}> = ({h}) => (
+	<svg width={h * 1.1} height={h} viewBox="0 0 110 100" style={{display: 'block', overflow: 'visible', filter: SH}}>
+		{['#ff3d6e', '#fff', '#ffd21f', '#fff', '#1f6fe0', '#fff', '#ff3d6e'].map((c, i) => {
+			const a0 = Math.PI + (i / 7) * Math.PI;
+			const a1 = Math.PI + ((i + 1) / 7) * Math.PI;
+			return <path key={i} d={`M55 48 L ${55 + Math.cos(a0) * 52} ${48 + Math.sin(a0) * 42} A 52 42 0 0 1 ${55 + Math.cos(a1) * 52} ${48 + Math.sin(a1) * 42} Z`} fill={c} stroke="#14213d" strokeWidth="1.5" />;
+		})}
+		<path d="M3 48 Q 55 62 107 48" fill="#e9eef7" stroke="#14213d" strokeWidth="1.5" />
+		{[3, 22, 40, 55, 70, 88, 107].map((x, i) => (
+			<line key={i} x1={x} y1={50} x2={55} y2={98} stroke="#14213d" strokeWidth="1" opacity={0.7} />
+		))}
+	</svg>
+);
+
+/** cluster of simple pine trees */
+export const Pines: React.FC<{h: number}> = ({h}) => (
+	<svg width={h * 1.4} height={h} viewBox="0 0 140 100" style={{display: 'block', filter: SH}}>
+		{[
+			[30, 1], [70, 1.25], [110, 0.95], [50, 0.8], [92, 0.85],
+		].map(([x, s], i) => (
+			<g key={i} transform={`translate(${x} ${100 - 4}) scale(${s})`}>
+				<rect x={-3} y={-12} width={6} height={12} fill="#7a4a24" />
+				<path d="M0 -78 L 20 -40 L 10 -40 L 26 -12 L -26 -12 L -10 -40 L -20 -40 Z" fill={i % 2 ? '#1f9d55' : '#16a34a'} stroke="#0f5132" strokeWidth="2" strokeLinejoin="round" />
+			</g>
+		))}
+	</svg>
+);
+
+export const Photo: React.FC<{src: string; w: number; h: number; rot?: number}> = ({src, w, h, rot = -3}) => (
+	<div style={{background: '#fff', padding: 14, paddingBottom: 40, transform: `rotate(${rot}deg)`, boxShadow: '10px 14px 0 rgba(20,30,60,.22)'}}>
+		<img src={src} style={{width: w, height: h, objectFit: 'cover', display: 'block'}} />
+	</div>
+);
