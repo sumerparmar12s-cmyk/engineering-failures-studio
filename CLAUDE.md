@@ -11,6 +11,7 @@ The owner writes scripts in Hindi; the video is narrated in **US English**.
 - **Maps must be sharp.** No blurry upscaled maps, no fog/blur overlays on the map. Use high-res tiles (z15+) for any area the camera zooms into.
 - **Colorful, lively visuals.** Brighter palette than the Alcatraz video: colored tags and labels, color-coded routes and highlights, vivid icons, richer map colors (greener land, bluer water), colorful backgrounds for stage scenes instead of plain paper everywhere. Keep it readable and consistent, not noisy.
 - **Voice:** natural US English male documentary narrator (Kokoro `am_michael`), no long pauses, pacing varied by section; translate the Hindi script naturally (not word-for-word).
+- **Series of ~1-minute parts (default for every video):** split the ~2:50 video into **3 parts of about 1:00–1:10 each** (4 parts if the video is longer). Plan the script for it: each part ends on a natural cliffhanger/question and is cut at a sentence gap. Deliver the parts + the full video.
 - **Clips:** when asked to split, cut at sentence gaps into ~30 s parts, **no "Part 1/2" text** on the clips.
 - Deliver a compressed copy of the full video too (≈30–40 MB), the full render is too big to download.
 - Titles/hashtags for Facebook: short, emoji ok, factual, no clickbait, no violent wording, 5 hashtags.
