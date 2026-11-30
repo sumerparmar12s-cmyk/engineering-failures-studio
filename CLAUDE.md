@@ -12,6 +12,10 @@ The owner writes scripts in Hindi; the video is narrated in **US English**.
 - **Colorful, lively visuals.** Brighter palette than the Alcatraz video: colored tags and labels, color-coded routes and highlights, vivid icons, richer map colors (greener land, bluer water), colorful backgrounds for stage scenes instead of plain paper everywhere. Keep it readable and consistent, not noisy.
 - **Voice:** natural US English male documentary narrator (Kokoro `am_michael`), no long pauses, pacing varied by section; translate the Hindi script naturally (not word-for-word).
 - **Series of ~1-minute parts (default for every video):** split the ~2:50 video into **3 parts of about 1:00–1:10 each** (4 parts if the video is longer). Plan the script for it: each part ends on a natural cliffhanger/question and is cut at a sentence gap. Deliver the parts + the full video.
+  - Part 1 starts with the script's own hook + a "PART 1" badge (first ~3 s).
+  - Parts 2+ start with a "PART n" badge + a **new strong, factual hook from that part's content**, then a short recap ("Previously: … Part 1 is on my account."). Say **"my account"**, never "my profile" (posted on Facebook and YouTube).
+  - Every part ends with a short follow card: "Part n is coming next. Follow, so you don't miss it." / last part: "Follow for more true stories like this." No engagement bait (no "comment/like/share/tag").
+  - Give a separate title for each part.
 - **Clips:** when asked to split, cut at sentence gaps into ~30 s parts, **no "Part 1/2" text** on the clips.
 - Deliver a compressed copy of the full video too (≈30–40 MB), the full render is too big to download.
 - Titles/hashtags for Facebook: short, emoji ok, factual, no clickbait, no violent wording, 5 hashtags.
