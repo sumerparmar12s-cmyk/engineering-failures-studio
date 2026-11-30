@@ -3,7 +3,7 @@ import React from 'react';
 import {clamp} from './kit';
 
 // ---------- top-down cell block ----------
-export const CELL = {x0: 90, y0: 640, cw: 225, corridorH: 150, wallH: 34, cellH: 380};
+export const CELL = {x0: 90, y0: 490, cw: 225, corridorH: 150, wallH: 34, cellH: 380};
 export const cellCenter = (i: number) => ({
 	x: CELL.x0 + CELL.cw * i + CELL.cw / 2,
 	y: CELL.y0 + CELL.corridorH + CELL.wallH + CELL.cellH / 2,
@@ -264,5 +264,43 @@ export const Moon: React.FC = () => (
 			<circle cx="66" cy="38" r="36" fill="#000" />
 		</mask>
 		<circle cx="50" cy="50" r="40" fill="#fff6c8" mask="url(#crescent)" />
+	</svg>
+);
+
+// ---------- prison cellhouse (drawn, 3/4 view) ----------
+export const Cellhouse: React.FC<{h: number}> = ({h}) => (
+	<svg width={h * 1.5} height={h} viewBox="0 0 300 200" style={{display: 'block', overflow: 'visible', filter: 'drop-shadow(10px 16px 8px rgba(35,22,10,.5))'}}>
+		{/* water tower */}
+		<g>
+			<rect x="230" y="6" width="6" height="40" fill="#6d6a64" />
+			<rect x="256" y="6" width="6" height="40" fill="#6d6a64" />
+			<rect x="222" y="0" width="48" height="22" rx="4" fill="#9c958a" />
+		</g>
+		<polygon points="20,80 60,48 290,48 250,80" fill="#bdb6aa" />
+		<polygon points="250,80 290,48 290,150 250,182" fill="#cfc8bc" />
+		<polygon points="20,80 250,80 250,182 20,182" fill="#ece6da" />
+		<rect x="20" y="174" width="230" height="8" fill="#a39b8d" />
+		{[0, 1, 2].map((r) =>
+			Array.from({length: 11}).map((_, c) => (
+				<g key={`${r}-${c}`}>
+					<rect x={30 + c * 20} y={92 + r * 28} width="11" height="18" rx="1.5" fill="#3a3c40" />
+					<line x1={33.5 + c * 20} x2={33.5 + c * 20} y1={92 + r * 28} y2={110 + r * 28} stroke="#8b8f95" strokeWidth="1" />
+					<line x1={37.5 + c * 20} x2={37.5 + c * 20} y1={92 + r * 28} y2={110 + r * 28} stroke="#8b8f95" strokeWidth="1" />
+				</g>
+			)),
+		)}
+		{[0, 1, 2].map((r) => (
+			<polygon key={r} points={`${258},${84 + r * 28} ${282},${66 + r * 28} ${282},${80 + r * 28} ${258},${98 + r * 28}`} fill="#3a3c40" opacity="0.8" />
+		))}
+		<rect x="120" y="150" width="28" height="32" fill="#5a4a3a" />
+	</svg>
+);
+
+export const Hair: React.FC<{h: number}> = ({h}) => (
+	<svg width={h} height={h} viewBox="0 0 100 100" style={{display: 'block', filter: 'drop-shadow(8px 12px 6px rgba(35,22,10,.45))'}}>
+		{Array.from({length: 14}).map((_, i) => (
+			<path key={i} d={`M ${30 + i * 3} 90 C ${10 + i * 5} ${60 - i}, ${60 - i * 2} ${40 + i}, ${40 + i * 3} ${8 + (i % 4) * 3}`} stroke={i % 3 ? '#6b4423' : '#8a5a30'} strokeWidth="5" fill="none" strokeLinecap="round" />
+		))}
+		<rect x="34" y="70" width="34" height="12" rx="4" fill="#c0392b" />
 	</svg>
 );

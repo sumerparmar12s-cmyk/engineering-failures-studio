@@ -5,7 +5,7 @@ import captions from '../captions.json';
 import {
 	Check, Circle, clamp, Draw, ease, easeOut, END, Hand, lerp, P, PE, Poof, Pop, prog, Serif, Spr, Svg, Tag, TCtx, track, useT, w, Win, XMark,
 } from './kit';
-import {Bars, Bulb, Calendar, cellCenter, CellPlan, Fence, FileFolder, Moon, Newspaper, Progress, Ruler, Thermo, Wall, ventPos, bedPos, CELL} from './props';
+import {Cellhouse, Hair, Bars, Bulb, Calendar, cellCenter, CellPlan, Fence, FileFolder, Moon, Newspaper, Progress, Ruler, Thermo, Wall, ventPos, bedPos, CELL} from './props';
 import {A, ANGEL, MapWorld, SF_CITY, SF_SHORE, TIBURON} from './world';
 
 // ======================= SOUND EFFECTS =======================
@@ -218,24 +218,24 @@ const STAGES: Stage[] = [
 				<Pop at={c8.morris} x={220} y={1080} anchor="bottom" bob={4}>
 					<Spr src="morris" h={330} />
 				</Pop>
-				<Hand at={c8.morris + 0.2} x={220} y={1130} text="Frank Morris" size={52} rot={-4} />
+				<Hand at={c8.morris + 0.2} x={220} y={1125} text="Frank Morris" size={46} rot={-4} />
 				<Pop at={c8.john} x={470} y={1080} anchor="bottom" bob={4}>
 					<Spr src="john" h={330} />
 				</Pop>
-				<Hand at={c8.john + 0.1} x={470} y={1200} text="John Anglin" size={52} rot={-4} />
+				<Hand at={c8.john + 0.1} x={470} y={1125} text="John Anglin" size={46} rot={-4} />
 				<Pop at={c8.clarence} x={710} y={1080} anchor="bottom" bob={4}>
 					<Spr src="clarence" h={330} />
 				</Pop>
-				<Hand at={c8.clarence + 0.1} x={720} y={1130} text="Clarence Anglin" size={50} rot={-4} />
+				<Hand at={c8.clarence + 0.1} x={730} y={1125} text="Clarence Anglin" size={44} rot={-4} />
 				<Svg>
 					<Draw d="M400 700 Q 590 600 780 700" at={c8.brothers} dur={0.6} color="#fff" w={7} />
 				</Svg>
 				<Hand at={c8.brothers + 0.3} x={590} y={590} text="brothers" size={70} rot={0} />
-				<Pop at={c8.west} x={930} y={1290} anchor="bottom" bob={4} scale={0.8}>
+				<Pop at={c8.west} x={920} y={700} anchor="bottom" bob={4} scale={0.7}>
 					<Spr src="west" h={330} />
 				</Pop>
-				<Tag at={c8.fourth} x={930} y={980} text="#4" size={52} bg="#ffd21f" />
-				<Hand at={c8.west + 0.2} x={870} y={1340} text="Allen West" size={60} rot={-4} />
+				<Tag at={c8.fourth} x={920} y={420} text="#4" size={52} bg="#ffd21f" />
+				<Hand at={c8.west + 0.2} x={900} y={745} text="Allen West" size={60} rot={-4} />
 			</Paper>
 		),
 	},
@@ -264,26 +264,26 @@ const STAGES: Stage[] = [
 		b: PE[10] + 0.2,
 		el: (
 			<Paper a={P[10]} b={PE[10]}>
-				<Pop at={c10.tools} x={260} y={700} rot={-20} bob={5}>
+				<Pop at={c10.tools} x={260} y={620} rot={-20} bob={5}>
 					<Spr src="spoon" h={260} />
 				</Pop>
-				<Pop at={c10.tools + 0.3} x={460} y={640} rot={15} bob={5}>
+				<Pop at={c10.tools + 0.3} x={460} y={560} rot={15} bob={5}>
 					<Spr src="spoon" h={200} flip />
 				</Pop>
-				<Tag at={c10.tools + 0.5} x={360} y={900} text="HOMEMADE TOOLS" size={40} />
-				<Pop at={c10.fbi} x={830} y={560} rot={8} scale={0.55}>
+				<Tag at={c10.tools + 0.5} x={360} y={800} text="HOMEMADE TOOLS" size={40} />
+				<Pop at={c10.fbi} x={830} y={480} rot={8} scale={0.55}>
 					<FileFolder title="FBI · FILE" />
 				</Pop>
-				<Pop at={c10.drill} x={330} y={1190} bob={4}>
+				<Pop at={c10.drill} x={330} y={1040} bob={4}>
 					<Spr src="drill" h={300} />
 				</Pop>
-				<Pop at={c10.vacuum} x={780} y={1160} bob={4}>
+				<Pop at={c10.vacuum} x={780} y={1020} bob={4}>
 					<Spr src="vacuum" h={330} />
 				</Pop>
 				<Svg>
-					<Draw d="M690 1130 Q 560 980 430 1120" at={c10.vacuum + 0.4} dur={0.6} color="#ff4a3d" w={10} neon />
+					<Draw d="M690 1000 Q 560 850 430 990" at={c10.vacuum + 0.4} dur={0.6} color="#ff4a3d" w={10} neon />
 				</Svg>
-				<Hand at={c10.vacuum + 0.6} x={560} y={960} text="motor" size={70} rot={-6} />
+				<Hand at={c10.vacuum + 0.6} x={560} y={830} text="motor" size={70} rot={-6} />
 				<DrillShake at={c10.vacuum + 0.6} />
 			</Paper>
 		),
@@ -295,12 +295,12 @@ const STAGES: Stage[] = [
 		el: (
 			<Paper a={P[11]} b={c11.crossing}>
 				<ProgressHalf />
-				<Pop at={c11.real} x={540} y={1120}>
+				<Pop at={c11.real} x={540} y={900}>
 					<div style={{fontSize: 200}}>
 						<Spr src="raft" h={240} />
 					</div>
 				</Pop>
-				<Hand at={c11.real + 0.2} x={540} y={1300} text="the real challenge" size={78} rot={-4} />
+				<Hand at={c11.real + 0.2} x={540} y={1080} text="the real challenge" size={78} rot={-4} />
 			</Paper>
 		),
 	},
@@ -340,22 +340,22 @@ const STAGES: Stage[] = [
 		b: c15.tucked,
 		el: (
 			<Paper a={P[15]} b={c15.tucked}>
-				<Pop at={c15.plaster} x={200} y={760} bob={4}>
+				<Pop at={c15.plaster} x={200} y={660} bob={4}>
 					<Spr src="plaster" h={220} />
 				</Pop>
-				<Tag at={c15.plaster + 0.15} x={200} y={920} text="PLASTER" size={34} />
-				<Serif at={c15.paint - 0.2} x={350} y={760} text="+" size={110} font="Inter" weight={800} />
-				<Pop at={c15.paint} x={500} y={760} bob={4}>
+				<Tag at={c15.plaster + 0.15} x={200} y={820} text="PLASTER" size={34} />
+				<Serif at={c15.paint - 0.2} x={350} y={660} text="+" size={110} font="Inter" weight={800} />
+				<Pop at={c15.paint} x={500} y={660} bob={4}>
 					<Spr src="paint" h={220} />
 				</Pop>
-				<Tag at={c15.paint + 0.15} x={500} y={920} text="PAINT" size={34} />
-				<Serif at={c15.hair - 0.2} x={650} y={760} text="+" size={110} font="Inter" weight={800} />
-				<Pop at={c15.hair} x={810} y={760} bob={4}>
-					<Spr src="hair" h={220} />
+				<Tag at={c15.paint + 0.15} x={500} y={820} text="PAINT" size={34} />
+				<Serif at={c15.hair - 0.2} x={650} y={660} text="+" size={110} font="Inter" weight={800} />
+				<Pop at={c15.hair} x={810} y={660} bob={4}>
+					<Hair h={220} />
 				</Pop>
-				<Tag at={c15.hair + 0.15} x={810} y={920} text="REAL HAIR" size={34} />
-				<Serif at={c15.heads - 0.2} x={540} y={1050} text="=" size={130} font="Inter" weight={800} />
-				<Pop at={c15.heads} x={540} y={1260} bob={5}>
+				<Tag at={c15.hair + 0.15} x={810} y={820} text="REAL HAIR" size={34} />
+				<Serif at={c15.heads - 0.2} x={540} y={920} text="=" size={130} font="Inter" weight={800} />
+				<Pop at={c15.heads} x={540} y={1060} bob={5}>
 					<Spr src="fakehead" h={260} />
 				</Pop>
 			</Paper>
@@ -372,8 +372,8 @@ const STAGES: Stage[] = [
 						<Spr src="fakehead" h={95} shadow={false} />
 					</Pop>
 				))}
-				<Hand at={c15.asleep} x={300} y={560} text="sound asleep…" size={78} rot={-6} />
-				<Hand at={c15.asleep + 0.3} x={820} y={560} text="Zzz" size={90} rot={-8} />
+				<Hand at={c15.asleep} x={300} y={400} text="sound asleep…" size={78} rot={-6} />
+				<Hand at={c15.asleep + 0.3} x={820} y={400} text="Zzz" size={90} rot={-8} />
 			</Paper>
 		),
 	},
@@ -414,13 +414,13 @@ const STAGES: Stage[] = [
 		el: (
 			<Paper a={P[22]} b={c22.manhunt}>
 				<Siren a={P[22]} b={c22.manhunt} />
-				<Pop at={c22.lockdown} x={540} y={600}>
+				<Pop at={c22.lockdown} x={540} y={480}>
 					<div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 120, color: '#fff', background: '#c62d22', padding: '6px 34px', borderRadius: 16, letterSpacing: 4, boxShadow: '0 12px 26px rgba(0,0,0,.4)'}}>LOCKDOWN</div>
 				</Pop>
-				<Pop at={c22.fbi} x={380} y={1270} anchor="bottom" bob={4}>
+				<Pop at={c22.fbi} x={380} y={1150} anchor="bottom" bob={4}>
 					<Spr src="fbi" h={360} />
 				</Pop>
-				<Pop at={c22.fbi + 0.3} x={760} y={1080} rot={6} scale={0.75}>
+				<Pop at={c22.fbi + 0.3} x={760} y={950} rot={6} scale={0.75}>
 					<FileFolder title="FBI · ESCAPE CASE" />
 				</Pop>
 			</Paper>
@@ -433,18 +433,18 @@ const STAGES: Stage[] = [
 		el: (
 			<Paper a={P[24]} b={PE[24]}>
 				<YearCounter at={c24.years} />
-				<Pop at={c24.icy} x={260} y={1000}>
+				<Pop at={c24.icy} x={260} y={860}>
 					<Thermo level={0.22} label="50°F" />
 				</Pop>
-				<Pop at={c24.currents} x={740} y={980} bob={4}>
+				<Pop at={c24.currents} x={740} y={860} bob={4}>
 					<svg width={360} height={260} viewBox="0 0 360 260">
 						{[0, 1, 2, 3].map((i) => (
 							<path key={i} d={`M10 ${40 + i * 60} Q 100 ${10 + i * 60} 180 ${40 + i * 60} T 350 ${40 + i * 60}`} stroke="#fff" strokeWidth="12" fill="none" strokeLinecap="round" strokeDasharray="60 30" strokeDashoffset={-0} />
 						))}
 					</svg>
 				</Pop>
-				<Hand at={c24.currents + 0.2} x={740} y={1170} text="strong currents" size={64} rot={-4} />
-				<Tag at={c24.unlikely} x={540} y={1300} text="SURVIVAL: UNLIKELY" size={46} bg="#c62d22" color="#fff" />
+				<Hand at={c24.currents + 0.2} x={740} y={1040} text="strong currents" size={64} rot={-4} />
+				<Tag at={c24.unlikely} x={540} y={1130} text="SURVIVAL: UNLIKELY" size={46} bg="#c62d22" color="#fff" />
 				<Serif at={c24.proof} x={540} y={600} text="PROOF?" size={150} font="Inter" weight={800} />
 				<Svg>
 					<XMark at={c24.drowned} cx={540} cy={600} r={110} />
@@ -480,23 +480,23 @@ const STAGES: Stage[] = [
 		el: (
 			<Paper a={P[28]} b={PE[28]}>
 				{['morris', 'john', 'clarence'].map((s, i) => (
-					<Pop key={s} at={c28.three + i * 0.15} x={300 + i * 240} y={760} anchor="bottom" bob={4}>
+					<Pop key={s} at={c28.three + i * 0.15} x={300 + i * 240} y={640} anchor="bottom" bob={4}>
 						<Spr src={s} h={280} />
 					</Pop>
 				))}
-				<Pop at={c28.months} x={200} y={1020} rot={-12} bob={5}>
+				<Pop at={c28.months} x={200} y={780} rot={-12} bob={5}>
 					<Spr src="drill" h={180} />
 				</Pop>
-				<Pop at={c28.months + 0.2} x={420} y={1080} rot={8} bob={5}>
+				<Pop at={c28.months + 0.2} x={420} y={820} rot={8} bob={5}>
 					<Spr src="raincoat" h={190} />
 				</Pop>
-				<Pop at={c28.months + 0.4} x={650} y={1040} rot={-6} bob={5}>
+				<Pop at={c28.months + 0.4} x={650} y={790} rot={-6} bob={5}>
 					<Spr src="fakehead" h={180} />
 				</Pop>
-				<Pop at={c28.months + 0.6} x={870} y={1060} rot={10} bob={5}>
+				<Pop at={c28.months + 0.6} x={870} y={810} rot={10} bob={5}>
 					<Spr src="paddle" h={220} />
 				</Pop>
-				<Pop at={c28.escapes} x={540} y={1260} scale={0.62} rot={-4}>
+				<Pop at={c28.escapes} x={540} y={1040} scale={0.5} rot={-4}>
 					<Newspaper />
 				</Pop>
 			</Paper>
@@ -521,8 +521,8 @@ function StageCells({heads, flashFrom}: {heads: number; flashFrom: number}) {
 					<Circle key={i} at={heads + 0.3 + i * 0.12} cx={bedPos(i).x} cy={bedPos(i).y - 70} rx={70} ry={58} />
 				))}
 			</Svg>
-			<Flashlight x={540} y={1250} ang={-90 + Math.sin(clamp(sweep, 0, 1) * Math.PI * 1.5) * 50} on={clamp(sweep * 4) * (t < heads ? 1 : 0.6)} />
-			<Serif at={heads + 0.2} x={540} y={470} text="FAKE HEADS" size={110} font="Inter" weight={800} />
+			<Flashlight x={540} y={1100} ang={-90 + Math.sin(clamp(sweep, 0, 1) * Math.PI * 1.5) * 50} on={clamp(sweep * 4) * (t < heads ? 1 : 0.6)} />
+			<Serif at={heads + 0.2} x={540} y={380} text="FAKE HEADS" size={110} font="Inter" weight={800} />
 		</>
 	);
 }
@@ -534,12 +534,12 @@ function CalendarFlip({at}: {at: number}) {
 	const i = Math.min(months.length - 1, Math.floor(k));
 	return (
 		<>
-			<Pop at={at} x={540} y={820}>
+			<Pop at={at} x={540} y={640}>
 				<Calendar month={months[i]} size={420} flip={i < months.length - 1 ? k - i : 0} />
 			</Pop>
-			<Hand at={at + 0.4} x={540} y={1180} text="months of planning" size={86} rot={-4} />
+			<Hand at={at + 0.4} x={540} y={980} text="months of planning" size={86} rot={-4} />
 			{['morris', 'john', 'clarence', 'west'].map((s, n) => (
-				<Pop key={s} at={at + 1.2 + n * 0.12} x={210 + n * 220} y={1760} anchor="bottom" scale={0.7}>
+				<Pop key={s} at={at + 1.2 + n * 0.12} x={210 + n * 220} y={1170} anchor="bottom" scale={0.55}>
 					<Spr src={s} h={260} />
 				</Pop>
 			))}
@@ -566,8 +566,8 @@ function StageDig() {
 					<Draw key={i} d={`M${cellCenter(i).x + 18} ${cellCenter(i).y - 60} L ${ventPos(i).x + 18} ${ventPos(i).y} L ${ventPos(i).x + 18} ${CELL.y0 + 70} L ${CELL.x0 + CELL.cw * 4 - 40} ${CELL.y0 + 70}`} at={c9.carving + i * 0.15} dur={1.4} color="#ff4a3d" w={12} neon />
 				))}
 			</Svg>
-			<Hand at={c9.corridor} x={540} y={560} text="utility corridor" size={84} rot={-3} />
-			<Hand at={c9.vents + 0.2} x={540} y={1610} text="air vents → widened" size={64} rot={-3} />
+			<Hand at={c9.corridor} x={540} y={400} text="utility corridor" size={84} rot={-3} />
+			<Hand at={c9.vents + 0.2} out={c9.corridor - 0.1} x={540} y={400} text="air vents → widened" size={64} rot={-3} />
 		</>
 	);
 }
@@ -576,14 +576,14 @@ function DrillShake({at}: {at: number}) {
 	const t = useT();
 	if (t < at || t > at + 1.6) return null;
 	const j = Math.sin(t * 90) * 6;
-	return <div style={{position: 'absolute', left: 230 + j, top: 1300, fontFamily: 'Caveat', fontSize: 80, color: '#fff', textShadow: '0 3px 10px rgba(0,0,0,.5)'}}>brrrr!</div>;
+	return <div style={{position: 'absolute', left: 120 + j, top: 1080, fontFamily: 'Caveat', fontSize: 80, color: '#fff', textShadow: '0 3px 10px rgba(0,0,0,.5)'}}>brrrr!</div>;
 }
 
 function ProgressHalf() {
 	const t = useT();
 	const v = 0.5 * easeOut((t - c11.half + 0.2) / 0.8);
 	return (
-		<Pop at={P[11]} x={540} y={720}>
+		<Pop at={P[11]} x={540} y={580}>
 			<Progress v={Math.max(0, v)} label="ESCAPE PLAN" />
 		</Pop>
 	);
@@ -620,19 +620,19 @@ function StageRaft() {
 					<Pop at={c12.fbi} x={880} y={470} rot={8} scale={0.42}>
 						<FileFolder title="FBI · FILE" />
 					</Pop>
-					<Pop at={c12.six - 0.2} x={540} y={1120}>
+					<Pop at={c12.six - 0.2} x={540} y={1110}>
 						<Ruler len={460} label="6 FEET WIDE" />
 					</Pop>
 					<Pop at={c12.fourteen - 0.2} x={180} y={860} rot={-90}>
 						<Ruler len={520} label="14 FEET LONG" />
 					</Pop>
-					<Pop at={c12.paddles} x={860} y={1180} rot={20} bob={4}>
+					<Pop at={c12.paddles} x={890} y={880} rot={20} bob={4}>
 						<Spr src="paddle" h={300} />
 					</Pop>
-					<Pop at={c12.vests} x={300} y={1290} bob={4}>
+					<Pop at={c12.vests} x={260} y={430} bob={4}>
 						<Spr src="lifevest" h={220} />
 					</Pop>
-					<Pop at={c12.vests + 0.2} x={520} y={1300} bob={4}>
+					<Pop at={c12.vests + 0.2} x={470} y={450} bob={4}>
 						<Spr src="lifevest" h={200} flip />
 					</Pop>
 				</>
@@ -649,16 +649,16 @@ function StageGuardCheck() {
 	return (
 		<>
 			<CellPlan red={[1]} redAmt={red} occupied={[true, t < c13.empty, true, true]} />
-			<Flashlight x={gx} y={1330} ang={-90 + Math.sin(t * 2) * 25} on={t > c13.guards ? 1 : 0} />
-			<Pop at={c13.guards} pos={() => [gx, 1450]} x={0} y={0} anchor="bottom" scale={0.62}>
+			<Flashlight x={gx} y={1180} ang={-90 + Math.sin(t * 2) * 25} on={t > c13.guards ? 1 : 0} />
+			<Pop at={c13.guards} pos={() => [gx, 1215]} x={0} y={0} anchor="bottom" scale={0.62}>
 				<Spr src="guard" h={300} />
 			</Pop>
-			<Hand at={c13.guards + 0.4} x={540} y={540} text="bed checks every night" size={74} rot={-3} />
+			<Hand at={c13.guards + 0.4} out={c13.over} x={540} y={400} text="bed checks every night" size={74} rot={-3} />
 			<Tag at={c13.empty + 0.1} x={cellCenter(1).x} y={cellCenter(1).y} text="EMPTY!" size={44} bg="#c62d22" color="#fff" />
 			<Svg>
-				<XMark at={c13.over} cx={540} cy={1000} r={330} w={26} />
+				<XMark at={c13.over} cx={540} cy={850} r={330} w={26} />
 			</Svg>
-			<Tag at={c13.over + 0.3} x={540} y={1530} text="PLAN OVER" size={56} bg="#c62d22" color="#fff" />
+			<Tag at={c13.over + 0.3} x={540} y={400} text="PLAN OVER" size={56} bg="#c62d22" color="#fff" />
 		</>
 	);
 }
@@ -670,7 +670,7 @@ function GeniusBulb() {
 			<Pop at={P[14]} x={540} y={820}>
 				<Bulb glow={clamp((t - c14.genius) / 0.2)} />
 			</Pop>
-			<Hand at={c14.genius} x={540} y={1120} text="something genius" size={96} rot={-4} />
+			<Hand at={c14.genius} x={540} y={1080} text="something genius" size={96} rot={-4} />
 		</>
 	);
 }
@@ -713,18 +713,18 @@ function StageEscape() {
 			<Pop at={c17.west} x={cellCenter(3).x} y={cellCenter(3).y + 40} scale={0.55} bob={6}>
 				<Spr src="west" h={260} />
 			</Pop>
-			<Hand at={c17.west + 0.2} x={cellCenter(3).x - 30} y={1300} text="Allen West" size={64} rot={-4} />
+			<Hand at={c17.west + 0.2} x={cellCenter(3).x - 40} y={1140} text="Allen West" size={64} rot={-4} />
 			<Tag at={c17.couldnt} x={cellCenter(3).x - 60} y={cellCenter(3).y - 170} text="STUCK!" size={44} bg="#ffd21f" />
-			<Hand at={c17.left} x={480} y={540} text="left behind…" size={90} rot={-4} />
+			<Hand at={c17.left} x={480} y={390} text="left behind…" size={90} rot={-4} />
 		</>
 	);
 }
 
 function StageRoof() {
 	const t = useT();
-	const route = 'M300 1150 L 300 690 L 520 610 L 760 690 L 800 1150 L 900 1150 L 960 1330';
+	const route = 'M300 1100 L 300 690 L 520 610 L 760 690 L 800 1100 L 900 1100 L 960 1170';
 	const pts = [
-		[300, 1150], [300, 690], [520, 610], [760, 690], [800, 1150], [900, 1150], [960, 1330],
+		[300, 1100], [300, 690], [520, 610], [760, 690], [800, 1100], [900, 1100], [960, 1170],
 	];
 	const along = (k: number): [number, number] => {
 		const seg = pts.length - 1;
@@ -741,10 +741,10 @@ function StageRoof() {
 	};
 	return (
 		<>
-			<Pop at={P[18]} x={540} y={1200} anchor="bottom">
-				<Spr src="cellhouse" h={700} />
+			<Pop at={P[18]} x={540} y={1150} anchor="bottom">
+				<Cellhouse h={700} />
 			</Pop>
-			<Pop at={c18.fence - 0.4} x={930} y={1400}>
+			<Pop at={c18.fence - 0.4} x={930} y={1150}>
 				<Fence w={300} />
 			</Pop>
 			<Svg>
@@ -755,8 +755,8 @@ function StageRoof() {
 					<Spr src={s} h={260} />
 				</Pop>
 			))}
-			<Hand at={c18.roof} x={520} y={480} text="the roof" size={84} rot={-4} />
-			<Hand at={c18.fence} x={860} y={1560} text="over the fence" size={70} rot={-4} />
+			<Hand at={c18.roof} out={c18.down} x={520} y={440} text="the roof" size={84} rot={-4} />
+			<Hand at={c18.fence} x={540} y={440} text="over the fence" size={70} rot={-4} />
 			<div style={{position: 'absolute', left: 820, top: 260}}>
 				<Moon />
 			</div>
@@ -778,12 +778,12 @@ function StageMorning() {
 					</div>
 				);
 			})}
-			<Pop at={c21.checked} x={540} y={1480} anchor="bottom" scale={0.62} bob={3}>
+			<Pop at={c21.checked} x={540} y={1215} anchor="bottom" scale={0.62} bob={3}>
 				<Spr src="guard" h={300} />
 			</Pop>
-			<Hand at={c21.morning} x={540} y={540} text="June 12, 1962 — morning" size={70} rot={-3} />
+			<Hand at={c21.morning} x={540} y={390} text="June 12, 1962 — morning" size={70} rot={-3} />
 			<Tag at={c21.gone + 0.1} x={540} y={cellCenter(1).y - 40} text="3 INMATES GONE" size={52} bg="#c62d22" color="#fff" />
-			<Pop at={c21.fooled} x={540} y={1650} rot={-8}>
+			<Pop at={c21.fooled} x={540} y={880} rot={-8}>
 				<div style={{border: '12px solid #c62d22', color: '#c62d22', fontFamily: 'Inter', fontWeight: 800, fontSize: 130, padding: '0 30px', borderRadius: 14, background: 'rgba(255,255,255,.75)'}}>FOOLED!</div>
 			</Pop>
 			{lift > 0 && null}
@@ -815,15 +815,15 @@ function CaseHandOff() {
 	const slide = easeOut((t - c25.handed) / 1.0);
 	return (
 		<>
-			<Pop at={c25.y1979 + 0.4} x={0} y={0} pos={() => [lerp(540, 330, slide), lerp(900, 1000, slide)]} scale={lerp(1, 0.6, slide)}>
+			<Pop at={c25.y1979 + 0.4} x={0} y={0} pos={() => [lerp(540, 330, slide), lerp(820, 880, slide)]} scale={lerp(1, 0.6, slide)}>
 				<FileFolder stamp={st} />
 			</Pop>
-			<Pop at={c25.handed + 0.4} x={800} y={1250} anchor="bottom" bob={3}>
+			<Pop at={c25.handed + 0.4} x={800} y={1110} anchor="bottom" bob={3}>
 				<Spr src="marshal" h={380} />
 			</Pop>
-			<Tag at={c25.marshals} x={780} y={1330} text="U.S. MARSHALS" size={50} bg="#1f3a68" color="#fff" />
+			<Tag at={c25.marshals} x={780} y={1150} text="U.S. MARSHALS" size={50} bg="#1f3a68" color="#fff" />
 			<Svg>
-				<Draw d="M470 1040 Q 600 980 680 1080" at={c25.handed + 0.1} dur={0.6} color="#fff" w={8} />
+				<Draw d="M470 900 Q 600 840 680 940" at={c25.handed + 0.1} dur={0.6} color="#fff" w={8} />
 			</Svg>
 		</>
 	);
@@ -898,7 +898,7 @@ const WorldItems: React.FC = () => {
 			{/* P5 bay + city + the prison */}
 			<Win a={P[5]} b={PE[5]}>
 				<Svg w={2048} h={2560}>
-					<Circle at={c5.tiny} cx={ax} cy={ay} rx={60} ry={40} />
+					<Circle at={c5.tiny} out={c5.toughest - 0.8} cx={ax} cy={ay} rx={60} ry={40} />
 					{[
 						[620, 1250], [1650, 1250], [1500, 2000],
 					].map(([sx, sy], i) => (
@@ -907,7 +907,7 @@ const WorldItems: React.FC = () => {
 				</Svg>
 				<Hand at={c5.sf} x={SF_CITY.x} y={SF_CITY.y - 220} text="San Francisco" size={120} rot={-6} />
 				<Pop at={c5.toughest} x={ax + 2} y={ay + 10} anchor="bottom">
-					<Spr src="cellhouse" h={460} />
+					<Cellhouse h={460} />
 				</Pop>
 				<Pop at={c5.secure} x={ax - 22} y={ay - 4} anchor="bottom">
 					<Spr src="lighthouse" h={240} />
@@ -931,7 +931,7 @@ const WorldItems: React.FC = () => {
 					<XMark at={c6.impossible} cx={ax + 2} cy={ay + 130} r={26} w={16} />
 				</Svg>
 				<Tag at={c6.mainland} x={SF_SHORE.x + 70} y={ay + 150} text="1.25 MILES" size={44} />
-				<Hand at={c6.mainland} x={SF_SHORE.x - 30} y={SF_SHORE.y + 70} text="mainland" size={90} rot={-6} />
+				<Hand at={c6.mainland} x={SF_SHORE.x - 90} y={SF_SHORE.y - 30} text="mainland" size={90} rot={-6} />
 			</Win>
 			{/* P11b the water is the real challenge */}
 			<Win a={c11.crossing - 0.3} b={PE[11]}>
@@ -940,13 +940,13 @@ const WorldItems: React.FC = () => {
 			{/* P16 the night: prison on the island */}
 			<Win a={P[16]} b={PE[16]}>
 				<Pop at={P[16]} x={ax + 2} y={ay + 10} anchor="bottom" fade>
-					<Spr src="cellhouse" h={260} />
+					<Cellhouse h={260} />
 				</Pop>
 			</Win>
 			{/* P19 edge of the island, raft, the bay */}
 			<Win a={P[19]} b={PE[19]}>
 				<Pop at={P[19]} x={ax - 6} y={ay - 6} anchor="bottom" fade>
-					<Spr src="cellhouse" h={380} />
+					<Cellhouse h={380} />
 				</Pop>
 				{['morris', 'john', 'clarence'].map((s, i) => (
 					<Pop key={s} at={c19.edge + i * 0.12} x={ax + 18 + i * 3} y={ay + 14 + i * 2} anchor="bottom" scale={0.45}>
@@ -1084,7 +1084,7 @@ const Captions: React.FC = () => {
 	if (!c) return null;
 	const k = clamp((t - c.s) / 0.12);
 	return (
-		<div style={{position: 'absolute', left: 60, right: 60, top: 1430, textAlign: 'center', fontFamily: 'Inter', fontWeight: 600, fontSize: 50, color: '#fff', opacity: k, transform: `translateY(${(1 - k) * 8}px)`, textShadow: '0 2px 8px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9)'}}>
+		<div style={{position: 'absolute', left: 60, right: 60, top: 1200, textAlign: 'center', fontFamily: 'Inter', fontWeight: 600, fontSize: 50, color: '#fff', opacity: k, transform: `translateY(${(1 - k) * 8}px)`, textShadow: '0 2px 8px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9)'}}>
 			{c.t}
 		</div>
 	);

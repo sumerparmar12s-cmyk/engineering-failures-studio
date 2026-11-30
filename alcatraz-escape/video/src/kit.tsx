@@ -162,7 +162,7 @@ export const Hand: React.FC<{at: number; out?: number; x: number; y: number; tex
 				color,
 				whiteSpace: 'nowrap',
 				textShadow: shadow,
-				clipPath: `inset(-30% ${100 - p * 100}% -30% -10%)`,
+				clipPath: `inset(-40% ${(1 - p) * 115 - 15}% -40% -15%)`,
 				opacity: o,
 				lineHeight: 1,
 			}}
