@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#B22234;--blue:#3C3B6E;--ink:#f3f4f8;--mute:#a9adbd;--gold:#f5c542;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12)}
+html,body{width:1080px;background:#101218}
+body{font-family:Inter,sans-serif;color:var(--ink)}
+.poster{width:1080px;height:1920px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 600px at 50% 30%,rgba(60,59,110,.45),transparent 70%),
+    radial-gradient(700px 500px at 100% 100%,rgba(178,34,52,.25),transparent 70%),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/90px 90px,
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/90px 90px,
+    #12141c;
+  padding:56px 60px 50px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pill{font-weight:700;font-size:22px;letter-spacing:.18em;text-transform:uppercase;padding:12px 22px;border:1.5px solid var(--gold);color:var(--gold);border-radius:100px}
+.pill2{font-weight:600;font-size:22px;color:var(--mute);letter-spacing:.08em}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:94px;line-height:1;letter-spacing:.01em;margin-top:30px;text-transform:uppercase}
+h1 span{color:#7fb2ff}
+.sub{font-size:28px;color:var(--mute);margin-top:14px;line-height:1.4}
+.flagwrap{margin:30px auto 0;position:relative;width:820px}
+.flagwrap svg{display:block;width:820px;filter:drop-shadow(0 0 40px rgba(255,255,255,.22)) drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+.badge{position:absolute;width:58px;height:58px;border-radius:50%;background:var(--gold);color:#14161f;font:800 30px Inter;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(245,197,66,.25),0 6px 16px rgba(0,0,0,.5)}
+.parts{display:grid;gap:12px;margin-top:34px}
+.part{display:flex;gap:24px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 24px}
+.part .badge{position:static;flex:none;width:54px;height:54px;font-size:28px}
+.part h3{font-size:31px;font-weight:800;margin-bottom:4px}
+.part p{font-size:25px;line-height:1.38;color:#d3d6e2}
+.part b{color:#fff}
+.sec{font-family:Anton;font-size:40px;letter-spacing:.04em;margin-top:26px;text-transform:uppercase;display:flex;align-items:center;gap:18px}
+.sec:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+.c{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.c .sw{height:62px;display:flex;align-items:flex-end;padding:0 20px 10px;font:800 26px Inter;letter-spacing:.06em}
+.c p{padding:14px 20px 16px;font-size:23px;line-height:1.35;color:#d3d6e2}
+.c p b{color:#fff;display:block;font-size:27px;margin-bottom:4px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;margin-bottom:18px}
+.f{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px}
+.f .n{font-family:Anton;font-size:46px;color:var(--gold);line-height:1.1}
+.f .l{font-size:20px;color:var(--mute);margin-top:6px;line-height:1.3}
+.tip{margin-top:auto;display:flex;gap:22px;align-items:center;border:2px solid rgba(245,197,66,.7);border-radius:26px;padding:20px 26px;background:rgba(245,197,66,.07)}
+.tip .ic{font-size:52px;flex:none}
+.tip p{font-size:24px;line-height:1.42;font-style:italic;color:#eef}
+.tip b{color:var(--gold);font-style:normal}
+</style><style>
+.poster{height:1350px;padding:40px 52px 40px}
+.pill{font-size:18px;padding:9px 18px}.pill2{font-size:19px}
+h1{font-size:68px;margin-top:20px;white-space:nowrap}
+.flagwrap{width:620px;margin:26px auto 0}.flagwrap svg{width:620px}
+.flagwrap .badge{width:46px;height:46px;font-size:24px}
+.flagwrap .b1{left:100px!important;top:63px!important}
+.flagwrap .b2{left:450px!important;top:128px!important}
+.flagwrap .b3{left:220px!important;top:149px!important}
+.parts{gap:10px;margin-top:16px}
+.part{padding:12px 20px;gap:18px;border-radius:18px}
+.part .badge{width:42px;height:42px;font-size:22px}
+.part h3{font-size:25px;margin-bottom:2px}.part p{font-size:20px;line-height:1.35}
+.sec{font-size:30px;margin-top:14px}
+.colors{gap:12px;margin-top:12px}
+.c{border-radius:16px}.c .sw{height:44px;font-size:20px;padding:0 16px 8px}
+.c p{padding:10px 16px 12px;font-size:18px}.c p b{font-size:21px}
+.facts{gap:10px;margin-top:14px;margin-bottom:14px}.f{padding:8px 6px;border-radius:14px}
+.f .n{font-size:34px}.f .l{font-size:16px;margin-top:2px}
+.tip{padding:14px 20px;gap:16px;border-radius:18px}.tip .ic{font-size:38px}.tip p{font-size:19px}
+</style></head><body>
+<div class="poster">
+  <div class="top"><div class="pill">Flag Decoded</div><div class="pill2">🇺🇸 United States of America</div></div>
+  <h1>Why the <span>US flag</span> looks like this</h1>
+
+  <div class="flagwrap">
+    <svg id="flag" viewBox="0 0 1900 1000"></svg>
+    <div class="badge b1" style="left:136px;top:88px">1</div>
+    <div class="badge b2" style="left:600px;top:172px">2</div>
+    <div class="badge b3" style="left:296px;top:200px">3</div>
+  </div>
+
+  <div class="parts">
+    <div class="part"><div class="badge">1</div><div><h3>50 white stars</h3><p>One star for each of the <b>50 states</b>. A new star is added on the 4th of July after a state joins — the last one was <b>Hawaii, 1960</b>.</p></div></div>
+    <div class="part"><div class="badge">2</div><div><h3>13 red &amp; white stripes</h3><p>The <b>13 original colonies</b> that declared independence from Britain in <b>1776</b>. 7 red + 6 white, starting and ending with red.</p></div></div>
+    <div class="part"><div class="badge">3</div><div><h3>The blue “Union”</h3><p>The blue box (canton) shows the states <b>united together</b> — a “new constellation” of stars on blue sky.</p></div></div>
+  </div>
+
+  <div class="sec">What the colours mean</div>
+  <div class="colors">
+    <div class="c"><div class="sw" style="background:var(--red)">RED</div><p><b>Valour</b>Hardiness, courage and bravery.</p></div>
+    <div class="c"><div class="sw" style="background:#fff;color:#14161f">WHITE</div><p><b>Purity</b>Innocence and peace.</p></div>
+    <div class="c"><div class="sw" style="background:var(--blue)">BLUE</div><p><b>Justice</b>Vigilance and perseverance.</p></div>
+  </div>
+
+  <div class="facts">
+    <div class="f"><div class="n">1777</div><div class="l">First adopted<br>14 June</div></div>
+    <div class="f"><div class="n">27</div><div class="l">Official<br>versions</div></div>
+    <div class="f"><div class="n">10:19</div><div class="l">Official<br>ratio</div></div>
+    <div class="f"><div class="n">1960</div><div class="l">Current design<br>since</div></div>
+  </div>
+
+  <div class="tip"><div class="ic">💡</div><p><b>Did you know?</b> Today’s 50-star design began as a <b>school project</b> by 17-year-old Robert Heft (1958) — he got a B-minus!</p></div>
+</div>
+<script>
+const s=document.getElementById('flag'),H=1000,W=1900,sh=H/13,ns='http://www.w3.org/2000/svg';
+const add=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
+add('rect',{width:W,height:H,fill:'#fff'});
+for(let i=0;i<13;i+=2)add('rect',{y:i*sh,width:W,height:sh,fill:'#B22234'});
+const cw=0.76*H,ch=7*sh;add('rect',{width:cw,height:ch,fill:'#3C3B6E'});
+const r=0.0616*H/2,pts=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*0.382:r;pts.push([Math.cos(a)*rr,Math.sin(a)*rr])}
+const star=(x,y)=>add('polygon',{points:pts.map(p=>(p[0]+x).toFixed(2)+','+(p[1]+y).toFixed(2)).join(' '),fill:'#fff'});
+const E=0.054*H,G=0.063*H;
+for(let row=0;row<9;row++){const y=E*(row+1);if(row%2===0)for(let j=0;j<6;j++)star(G*(1+2*j),y);else for(let j=0;j<5;j++)star(G*(2+2*j),y)}
+</script>
+</body></html>
