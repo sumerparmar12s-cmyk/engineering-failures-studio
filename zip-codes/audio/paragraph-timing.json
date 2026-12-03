@@ -1,0 +1,44 @@
+[
+ {
+  "para": 1,
+  "start": 0.0,
+  "end": 6.024,
+  "text": "Your ZIP code isn't random. Every one of its five digits tells the mail exactly where to go."
+ },
+ {
+  "para": 2,
+  "start": 6.474,
+  "end": 19.09,
+  "text": "Before 1963, most of America's mail was sorted by hand, and the system was drowning in letters. So the Post Office introduced the ZIP code. ZIP stands for Zone Improvement Plan."
+ },
+ {
+  "para": 3,
+  "start": 19.44,
+  "end": 32.675,
+  "text": "The first digit splits the country into ten big regions, from zero in the Northeast to nine on the West Coast. So mail for Boston starts with a zero, and mail for Los Angeles starts with a nine."
+ },
+ {
+  "para": 4,
+  "start": 32.975,
+  "end": 39.931,
+  "text": "The next two digits point to a central sorting facility. And the last two narrow it down to your local post office."
+ },
+ {
+  "para": 5,
+  "start": 40.281,
+  "end": 51.988,
+  "text": "Some ZIP codes are famous. Two-oh-five-hundred belongs to the White House. And one-two-three-four-five goes to a company in New York, which gets letters addressed to Santa every year."
+ },
+ {
+  "para": 6,
+  "start": 52.338,
+  "end": 61.809,
+  "text": "Today, there are more than forty-one thousand ZIP codes, and the Postal Service handles over three hundred million pieces of mail every single day."
+ },
+ {
+  "para": 7,
+  "start": 62.209,
+  "end": 64.818,
+  "text": "All of it, guided by five little numbers."
+ }
+]

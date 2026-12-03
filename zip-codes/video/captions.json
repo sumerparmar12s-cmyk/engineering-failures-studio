@@ -1,0 +1,317 @@
+[
+{
+"t": "Your ZIP code",
+"s": 0.0,
+"e": 0.8
+},
+{
+"t": "isn't random",
+"s": 0.8,
+"e": 2.11
+},
+{
+"t": "Every one of",
+"s": 2.16,
+"e": 2.64
+},
+{
+"t": "its five digits",
+"s": 2.64,
+"e": 3.6
+},
+{
+"t": "tells the mail",
+"s": 3.6,
+"e": 4.52
+},
+{
+"t": "exactly where to",
+"s": 4.52,
+"e": 5.64
+},
+{
+"t": "go",
+"s": 5.64,
+"e": 6.35
+},
+{
+"t": "Before 1963",
+"s": 6.5,
+"e": 8.03
+},
+{
+"t": "most of America's",
+"s": 8.48,
+"e": 9.36
+},
+{
+"t": "mail was sorted",
+"s": 9.36,
+"e": 10.18
+},
+{
+"t": "by hand",
+"s": 10.18,
+"e": 10.96
+},
+{
+"t": "and the system",
+"s": 10.96,
+"e": 12.02
+},
+{
+"t": "was drowning in",
+"s": 12.02,
+"e": 13.04
+},
+{
+"t": "letters",
+"s": 13.04,
+"e": 13.75
+},
+{
+"t": "So the Post",
+"s": 13.88,
+"e": 14.4
+},
+{
+"t": "Office introduced the",
+"s": 14.4,
+"e": 15.7
+},
+{
+"t": "ZIP code",
+"s": 15.7,
+"e": 16.71
+},
+{
+"t": "ZIP stands for",
+"s": 16.88,
+"e": 17.66
+},
+{
+"t": "Zone Improvement Plan",
+"s": 17.66,
+"e": 19.35
+},
+{
+"t": "The first digit",
+"s": 19.42,
+"e": 20.22
+},
+{
+"t": "splits the country",
+"s": 20.22,
+"e": 21.16
+},
+{
+"t": "into ten big",
+"s": 21.16,
+"e": 22.02
+},
+{
+"t": "regions",
+"s": 22.02,
+"e": 22.96
+},
+{
+"t": "from zero in",
+"s": 22.96,
+"e": 23.96
+},
+{
+"t": "the Northeast to",
+"s": 23.96,
+"e": 24.88
+},
+{
+"t": "nine on the",
+"s": 24.88,
+"e": 25.88
+},
+{
+"t": "West Coast",
+"s": 25.88,
+"e": 26.75
+},
+{
+"t": "So mail for",
+"s": 27.02,
+"e": 27.88
+},
+{
+"t": "Boston starts with",
+"s": 27.88,
+"e": 28.96
+},
+{
+"t": "a zero",
+"s": 28.96,
+"e": 29.76
+},
+{
+"t": "and mail for",
+"s": 29.76,
+"e": 30.7
+},
+{
+"t": "Los Angeles starts",
+"s": 30.7,
+"e": 31.9
+},
+{
+"t": "with a nine",
+"s": 31.9,
+"e": 32.97
+},
+{
+"t": "The next two",
+"s": 33.08,
+"e": 33.56
+},
+{
+"t": "digits point to",
+"s": 33.56,
+"e": 34.5
+},
+{
+"t": "a central sorting",
+"s": 34.5,
+"e": 35.46
+},
+{
+"t": "facility",
+"s": 35.46,
+"e": 36.06
+},
+{
+"t": "And the last",
+"s": 36.06,
+"e": 36.96
+},
+{
+"t": "two narrow it",
+"s": 36.96,
+"e": 38.0
+},
+{
+"t": "down to your",
+"s": 38.0,
+"e": 38.64
+},
+{
+"t": "local post office",
+"s": 38.64,
+"e": 40.07
+},
+{
+"t": "Some ZIP codes",
+"s": 40.38,
+"e": 41.16
+},
+{
+"t": "are famous",
+"s": 41.16,
+"e": 42.29
+},
+{
+"t": "20500 belongs to",
+"s": 42.66,
+"e": 44.24
+},
+{
+"t": "the White House",
+"s": 44.24,
+"e": 45.02
+},
+{
+"t": "And 12345 goes",
+"s": 45.02,
+"e": 47.3
+},
+{
+"t": "to a company",
+"s": 47.3,
+"e": 48.04
+},
+{
+"t": "in New York",
+"s": 48.04,
+"e": 48.9
+},
+{
+"t": "which gets letters",
+"s": 48.9,
+"e": 50.08
+},
+{
+"t": "addressed to Santa",
+"s": 50.08,
+"e": 51.12
+},
+{
+"t": "every year",
+"s": 51.12,
+"e": 52.33
+},
+{
+"t": "Today",
+"s": 52.38,
+"e": 52.96
+},
+{
+"t": "there are more",
+"s": 52.96,
+"e": 53.46
+},
+{
+"t": "than 41,000 ZIP",
+"s": 53.46,
+"e": 55.18
+},
+{
+"t": "codes",
+"s": 55.18,
+"e": 55.93
+},
+{
+"t": "and the Postal",
+"s": 55.93,
+"e": 56.8
+},
+{
+"t": "Service handles over",
+"s": 56.8,
+"e": 58.06
+},
+{
+"t": "300 million pieces of",
+"s": 58.06,
+"e": 59.96
+},
+{
+"t": "mail every single",
+"s": 59.96,
+"e": 61.34
+},
+{
+"t": "day",
+"s": 61.34,
+"e": 62.13
+},
+{
+"t": "All of it",
+"s": 62.24,
+"e": 62.8
+},
+{
+"t": "guided by five",
+"s": 62.8,
+"e": 63.92
+},
+{
+"t": "little numbers",
+"s": 63.92,
+"e": 64.87
+}
+]
