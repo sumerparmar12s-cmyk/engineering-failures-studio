@@ -136,6 +136,7 @@ Used already (do NOT reuse these styles next):
 - Cold open on the climax ("In 1814, British soldiers ate the President's dinner...") (War of 1812)
 - Mystery question ("Washington, D.C. is not in any state. Why?") (D.C. reel)
 - Object POV / secret code ("See this sign? I-95. That number isn't random. It's a secret code.") (Highway numbers)
+- Character speaks first / argument ("It's exactly noon." "No! It's 12:31!" "Both were right.") (Day of Two Noons)
 Fresh styles to rotate: wrong-answer quiz ("Most Americans think X. Wrong."), countdown/number ("3 mistakes that..."),
 character speaks first (a country says a funny line before narration), myth-bust ("Your history book lied about..."),
 "What if" alternate history, object POV ("This cannonball..."), visual mystery (show a strange map, ask what happened), price/stat shock.
