@@ -409,18 +409,20 @@ const Captions: React.FC<{t: number}> = ({t}) => {
 	);
 };
 
-export const UsaGrowth: React.FC = () => {
+export const UsaGrowth: React.FC<{audioOnly?: boolean}> = ({audioOnly}) => {
 	const frame = useCurrentFrame();
 	const {fps, width, height} = useVideoConfig();
 	const t = frame / fps;
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
+			{audioOnly ? null : <>
 			<ThreeCanvas width={width} height={height} gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, near: 1, far: 3000, position: [0, 300, 250]}}>
 				<Scene />
 			</ThreeCanvas>
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%)'}} />
 			<Overlays t={t} />
 			<Captions t={t} />
+			</>}
 			<Audio src={staticFile('voiceover.mp3')} />
 			<Audio src={staticFile('sfx/music.mp3')} volume={(f) => 0.14 * (1 - clamp((f / fps - END) / 1.2))} />
 			{SFX.map(([st, name, vol], i) => (
