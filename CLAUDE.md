@@ -16,6 +16,8 @@ The owner writes scripts in Hindi; the video is narrated in **US English**.
   - Parts 2+ start with a "PART n" badge + a **new strong, factual hook from that part's content**, then a short recap ("Previously: … Part 1 is on my account."). Say **"my account"**, never "my profile" (posted on Facebook and YouTube).
   - Every part ends with a short follow card: "Part n is coming next. Follow, so you don't miss it." / last part: "Follow for more true stories like this." No engagement bait (no "comment/like/share/tag").
   - Give a separate title for each part.
+- **Follow/subscribe end card (every video):** last ~3–4 s, voice: "If you enjoyed this, follow on Instagram and Facebook, and subscribe on YouTube, for the next episode." On screen: Instagram, Facebook and YouTube **logos** (no handle/name). No engagement bait (no comment/like/share/tag asks).
+- **3D city/country-growth style (reference: "Jodhpur kaise bada"):** real terrain (elevation tiles) + satellite texture, dense detailed buildings (roofs, windows, trees, roads), construction animations (floor by floor, cranes), cinematic drone camera, haze/sun. Plain boxes on flat sand is NOT good enough.
 - **Clips:** when asked to split, cut at sentence gaps into ~30 s parts, **no "Part 1/2" text** on the clips.
 - Deliver a compressed copy of the full video too (≈30–40 MB), the full render is too big to download.
 - Titles/hashtags for Facebook: short, emoji ok, factual, no clickbait, no violent wording, 5 hashtags.
