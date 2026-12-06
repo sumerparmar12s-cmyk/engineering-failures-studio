@@ -11,21 +11,21 @@ import geo from '../public/img/geo.json';
 import {clamp, ease, easeOut, END, lerp, P, track, w} from './kit';
 
 // ======================= CUES =======================
-const c1 = {y1776: w('In 1776', 1), strip: w('thin strip', 1), thirteen: w('Thirteen colonies', 1), how: w('So how', 1), grow: w('grow into this', 1)};
-const c2 = {y1783: w('In 1783', 2), war: w('Revolutionary War', 2), britain: w('Britain', 2), east: w('east of the Mississippi', 2)};
-const c3 = {y1803: w('In 1803', 3), lp: w('Louisiana Purchase', 3), doubled: w('doubled', 3), cents: w('three cents', 3)};
-const c4 = {fl: w('Florida', 4), y1819: w('1819', 4), tx: w('Texas joined', 4), or: w('Oregon', 4), y1848: w('in 1848', 4), ca: w('California', 4), sw: w('the Southwest', 4)};
+const c1 = {deal: w('single deal', 1), doubled: w('doubled in size', 1), cents: w('three cents', 1), but: w('But in 1776', 1), y1776: w('in 1776', 1), thirteen: w('thirteen colonies', 1), how: w('So how', 1), grow: w('grow into this', 1)};
+const c2 = {step: w('Step one', 2), y1783: w('1783', 2), war: w('Revolutionary War', 2), britain: w('Britain', 2), east: w('east of the Mississippi', 2)};
+const c3 = {step: w('Step two', 3), y1803: w('1803', 3), lp: w('Louisiana Purchase', 3), france: w('from France', 3), doubled: w('doubled', 3)};
+const c4 = {fast: w('filled in fast', 4), fl: w('Florida', 4), y1819: w('1819', 4), tx: w('Texas', 4), or: w('Oregon', 4), y1848: w('in 1848', 4), ca: w('California', 4), sw: w('Southwest', 4)};
 const c5 = {y1867: w('In 1867', 5), ak: w('Alaska', 5), cents: w('two cents', 5), y1869: w('in 1869', 5), rail: w('a railroad', 5), coasts: w('both coasts', 5)};
 const c6 = {hi: w('Hawaii joined', 6), y1959: w('in 1959', 6), states: w('became states', 6), fifty: w('fifty', 6)};
-const c7 = {from: w('From thirteen', 7), fifty: w('fifty states', 7), years: w('two hundred years', 7)};
+const c7 = {from: w('Thirteen colonies', 7), fifty: w('fifty states', 7), years: w('two hundred years', 7)};
 const c8 = {follow: w('follow on Instagram', 8), fb: w('Facebook', 8), sub: w('subscribe on YouTube', 8)};
 
 // ======================= SOUND =======================
 const SFX: [number, string, number][] = [
-	[0, 'whoosh', 0.45], [c1.y1776, 'hit', 0.6], [c1.thirteen, 'sparkle', 0.45], [c1.grow - 0.3, 'riser', 0.45], [c1.grow + 0.2, 'boom', 0.6],
-	[c2.y1783, 'hit', 0.55], [c2.east, 'whoosh', 0.5],
-	[c3.y1803, 'hit', 0.55], [c3.lp, 'boom', 0.6], [c3.doubled, 'riser', 0.35], [c3.cents, 'ding', 0.45],
-	[c4.fl, 'pop', 0.5], [c4.tx, 'pop', 0.5], [c4.or, 'pop', 0.5], [c4.ca, 'boom', 0.5],
+	[0, 'whoosh', 0.45], [c1.deal, 'boom', 0.65], [c1.cents, 'ding', 0.45], [c1.but - 0.1, 'swipe', 0.5], [c1.y1776, 'hit', 0.6], [c1.thirteen, 'sparkle', 0.45], [c1.grow - 0.3, 'riser', 0.45], [c1.grow + 0.2, 'boom', 0.6],
+	[c2.step, 'pop', 0.5], [c2.y1783, 'hit', 0.55], [c2.east, 'whoosh', 0.5],
+	[c3.step, 'pop', 0.5], [c3.y1803, 'hit', 0.55], [c3.lp, 'boom', 0.6], [c3.doubled, 'ding', 0.45],
+	[c4.fast, 'whoosh', 0.45], [c4.fl, 'pop', 0.5], [c4.tx, 'pop', 0.5], [c4.or, 'pop', 0.5], [c4.ca, 'boom', 0.5],
 	[c5.y1867, 'hit', 0.55], [c5.ak, 'whoosh', 0.5], [c5.cents, 'ding', 0.4], [c5.y1869, 'hit', 0.5], [c5.rail, 'engine', 0.55],
 	[c6.hi, 'whoosh', 0.5], [c6.y1959, 'hit', 0.55], [c6.states, 'sparkle', 0.5], [c6.fifty, 'ding', 0.45],
 	[c7.from - 0.2, 'riser', 0.45], [c7.fifty, 'boom', 0.6],
@@ -38,10 +38,12 @@ const ACQ: number[] = [0, c1.y1776 + 0.4, c2.britain, c3.lp, c4.fl, c4.tx, c4.or
 const COLORS = ['#000000', '#ff4d6d', '#ff8c1a', '#f7c600', '#3fbf6f', '#18b5a8', '#3a86ff', '#8338ec', '#f15bb5', '#00a6ed', '#ffd21f'];
 const PREVIEW: [number, number] = [c1.grow - 0.1, P[2] - 0.25]; // hook: flash the finished map, then rewind
 const alphaOf = (id: number, t: number) => {
+	if (t < c1.but - 0.1) return id === 3 ? clamp((t - c1.deal + 0.3) / 0.5) : id === 1 || id === 2 ? 0.0 : 0;
 	if (t > PREVIEW[0] && t < PREVIEW[1]) return id === 1 ? 1 : clamp(Math.min((t - PREVIEW[0]) / 0.35, (PREVIEW[1] - t) / 0.3));
 	return clamp((t - ACQ[id]) / 0.7);
 };
 const flashOf = (id: number, t: number) => {
+	if (id === 3 && t < c1.but - 0.1) return clamp((t - c1.deal) / 0.6) * (0.6 + 0.4 * Math.sin(t * 6));
 	const d = t - ACQ[id];
 	let f = d > 0 && d < 1.6 ? Math.sin(Math.min(1, d / 1.6) * Math.PI) : 0;
 	if (id >= 9) {
@@ -234,7 +236,9 @@ const [orx, orz] = uv2xz(...A.or);
 const [txx, txz] = uv2xz(...A.tx);
 // [t, px,py,pz, lx,ly,lz]
 const CAMK: number[][] = [
-	[0, col13x + 60, 38, col13z + 70, col13x - 5, 0, col13z - 5],
+	[0, lpx + 20, 300, lpz + 260, lpx, 0, lpz],
+	[c1.but - 0.2, lpx + 10, 270, lpz + 230, lpx, 0, lpz],
+	[c1.y1776 + 0.6, col13x + 60, 45, col13z + 75, col13x - 5, 0, col13z - 5],
 	[c1.how, col13x + 45, 70, col13z + 95, col13x - 12, 0, col13z - 10],
 	[c1.grow + 0.4, 0, 330, 240, -10, 0, -25],
 	[P[2] - 0.2, 10, 310, 230, -10, 0, -25],
@@ -244,12 +248,12 @@ const CAMK: number[][] = [
 	[c4.fl, lpx + 70, 220, lpz + 240, lpx + 40, 0, lpz + 30],
 	[c4.or, txx - 20, 260, txz + 230, txx - 50, 0, txz - 40],
 	[c4.ca + 0.4, orx + 40, 270, orz + 300, orx + 30, 0, orz + 70],
-	[c5.ak - 0.2, akx + 40, 150, akz + 170, akx + 10, 0, akz - 5],
-	[c5.y1869 - 0.2, akx + 40, 150, akz + 170, akx + 10, 0, akz - 5],
+	[c5.ak - 0.2, akx + 40, 150, akz + 190, akx + 10, 0, akz + 28],
+	[c5.y1869 - 0.2, akx + 40, 150, akz + 190, akx + 10, 0, akz + 28],
 	[c5.rail + 0.4, -40, 220, 200, -50, 0, -30],
 	[c6.hi - 0.3, -40, 220, 200, -50, 0, -30],
-	[c6.hi + 0.4, hix + 10, 90, hiz + 110, hix, 0, hiz - 5],
-	[c6.y1959, hix + 10, 90, hiz + 110, hix, 0, hiz - 5],
+	[c6.hi + 0.4, hix + 10, 90, hiz + 125, hix, 0, hiz + 16],
+	[c6.y1959, hix + 10, 90, hiz + 125, hix, 0, hiz + 16],
 	[c6.states, -50, 300, 300, -50, 0, 40],
 	[c7.from, 0, 340, 270, -10, 0, -15],
 	[END + 2, 0, 320, 250, -10, 0, -15],
@@ -260,7 +264,7 @@ const CameraRig: React.FC<{t: number}> = ({t}) => {
 	const F = 1.18;
 	const [px, py, pz] = [lx + (px0 - lx) * F, ly + (py0 - ly) * F, lz + (pz0 - lz) * F];
 	camera.position.set(px, py, pz);
-	camera.lookAt(lx, ly, lz);
+	camera.lookAt(lx, ly, lz - (py - ly) * 0.22);
 	(camera as THREE.PerspectiveCamera).fov = 40;
 	(camera as THREE.PerspectiveCamera).far = 3000;
 	camera.updateProjectionMatrix();
@@ -295,7 +299,7 @@ const GOLD: React.CSSProperties = {
 	lineHeight: 1,
 };
 const fadeK = (t: number, at: number, out: number) => (t < at || t > out + 0.25 ? 0 : Math.min(easeOut((t - at) / 0.3), t > out ? 1 - (t - out) / 0.25 : 1));
-const Year: React.FC<{t: number; at: number; out: number; text: string; y?: number; size?: number}> = ({t, at, out, text, y = 350, size = 170}) => {
+const Year: React.FC<{t: number; at: number; out: number; text: string; y?: number; size?: number}> = ({t, at, out, text, y = 330, size = 160}) => {
 	const k = fadeK(t, at, out);
 	if (k <= 0) return null;
 	return (
@@ -304,7 +308,7 @@ const Year: React.FC<{t: number; at: number; out: number; text: string; y?: numb
 		</div>
 	);
 };
-const Ribbon: React.FC<{t: number; at: number; out: number; small?: string; big: string; y?: number; color?: string}> = ({t, at, out, small, big, y = 600, color = '#ffd23f'}) => {
+const Ribbon: React.FC<{t: number; at: number; out: number; small?: string; big: string; y?: number; color?: string}> = ({t, at, out, small, big, y = 560, color = '#ffd23f'}) => {
 	const k = fadeK(t, at, out);
 	if (k <= 0) return null;
 	return (
@@ -314,7 +318,7 @@ const Ribbon: React.FC<{t: number; at: number; out: number; small?: string; big:
 		</div>
 	);
 };
-const Headline: React.FC<{t: number; at: number; out: number; a: string; b: string; y?: number}> = ({t, at, out, a, b, y = 600}) => {
+const Headline: React.FC<{t: number; at: number; out: number; a: string; b: string; y?: number}> = ({t, at, out, a, b, y = 540}) => {
 	const k = fadeK(t, at, out);
 	if (k <= 0) return null;
 	return (
@@ -359,15 +363,19 @@ const Overlays: React.FC<{t: number}> = ({t}) => (
 			<div style={{background: '#120b04', color: '#ffd23f', padding: '2px 12px'}}>USA: HOW IT GREW</div>
 			<div style={{background: '#ff4d6d', color: '#fff', padding: '2px 12px'}}>1776 → 1959</div>
 		</div>
+		<Ribbon t={t} at={c1.deal} out={c1.cents - 0.1} small="one deal" big="SIZE ×2" />
+		<Ribbon t={t} at={c1.cents} out={c1.but - 0.15} small="price" big="≈ 3¢ PER ACRE" color="#fff6d8" />
 		<Year t={t} at={c1.y1776} out={c1.how - 0.1} text="1776" />
 		<Ribbon t={t} at={c1.thirteen} out={c1.how - 0.1} small="along the Atlantic" big="13 COLONIES" color="#ff8fa3" />
 		<Headline t={t} at={c1.how} out={P[2] - 0.3} a="HOW DID IT GROW" b="INTO THIS?" />
+		<Ribbon t={t} at={c2.step} out={c2.y1783 - 0.05} big="STEP 1" y={420} color="#ffffff" />
 		<Year t={t} at={c2.y1783} out={P[3] - 0.15} text="1783" />
 		<Ribbon t={t} at={c2.britain} out={P[3] - 0.15} small="from Britain" big="EAST OF THE MISSISSIPPI" color="#ffb066" />
+		<Ribbon t={t} at={c3.step} out={c3.y1803 - 0.05} big="STEP 2" y={420} color="#ffffff" />
 		<Year t={t} at={c3.y1803} out={c3.doubled - 0.1} text="1803" />
 		<Ribbon t={t} at={c3.lp} out={c3.doubled - 0.1} small="from France" big="LOUISIANA PURCHASE" />
-		<Headline t={t} at={c3.doubled} out={P[4] - 0.15} a="SIZE" b="×2" y={350} />
-		<Ribbon t={t} at={c3.cents} out={P[4] - 0.15} small="price" big="≈ 3¢ PER ACRE" color="#fff6d8" />
+		<Headline t={t} at={c3.doubled} out={P[4] - 0.15} a="SIZE" b="×2" y={340} />
+		<Ribbon t={t} at={c3.doubled + 0.2} out={P[4] - 0.15} small="≈ 3¢ per acre" big="DOUBLED" color="#fff6d8" />
 		<Year t={t} at={c4.fl} out={c4.tx - 0.1} text="1819" />
 		<Ribbon t={t} at={c4.fl} out={c4.tx - 0.1} small="from Spain" big="FLORIDA" color="#8be3a5" />
 		<Year t={t} at={c4.tx} out={c4.or - 0.1} text="1845" />
