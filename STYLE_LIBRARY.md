@@ -1,5 +1,26 @@
 # Style library: map-explainer reels (learned from reference videos)
 
+## STORY ENGINE: the 4-step "dopamine loop" (user, Dec 9 2026) - MUST be used in EVERY script from now on
+Learned from a reference reel the user sent (a 49 s Hindi explainer about addictive storytelling). The user said:
+"exactly this way". Every script is built as a chain of loops; each loop has these 4 steps, in order:
+1. STAKES - make the viewer care first. Three things: a CHARACTER to root for, something AT STAKE, and URGENCY
+   (a deadline / a clock / "if X doesn't happen by Y, Z is lost"). Stakes only need to be RELEVANT, not life-or-death.
+   Show the stake on screen as a concrete, visual counter (progress bar, clock, money left, days left, miles left).
+2. BIG QUESTION - open a curiosity gap the viewer needs answered ("17 days before... what happened next?").
+   Stakes = attention, question = curiosity; you need BOTH, then people keep watching.
+3. HEAD FAKE - let the viewer expect A, then show B (plot twist). Set up the obvious answer, then flip it.
+   On screen: an "A vs B" beat, a big "PLOT TWIST" style moment. This contrast is what stops them leaving.
+4. RE-HOOK - the moment one loop closes, open the next one immediately (new stake/question in the same breath).
+   Never leave a "resolved, nothing pending" gap: that is where people swipe away.
+Script checklist (write it into each reel's script.md as a short table before the narration):
+- Line 1 = hook that already contains a character + a stake (no slow setup).
+- Name the loops: Loop 1 (stakes / question / head fake / re-hook), Loop 2 ..., final loop pays off the very first question.
+- At least 2-3 head fakes per 70 s reel; every one shown visually (expectation card -> reveal).
+- A visible stakes/progress element on screen that updates as the story moves.
+- Visual pacing from the reference: a new visual every ~2-5 s, short punchy on-screen headings, a keyword card per beat,
+  pop-in cards, a progress bar at the bottom.
+- The reference ends with "save / follow / comment" asks. OUR standing rule still wins: no follow/like bait, no channel name.
+
 ## USER VERDICT (most important, Nov 2026)
 - LIKED: Point Roberts reel (reels/pointroberts): 3D tilted procedural map, cars/bus moving on routes, relaxed pace, Kokoro am_michael voice.
 - DISLIKED: Manhattan-for-nutmeg (engine v2): too fast, parchment vector map not liked, Chatterbox voice sounded "AI". Do NOT use that style/voice.
