@@ -32,8 +32,8 @@ Next:
 - 3d/: own script.md, Kokoro am_michael VO (speed 1.12, 30 s), word timings, comp/audio.py (self-synth SFX at 0.3, no music),
   comp/edit.py (2-3 word white captions with soft shadow at y~1330, phone encode -> 3d/out/lock.mp4).
   (reels/lock/script.md, vo/, comp/edit.py belong to the separate AI-photo version made by another session - leave them.)
-- Kaggle: kernel runs, but gets NO GPU and NO internet even with --accelerator NvidiaTeslaT4 (nvidia-smi missing, DNS fails).
-  Most likely the Kaggle account is not phone-verified (needed for GPU + internet). Until then, renders run here on CPU
-  (EEVEE via Mesa llvmpipe: apt libegl1 libgl1-mesa-dri; Blender 4.2.3 in the scratchpad).
-- Next: user approves the test frame -> render all 900 frames (GPU on Kaggle once verified: push "anim /kaggle/working/out/frames 0 899",
-  pull lock_raw.mp4) -> python3 3d/comp/edit.py work/lock_raw.mp4.
+- Kaggle GPU works now (account phone-verified): T4, EEVEE via NVIDIA EGL, ~4 s/frame, 900 frames in ~63 min.
+  Render: python3 comp/kaggle_render.py push "anim /kaggle/working/out/frames 0 899"; then
+  kaggle kernels output sumersingh12/lock-xray-render -p 3d/work/kout.
+- DONE (Dec 9): full render + final cut -> 3d/out/lock.mp4 (29.96 s, 1080x1920, VO + SFX + captions), sent to user.
+  Re-cut only: python3 3d/comp/edit.py 3d/work/kout/out/lock_raw.mp4 (work/ and out/ are gitignored).
