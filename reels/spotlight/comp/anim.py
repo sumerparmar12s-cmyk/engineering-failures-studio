@@ -59,7 +59,8 @@ TAB = {'girl': (-1.05, -0.2), 'guy': (3.35, 1.7), 'kid': (3.25, -2.3), 'pair1': 
        'pair2': (-1.3, -3.9), 'empty1': (3.4, 4.0), 'empty2': (-3.5, 0.4)}
 TBL = {}
 for k, (x, y) in TAB.items():
-    r = cafe.gltf('round_wooden_table_02', (x, y, 0), 45, 1.0); TBL[k] = Vector((x, y, 0.746))
+    # legs sit at (rot - 45) + k*90 deg: keep them between the sitters, never in front of their knees
+    r = cafe.gltf('round_wooden_table_02', (x, y, 0), {'single': 60}.get(k, 0), 1.0); TBL[k] = Vector((x, y, 0.746))
 CH = {}       # name -> (chair root, yaw) ; yaw = direction the sitter faces (0 = -Y)
 
 
@@ -235,16 +236,17 @@ def hand_to(P, s, tip, hand_dir, pole, grip=0.4, L=None):
     P.ik_arm(s, wrist, pole); P.aim(f'wrist.{s}', hd); P.grip(s, grip)
 
 
-def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, feet_fwd=0.5):
+def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, feet_fwd=0.5, _lift=0.0):
     """seated on its chair; arms: side -> (target, pole, grip)"""
     h = H[k]; P = h['P']; root, yaw, cp = CH[k]
     R = Rz(yaw); L = lambda v: R @ Vector(v)
     br = math.sin(t * 2 * math.pi / 3.8 + hash(k) % 7) * breathe
-    hip = cp + L((0, 0.07, 0)) + Vector((0, 0, 0.455 + 0.095 + 0.003 * br))
+    hip = cp + L((0, 0.07, 0)) + Vector((0, 0, 0.455 + 0.095 + 0.003 * br + _lift))
     P.root(R, hip)
     for i, b in enumerate(['spine05', 'spine04', 'spine03', 'spine02', 'spine01']):
         a = math.radians(lean * (0.3 + 0.18 * i) + 0.5 * br); P.aim(b, L((0, -math.sin(a), math.cos(a))))
     P.aim('neck01', L((0, -0.12, 1))); P.aim('neck02', L((0, -0.1, 1))); P.aim('neck03', L((0, -0.05, 1))); P.aim('head', L((0, -0.08, 1)))
+    arms_in, look_in = arms, look
     if callable(look): look = look(P, L)
     if look is not None: look_at_bones(P, look, look_amt)      # head first, so hands that go to the face/hair find it where it ends up
     if callable(arms): arms = arms(P, L)
@@ -260,6 +262,15 @@ def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, f
         else:   # hands resting on the thighs
             tgt = hip + L((0.16 * sd, -0.3, 0.06)); sh = P.head(f'upperarm01.{s}')
             P.ik_arm(s, tgt, sh + L((0.4 * sd, 0.3, -0.6))); P.aim(f'wrist.{s}', L((0.05 * sd, -1, -0.15))); P.grip(s, 0.35)
+    if _lift == 0.0 and k in SEAT_S:      # thighs/seat of the trousers must rest ON the cushion, not sink into it
+        Ri = R.inverted(); rig = P.rig; zmin = 9.0
+        for bn, A in SEAT_S[k].items():
+            W_ = (A @ np.array(rig.matrix_world @ rig.pose.bones[bn].matrix).T)[:, :3]
+            for q in W_:
+                lq = Ri @ (Vector(q) - cp)
+                if abs(lq.x) < 0.22 and -0.26 < lq.y < 0.2: zmin = min(zmin, q[2])
+        if zmin < SEAT_TOP - 0.006:
+            P.reset(); seat_pose(k, t, arms_in, lean, look_in, look_amt, breathe, feet_fwd, _lift=SEAT_TOP - 0.004 - zmin)
 
 
 def stand_pose(P, pos, yaw, t, lean=0.0, arms=None, look=None, look_amt=1.0, crouch=0.0, stance=0.13):
@@ -358,6 +369,34 @@ def tc_of(p0, v0, rest_z):
 
 # ------------------------------------------------------------------ the lead: walk + slip + floor + get up + walk back
 LD = H['lead']; PL = LD['P']
+# floor guard: sample skin/clothes/shoe vertices per bone (rest pose, bone space) so each posed frame can be lifted out of the floor
+import numpy as np
+def _floor_samples(h, per=160):
+    rig = h['rig']; rnd = random.Random(3); out = {}
+    for o in h['meshes']:
+        if any(x in o.name for x in ('eyelash', 'eyebrow', 'high-poly')): continue
+        Mo = o.matrix_world; names = {g.index: g.name for g in o.vertex_groups}
+        for v in o.data.vertices:
+            if not v.groups: continue
+            g = max(v.groups, key=lambda g: g.weight); bn = names.get(g.group)
+            if g.weight < 0.5 or bn not in rig.data.bones: continue
+            out.setdefault(bn, []).append(Mo @ v.co)
+    S_ = {}
+    for bn, pts in out.items():
+        pts = sorted(pts, key=lambda q: q.z)[:per // 2] + rnd.sample(pts, min(len(pts), per // 2))
+        inv = (rig.matrix_world @ rig.data.bones[bn].matrix_local).inverted()
+        S_[bn] = np.array([list(inv @ q) + [1.0] for q in pts])
+    return S_
+FLOOR_S = _floor_samples(LD)
+SEAT_TOP = 0.455
+SEAT_S = {k: {bn: A for bn, A in _floor_samples(H[k], 240).items() if bn.startswith(('upperleg01', 'upperleg02', 'root', 'pelvis'))} for k in ('girl', 'guy', 'kid', 'p1a', 'p1b', 'single', 'p2a', 'p2b') if k in H}
+def floor_guard(P, clear=0.003):
+    rig = P.rig; zmin = 9.0
+    for bn, A in FLOOR_S.items():
+        M = np.array(rig.matrix_world @ rig.pose.bones[bn].matrix); zmin = min(zmin, float((A @ M[2]).min()))
+    if zmin < clear:
+        pb = rig.pose.bones['root']; Mr = pb.matrix.copy(); Mr.translation.z += clear - zmin; pb.matrix = Mr; P.upd()
+    return zmin
 clip = mocap.Clip(f'{MOCAP}/07_01.bvh')
 RATIO = PL.leg / (clip.frames[0]['LeftUpLeg'][0] - clip.frames[0]['LeftFoot'][0]).length
 LOOP_T = (clip.b - clip.a) / mocap.SRC_FPS
@@ -626,6 +665,7 @@ def bake_frame(f):
         lead_getup(s); tray_c = None
     else:
         lead_after(s); tray_c = None
+    floor_guard(PL)
     PL.key(f)
     bpy.context.view_layer.update(); FEET[f] = [round(PL.head(b).z, 4) for b in ('foot.L', 'foot.R', 'toe1-1.L', 'toe1-1.R')] + [round(s, 3)]
     for bn in ('eye.L', 'eye.R', 'jaw'):
