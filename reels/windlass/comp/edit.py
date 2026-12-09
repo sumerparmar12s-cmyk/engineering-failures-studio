@@ -47,9 +47,9 @@ def caption(img, t):
             return
 
 # physics labels (beat-synced) : (text, t0, t1, x, y)
-LABELS = [('LEVER', S['lever'] + 0.3, S['muscle'], 540, 960),
-          ('SMALL PUSH', S['muscle'] + 0.1, S['pull'], 540, 960),
-          ('HUGE PULL', S['pull'] + 0.1, S['sudden'], 540, 960),
+LABELS = [('LEVER', S['lever'] + 0.3, S['muscle'], 540, 1160),
+          ('SMALL PUSH', S['muscle'] + 0.1, S['pull'], 540, 1160),
+          ('HUGE PULL', S['pull'] + 0.1, S['sudden'], 540, 1160),
           ('SPANISH WINDLASS', S['windlass'] + 0.9, S['oldschool'] + 2.0, 540, 330)]
 def labels(img, t):
     for txt, a, b, x, y in LABELS:
