@@ -82,7 +82,9 @@ floating feet, clipping, wrong scale), send it with SendUserFile and the story i
 ## 6. Render
 - 24 fps. Cycles CPU: ~1-3 min/frame at 32-64 spp + denoise -> split frames into 3-4 parallel processes, PNG frames in
   `work/frames/`, resume-safe (skip existing). A 35 s reel = 840 frames ≈ 8-15 h on CPU: start it early, run in background.
-- Faster: Kaggle GPU (`reels/lock/comp/kaggle_render.py`, needs KAGGLE_API_TOKEN env var; never print it). EEVEE Next only
+- Faster: Kaggle GPU (`reels/lock/comp/kaggle_render.py`, needs KAGGLE_API_TOKEN env var; never print it).
+  Several chats share ONE Kaggle account at the same time: read and update `reels/KAGGLE_GPU.md` before every GPU render
+  (own kernel slug per reel, never cancel another chat's kernel, never create extra Kaggle accounts). EEVEE Next only
   if a test frame looks equally real.
 
 ## 7. Sound (must feel real)
