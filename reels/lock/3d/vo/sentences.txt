@@ -1,0 +1,11 @@
+   0.00 Your key has five cuts, each a different depth.
+   2.84 Miss one by half a millimetre, and this door stays locked.
+   6.30 Inside, five pairs of pins sit in a row, pushed down by springs.
+  10.62 The top pins reach down into the plug, so it can't turn.
+  14.12 As the key slides in, it lifts every pin.
+  17.02 But the key isn't strong.
+  18.44 It's exact.
+  19.60 Each bottom pin is cut to match its depth, so every pair splits right on this line.
+  24.82 Now nothing crosses it.
+  26.22 The plug turns...
+  27.48 and the lock opens.
