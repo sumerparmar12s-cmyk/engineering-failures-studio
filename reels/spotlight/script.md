@@ -15,7 +15,7 @@ Reference type: reels/lakeboat/ref_notes.md (life-lesson metaphor, "you" scenari
 इसलिए अगली बार सबके सामने कोई गलती हो जाए, तो ज्यादा मत सोचिए। उठिए, मुस्कुराइए और आगे बढ़ जाइए।
 क्योंकि सच तो ये है… हर कोई अपनी ही कहानी में इतना व्यस्त है कि उसे आपकी छोटी-छोटी गलतियाँ याद रखने का वक्त ही नहीं है।
 
-## US English draft
+## Narration (final)
 Ever mess up in front of everybody and think, "Great... now they're all gonna laugh at me"?
 Picture this. You're walking through a packed café, carrying a tray of coffee and food. Your foot slips... and the next second, coffee, plate, everything's on the floor.
 And now it feels like every single person in that café is staring right at you.
@@ -30,6 +30,8 @@ So next time you mess up in front of everyone, don't overthink it. Get up, smile
 Because honestly? Everyone's so caught up in their own story, they don't have time to remember your little mistakes.
 
 ## Claim check
+(Approved by the user: "Ok", Dec 9 2026; "glanced" line kept.)
+
 Spotlight effect: Gilovich, Medvec & Savitsky (2000, J. Personality and Social Psychology). Students wearing an
 embarrassing T-shirt guessed about half the room noticed; only about a quarter did. Script makes no numeric claim - OK.
 
