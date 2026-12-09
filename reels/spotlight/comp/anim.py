@@ -208,11 +208,24 @@ def look_at_bones(P, target, amount=1.0, eyes=True, yaw=None):
             e = P.head(f'eye.{s}'); P.aim(f'eye.{s}', (Vector(target) - e).normalized())
 
 
-def in_hand(ob, f, P, s, face_target, out=0.025):
-    """phone in the palm: long side along the hand, screen towards face_target"""
-    hb = P.head(f'wrist.{s}'); ht = P.tail(f'wrist.{s}'); y = (ht - hb).normalized()
-    n = Vector(face_target) - ht; n = (n - n.dot(y) * y).normalized(); x = y.cross(n)
-    M = Matrix((x, y, n)).transposed().to_4x4(); M.translation = hb.lerp(ht, 1.05) + n * out
+def in_hand(ob, f, P, s, face_target, out=0.022):
+    """phone lying in the palm (long side along the hand, back on the palm); the wrist rolls so the screen turns toward face_target"""
+    pb = P.rig.pose.bones[f'wrist.{s}']
+
+    def frame():
+        hb = P.head(f'wrist.{s}'); ht = P.tail(f'wrist.{s}'); y = (ht - hb).normalized()
+        c = P.tail(f'finger3-3.{s}') - P.head(f'finger3-1.{s}'); n = c - c.dot(y) * y
+        return hb, ht, y, (n.normalized() if n.length > 1e-6 else Vector((0, 0, 1)))
+    hb, ht, y, n = frame(); d = Vector(face_target) - ht; d = d - d.dot(y) * y
+    if d.length > 1e-6:
+        d.normalize(); ang = min(n.angle(d), math.radians(100)) * 0.85; q0 = pb.rotation_quaternion.copy(); best = None
+        for sg in (1, -1):
+            pb.rotation_quaternion = q0 @ Quaternion((0, 1, 0), sg * ang); P.upd(); sc_ = frame()[3].dot(d)
+            if best is None or sc_ > best[0]: best = (sc_, sg)
+        pb.rotation_quaternion = q0 @ Quaternion((0, 1, 0), best[1] * ang); P.upd()
+        hb, ht, y, n = frame()
+    x = y.cross(n); M = Matrix((x, y, n)).transposed().to_4x4()
+    M.translation = ht.lerp(P.head(f'finger3-1.{s}'), 0.5) + n * out + y * 0.015
     ob.matrix_world = M; ob.keyframe_insert('location', frame=f); ob.keyframe_insert('rotation_euler', frame=f)
 
 
@@ -232,6 +245,8 @@ def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, f
     for i, b in enumerate(['spine05', 'spine04', 'spine03', 'spine02', 'spine01']):
         a = math.radians(lean * (0.3 + 0.18 * i) + 0.5 * br); P.aim(b, L((0, -math.sin(a), math.cos(a))))
     P.aim('neck01', L((0, -0.12, 1))); P.aim('neck02', L((0, -0.1, 1))); P.aim('neck03', L((0, -0.05, 1))); P.aim('head', L((0, -0.08, 1)))
+    if callable(look): look = look(P, L)
+    if look is not None: look_at_bones(P, look, look_amt)      # head first, so hands that go to the face/hair find it where it ends up
     if callable(arms): arms = arms(P, L)
     for s, sd in (('L', 1), ('R', -1)):
         hj = P.head(f'upperleg01.{s}')
@@ -245,7 +260,6 @@ def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, f
         else:   # hands resting on the thighs
             tgt = hip + L((0.16 * sd, -0.3, 0.06)); sh = P.head(f'upperarm01.{s}')
             P.ik_arm(s, tgt, sh + L((0.4 * sd, 0.3, -0.6))); P.aim(f'wrist.{s}', L((0.05 * sd, -1, -0.15))); P.grip(s, 0.35)
-    if look is not None: look_at_bones(P, look, look_amt)
 
 
 def stand_pose(P, pos, yaw, t, lean=0.0, arms=None, look=None, look_amt=1.0, crouch=0.0, stance=0.13):
@@ -721,8 +735,7 @@ def bake_frame(f):
                     chin = P.head('head') + L((0.0, -0.12, -0.03)); rest = P.head('upperarm01.L') + L((0.1, -0.3, -0.45))   # knuckles under his chin, elbow on the table
                     a['L'] = (rest.lerp(chin, worry), P.head('upperarm01.L') + L((0.25, -0.35, -0.8)), 0.75, L((0.0, -0.2, -1.0)).lerp(L((-0.45, -0.25, 0.85)), worry))
                 return a
-            seat_pose(k, s, arms=arms, lean=16)
-            look_at_bones(P, _ph['p'] + L((0, 0, 0.02)), 1.0)
+            seat_pose(k, s, arms=arms, lean=16, look=lambda P, L: P.head('upperarm01.R') + L((0.1, -0.36, -0.08)))
             in_hand(PH_GUY, f, P, 'R', P.head('head') + L((0, -0.3, 0.0)))
         elif k == 'kid':     # selfie camera in the left hand at face height, right hand fixes his hair
             fix = ramp(s, 28.3, 28.6) * (1 - ramp(s, 30.6, 31.0))
@@ -732,11 +745,10 @@ def bake_frame(f):
                 a = {'L': (php, P.head('upperarm01.L') + L((0.5, 0.2, -0.7)), 0.7)}
                 if fix > 0:
                     rest = P.head('upperarm01.R') + L((-0.1, -0.3, -0.45))
-                    hr = P.head('head') + L((-0.03, 0.03 + 0.035 * math.sin(s * 7), 0.185))     # fingertips run back over the top of his hair
-                    a['R'] = (rest.lerp(hr, fix), P.head('upperarm01.R') + L((-0.7, 0.3, 0.1)), 0.15, L((0.0, 0.1, -1.0)).lerp(L((0.15, 0.95, -0.3)), fix))
+                    hr = P.tail('head') + L((-0.035, 0.035 + 0.03 * math.sin(s * 7), -0.005))     # fingertips run back over the top of his hair
+                    a['R'] = (rest.lerp(hr, fix), P.head('upperarm01.R') + L((-0.7, 0.3, 0.1)), 0.15, L((0.0, 0.1, -1.0)).lerp(L((0.1, 0.85, -0.5)), fix))
                 return a
-            seat_pose(k, s, arms=arms, lean=6)
-            look_at_bones(P, _ph['p'], 1.0)
+            seat_pose(k, s, arms=arms, lean=6, look=lambda P, L: P.head('upperarm01.L') + L((0.1, -0.42, 0.06)))
             in_hand(PH_KID, f, P, 'L', P.head('head') + L((0, -0.12, 0.08)))
         else:               # extras: chat with their partner / sip coffee
             other = {'p1a': 'p1b', 'p1b': 'p1a', 'p2a': 'p2b', 'p2b': 'p2a'}.get(k)

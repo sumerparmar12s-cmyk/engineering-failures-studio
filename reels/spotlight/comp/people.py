@@ -28,7 +28,7 @@ def make_guy():       # middle-aged man, car payment
 
 def make_kid():       # teen boy, hair check
     return cafe.person('kid', 1.0, 0.28, race(asian=0.7, caucasian=0.3), 'young_asian_male',
-                       ['male_casualsuit06', 'shoes05'], 'short03', weight=0.4, muscle=0.4, height=0.45)
+                       ['toigo_basic_tucked_t-shirt', 'cortu_cargo_pants', 'shoes05'], 'short03', weight=0.4, muscle=0.4, height=0.45)
 
 
 def seat(rig, chair_root, chair_rot_deg, seat_h=0.47, back=0.06):
