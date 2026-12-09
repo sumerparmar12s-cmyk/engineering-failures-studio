@@ -67,7 +67,7 @@ sc.render.image_settings.file_format = 'PNG'
     meta = dict(id=f'{user()}/windlass-render-{part}', title=f'windlass-render-{part}', code_file='run.py', language='python', kernel_type='script',
                 is_private=True, enable_gpu=True, enable_internet=True, dataset_sources=[f'{user()}/{DS}'], competition_sources=[], kernel_sources=[])
     json.dump(meta, open(os.path.join(w, 'kernel-metadata.json'), 'w'), indent=1)
-    print(kaggle('kernels', 'push', '-p', w, '--accelerator', 'NvidiaTeslaT4'))
+    print(kaggle('kernels', 'push', '-p', w, '--accelerator', os.environ.get('KACC', 'NvidiaTeslaT4')))
 if __name__ == '__main__':
     c = sys.argv[1]
     if c == 'upload': upload()
