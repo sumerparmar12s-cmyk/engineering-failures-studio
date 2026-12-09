@@ -271,7 +271,7 @@ ropeA = rope_obj('ropeA', NR); ropeB = rope_obj('ropeB', NR)
 # coil wound on the post (parented to it so it turns with it); grows with the turns
 COIL_TURNS = 4.0; coil_pts = []
 for i in range(int(COIL_TURNS * 40) + 1):
-    a = i / 40 * 2 * math.pi; coil_pts.append(((POST_R + ROPE_R) * math.cos(a - math.pi / 2), (POST_R + ROPE_R) * math.sin(a - math.pi / 2), -0.42 + 0.05 * a / (2 * math.pi)))
+    a = i / 40 * 2 * math.pi; coil_pts.append(((POST_R + ROPE_R) * math.cos(a - math.pi / 2), (POST_R + ROPE_R) * math.sin(a - math.pi / 2), -0.25 + 0.05 * a / (2 * math.pi)))
 cu = bpy.data.curves.new('coil', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = ROPE_R; cu.bevel_resolution = 3
 sp = cu.splines.new('POLY'); sp.points.add(len(coil_pts) - 1)
 for p, q in zip(sp.points, coil_pts): p.co = (*q, 1)
@@ -424,9 +424,10 @@ def pushing(t, f):
     P.from_clip(dd, hips_pos=pos)
     # lean into the bar
     tang = Vector((-math.sin(thb), math.cos(thb), 0)); lat = tang.cross(Vector((0, 0, 1)))
-    Rl = Matrix.Rotation(math.radians(16), 3, lat)
-    for b in ['spine05', 'spine04', 'spine03', 'spine02', 'spine01', 'neck01', 'neck02', 'neck03', 'head']:
-        pb = rig.pose.bones[b]; v = (pb.tail - pb.head); P.aim(b, Rl @ v)
+    Rl = Matrix.Rotation(math.radians(-17), 3, lat)        # positive would lean him backwards
+    chain = ['spine05', 'spine04', 'spine03', 'spine02', 'spine01', 'neck01', 'neck02', 'neck03', 'head']
+    orig = {b: (rig.pose.bones[b].tail - rig.pose.bones[b].head).copy() for b in chain}
+    for b in chain: P.aim(b, Rl @ orig[b])
     # step over the rope
     for s in ('L', 'R'):
         ank = P.head(f'foot.{s}'); dist, hz = rope_height_at(ank, t)
@@ -506,7 +507,8 @@ bpy.context.view_layer.update()
 import time as _time
 _t0 = _time.time()
 NBAKE = int(os.environ.get('NBAKE', NF))
-for f in range(1, NBAKE + 1):
+BAKE = [int(x) for x in os.environ['FRAMES'].split(',')] if os.environ.get('FRAMES') else range(1, NBAKE + 1)
+for f in BAKE:
     t = (f - 1) / FPS
     M, ty = tractor_M(t, f)
     hook = M @ HOOK_L; rope_endA[0] = hook
@@ -542,7 +544,7 @@ for f in range(1, NBAKE + 1):
             mid = POST + Vector((0.05, 0, ground_h(0.05, POST.y) + ROPE_R))
             a_end = mid; b_start = mid
         else:
-            cz = post_piv.location.z + POST_H / 2 - 0.42
+            cz = post_piv.location.z + POST_H / 2 - 0.25
             a_end = POST + Vector((0.0, -(POST_R + ROPE_R), cz)); b_start = POST + Vector((0.0, POST_R + ROPE_R, cz + 0.025 + 0.05 * turns))
         if tension < 0.999:
             sa = slack_line(hook, a_end, NR, 0.22 * (1 - tension), 5); sb = slack_line(b_start, tie, NR, 0.3 * (1 - tension), 9)
@@ -570,7 +572,7 @@ for f in range(1, NBAKE + 1):
     if t < S['no2']:
         seated(t, f)
     elif t < S['rope']:
-        pos = Vector((-1.55, 0.9, 0)); look_seq = [(S['no2'], (1, 0.3, -0.3)), (S['winch'], (0.4, 1, -0.05)), (S['truck'], (-0.6, -1, 0)), (S['quit'], (0.1, 1, 0.05))]
+        pos = Vector((-1.75, 0.5, 0)); look_seq = [(S['no2'], (1, 0.3, -0.3)), (S['winch'], (0.4, 1, -0.05)), (S['truck'], (-0.6, -1, 0)), (S['quit'], (0.1, 1, 0.05))]
         lk = look_seq[0][1]
         for ts_, v in look_seq:
             if t >= ts_: lk = v
@@ -602,6 +604,8 @@ for f in range(1, NBAKE + 1):
     else:
         hold_bar(t, theta_bar(t), effort=0.0)
     P.key(f)
+    if os.environ.get('DEBUG'):
+        print('DBG', f, round(t, 2), tuple(round(x, 2) for x in P.head('root')), 'foot', tuple(round(x, 2) for x in (P.tail('foot.L') - P.head('foot.L')).normalized()), flush=True)
     if f % 24 == 0: print('baked', f, '/', NF, round(_time.time() - _t0, 1), flush=True)
 
 bpy.ops.object.mode_set(mode='OBJECT')
@@ -646,13 +650,13 @@ SH.append(('c00_hook', X['hook'], X['rain'], (-2.7, -1.4, 0.32), (-2.35, -0.95, 
 SH.append(('c01_wide', X['rain'], X['gas'], (7.5, -6.5, 4.8), (5.6, -4.6, 2.6), (0, 2.0, 0.6), (0, 1.6, 0.9), 26, 8.0))
 SH.append(('c02_gas', X['gas'], X['deeper'], (1.9, 3.1, 1.85), (1.7, 2.8, 1.8), (0, -0.25, 1.75), (0, -0.25, 1.72), 38, 2.8))
 SH.append(('c03_deeper', X['deeper'], X['no2'], (1.75, -2.9, 0.45), (1.55, -2.5, 0.42), (0.72, 0.0, 0.45), (0.72, 0.0, 0.42), 26, 4.0))
-SH.append(('c04_no2', X['no2'], X['winch'], (-7.5, 7.5, 3.6), (-7.0, 6.8, 3.2), (-0.6, 0.6, 0.7), (-0.6, 0.6, 0.7), 24, 11.0))
-SH.append(('c05_winch', X['winch'], X['truck'], (1.0, 3.6, 0.75), (0.85, 3.45, 0.7), (0, 2.2, 0.48), (0, 2.2, 0.48), 34, 3.2))
+SH.append(('c04_no2', X['no2'], X['winch'], (-7.5, 7.5, 3.6), (-7.0, 6.8, 3.2), (-0.8, 0.5, 0.7), (-0.8, 0.5, 0.7), 24, 11.0))
+SH.append(('c05_winch', X['winch'], X['truck'], (1.35, 3.85, 0.65), (1.2, 3.7, 0.62), (0, 2.2, 0.48), (0, 2.2, 0.48), 35, 3.2))
 SH.append(('c06_truck', X['truck'], X['quit'], (4.5, -15.0, 1.7), (3.0, -15.0, 1.7), (0, 0.5, 1.0), (-0.6, 0.5, 1.0), 50, 16.0))
-SH.append(('c07_quit', X['quit'], X['rope'], (0.05, 2.35, 1.62), (-0.2, 2.0, 1.6), (-1.55, 0.9, 1.6), (-1.55, 0.9, 1.6), 50, 2.8))
+SH.append(('c07_quit', X['quit'], X['rope'], (-0.55, 2.05, 1.62), (-0.75, 1.8, 1.6), (-1.75, 0.5, 1.6), (-1.75, 0.5, 1.6), 50, 2.8))
 SH.append(('c08_rope', X['rope'], X['tree'], (2.6, 2.0, 1.25), (2.6, 4.6, 1.25), (-0.4, 3.4, 0.9), (-0.4, 6.0, 0.9), 26, 5.6))
-SH.append(('c09_tree', X['tree'], X['post'], (1.25, 14.7, 0.55), (1.05, 14.55, 0.6), (0.0, 10.5, 0.75), (0.0, 10.5, 0.75), 24, 5.6))
-SH.append(('c10_post', X['post'], X['bar'], (1.75, 5.85, 0.65), (1.6, 5.95, 0.7), (0.0, 7.0, 0.55), (0.0, 7.0, 0.6), 32, 4.0))
+SH.append(('c09_tree', X['tree'], X['post'], (2.4, 11.85, 1.0), (2.25, 12.0, 1.0), (0.2, 13.6, 0.85), (0.2, 13.6, 0.85), 28, 4.0))
+SH.append(('c10_post', X['post'], X['bar'], (-1.45, 5.65, 0.85), (-1.3, 5.8, 0.85), (0.15, 7.0, 0.7), (0.15, 7.0, 0.7), 30, 4.0))
 SH.append(('c11_bar', X['bar'], X['crazy'], (1.35, 8.1, 1.35), (1.2, 7.95, 1.3), (0.2, 6.6, 1.0), (0.1, 6.8, 1.0), 34, 4.0))
 SH.append(('c12_crazy', X['crazy'], X['walk'], (7.0, 2.5, 5.2), (6.2, 10.5, 4.8), (0, 6.0, 0.4), (0, 6.5, 0.4), 22, 11.0))
 SH.append(('c13_walk', X['walk'], X['twist'], (4.3, 9.1, 0.55), (4.1, 9.4, 0.6), (0.3, 5.0, 0.85), (0.2, 5.3, 0.85), 20, 6.0))
@@ -686,6 +690,10 @@ sc.camera = bpy.data.objects['c00_hook']
 # shots + timeline for the editor/audio scripts
 json.dump(dict(fps=FPS, frames=NF, S=S, slow=SLOW, shots=[(n, t0, t1) for n, t0, t1, *_ in SH]), open(f'{ROOT}/work/timeline.json', 'w'), indent=1)
 
+if argv and argv[0] == 'test':          # render the baked test frames: test OUTDIR PCT SAMPLES
+    sc.render.resolution_percentage = int(argv[2]); sc.cycles.samples = int(argv[3])
+    for f in BAKE:
+        sc.frame_set(f); sc.render.filepath = os.path.join(argv[1], f't_{f:04d}.png'); bpy.ops.render.render(write_still=True)
 if argv and argv[0] == 'build':
     out = os.path.abspath(argv[1])
     bpy.ops.file.pack_all()
