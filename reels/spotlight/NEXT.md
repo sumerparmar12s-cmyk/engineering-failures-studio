@@ -1,3 +1,10 @@
+**PAUSED by the user (Dec 9 2026, ~17:45 UTC): only the tractor (windlass) reel runs for now. Do not resume until the user says so.**
+State at pause: all fixes committed (floor guard, adaptive seat height, tables turned, shins clear of table legs, cakes moved,
+barista hands raised). A rebuild with these fixes was stopped at frame ~850; on resume run the build again
+(`blender -b --python comp/anim.py -- build work/spotlight.blend`, ~60 min), then `check.py` + `depth.py`, then render.
+Kaggle test kernel spotlight-render-t was deleted to free the GPU slot (dataset spotlight-blend still exists but is from an older bake:
+re-upload after the rebuild). The Thu 09:35 IST auto-resume task is disabled.
+
 USER RULE (Dec 9 2026, said in another chat): once the script is final, do NOT stop to wait for approval of stills or previews. Keep working through to the final video; send previews as you go but do not wait. Only stop if something is truly blocked and needs a decision only the user can make.
 
 # Spotlight Effect reel (cafe tray fall) - handoff
