@@ -17,17 +17,28 @@ All assets CC0: MakeHuman (MPFB) man, Poly Haven trees/rim/tyre/mud/grass/HDRI, 
 7. Tractor creeps forward, wheel climbs out of the rut.
 8. Farmer wipes his hands. End line.
 
-## Narration (draft)
-This tractor weighs three tons... and one farmer pulled it out of the mud with a stick.
-After the rain, the back wheel just spins. Every turn digs it deeper.
-So he ties a rope from the tractor to a big tree.
-Then he pushes a long pole through the middle of the rope... and starts walking.
-Every lap twists the rope tighter. And a twisted rope gets shorter.
-The long pole is a lever. A small push at the end becomes a huge pull on the rope.
-Slowly... the tractor climbs out.
-Sailors used this trick for centuries. It's called a Spanish windlass.
+## Narration (final)
+Three tons of tractor... stuck in the mud. And all he's got is a rope... and a stick.
+
+He guns the engine. The wheel just spins, and every turn digs it deeper.
+
+So he ties the rope from the tractor... to a big old tree.
+
+Now here's the trick. He stands a post in the middle of the rope, slides a bar through the top... and starts walking.
+
+Every lap winds the rope around the post. The rope gets shorter... and tighter.
+
+That long bar is a lever. A gentle push out here... becomes a massive pull on the rope.
+
+And slowly... the tractor crawls out.
+
+Sailors have used this trick for centuries. It's called a Spanish windlass.
 
 ## Claim check
-- Spanish windlass: twisting a rope with a stick to shorten/tension it; old sailor/rope technique ("centuries" is safe).
-- "three tons": small/old farm tractors are roughly 2-4 t; keep "about three tons".
-- Mechanical advantage depends on pole length vs. twist radius; do not state an exact number in VO.
+- Spanish windlass: a bar used to twist/wind a rope to shorten it and multiply force; long used by sailors and riggers ("for centuries" is safe).
+- "three tons": small/old farm tractors weigh roughly 2-4 t (2-4 short tons); "three tons" is a fair round figure.
+- Lever: force gain ~ bar length / post radius (2 m / 6 cm ~ 30x before friction); VO says "massive", no exact number.
+- A vertical post between the two rope runs is pulled equally from both sides, so it stays put while it winds (physically correct).
+
+## Hook
+Inventory hook (new style for HOOK LOG): huge problem + tiny tools ("Three tons... a rope... and a stick").
