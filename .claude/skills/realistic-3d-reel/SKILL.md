@@ -25,7 +25,9 @@ Workbench and EEVEE need EGL; if EEVEE fails, use Cycles.
   shot list with seconds, camera style (height, lens, movement), pacing (cut every N s), sound layers (engine, rope, mud, steps, voice?).
 - This is what the user means by "detailing": match the LOOK, PACE and SOUND DESIGN, not the content.
 
-## 2. Original story (copyright-safe)
+## 2. Original story (copyright-safe), same TYPE as the reference
+Research the reference fully first (step 1) and make a NEW video of the very same type: same kind of world, characters,
+problem-and-clever-fix structure, pacing, hook style energy, sound richness and level of detail. Only the story is new.
 Change at least: the problem, the trick/solution, the setting details, the character look, every camera shot, all words.
 Keep: the genre (rural machine problem solved by a clever physical trick), realism, pacing, sound richness.
 Never copy: script lines, exact story, character design, logos, watermarks, music, creator name. No brand logos on machines.
@@ -33,9 +35,17 @@ Never copy: script lines, exact story, character design, logos, watermarks, musi
 - Hook: line 1 = character + stake, new hook style (check and update HOOK LOG). Use the 4-step loop from STYLE_LIBRARY.
 - Write `reels/<name>/script.md`: shot table (seconds, action, camera, sounds) + narration + claim check.
 - Example: `reels/windlass/script.md` (Spanish windlass, tractor stuck in mud).
+- LANGUAGE FLOW (user rule): first send the user the full script in simple HINDI (Devanagari) so they understand it:
+  hook, every shot with seconds, what happens on screen, what sounds play, and the narration meaning line by line.
+  After the user says OK (or asks for changes), write the final narration in natural US English (American spelling and
+  words, e.g. "pull", "truck", "gotten", feet/pounds in brackets if numbers appear) for a US audience. Narration + captions
+  are English only; Hindi is only for talking to the user.
+- Hook: match the reference's hook TYPE (e.g. instant visual problem in the first second + a surprising promise), but with new words.
+- Editing: add what helps retention: cuts on action, speed ramps on the key moment, a slow-motion beat, a freeze-frame with
+  a yellow label/arrow explaining the physics, punch-in zooms, whoosh/impact SFX on cuts, captions (2-3 words).
 
 ## 3. Show ONE key still before animating
-Build the scene, render one 1080x1920 frame (Cycles 96 spp ~3-4 min on CPU), fix anything wrong (black grass cards,
+Send it together with the Hindi script. Build the scene, render one 1080x1920 frame (Cycles 96 spp ~3-4 min on CPU), fix anything wrong (black grass cards,
 floating feet, clipping, wrong scale), send it with SendUserFile and the story in Hindi. Continue only after the user says OK
 (or if they said "don't wait").
 
