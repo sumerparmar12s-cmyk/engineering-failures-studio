@@ -48,7 +48,7 @@ for k in range(2):
 for k in range(5):
     cafe.mug(f'stack{k}', (-1.6, cafe.RY1 - 0.75, 1.1 + 0.1 * k)) if k < 3 else None
 for k, n in enumerate(['carrot_cake', 'strawberry_chocolate_cake', 'croissant']):
-    cafe.gltf(n, (-1.1 + 0.42 * k, cafe.RY1 - 0.95, 1.1), 20 * k, 1.0)
+    cafe.gltf(n, (-3.6 + 0.4 * k, cafe.RY1 - 0.95, 1.1), 20 * k, 1.0)      # left end, away from the barista's hands
 cafe.gltf('wooden_display_shelves_01', (2.4, cafe.RY1 - 0.35, 0), 90, 1.0)
 cafe.gltf('standing_chalkboard_01', (3.6, cafe.RY1 - 0.8, 0), 200, 1.0)
 for k, (x, y) in enumerate([(WALL_X - 0.45, -3.2), (WALL_X - 0.45, 3.9), (-cafe.RX + 0.45, 4.6), (-cafe.RX + 0.45, -4.3)]):
@@ -76,9 +76,9 @@ chair('girl', 'girl', 90)            # faces +X (towards the aisle)
 chair('girl_b', 'girl', -90)
 chair('guy', 'guy', -90)             # faces -X (towards the aisle)
 chair('kid', 'kid', -90)
-chair('p1a', 'pair1', 90); chair('p1b', 'pair1', -90)
-chair('single', 'single', 60)
-chair('p2a', 'pair2', 0); chair('p2b', 'pair2', 180)
+chair('p1a', 'pair1', 90, 0.8); chair('p1b', 'pair1', -90, 0.8)
+chair('single', 'single', 60, 0.8)
+chair('p2a', 'pair2', 0, 0.8); chair('p2b', 'pair2', 180, 0.8)
 chair('e1a', 'empty1', 0); chair('e1b', 'empty1', 180)
 chair('e2a', 'empty2', 90); chair('e2b', 'empty2', -90)
 
@@ -236,7 +236,7 @@ def hand_to(P, s, tip, hand_dir, pole, grip=0.4, L=None):
     P.ik_arm(s, wrist, pole); P.aim(f'wrist.{s}', hd); P.grip(s, grip)
 
 
-def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, feet_fwd=0.5, _lift=0.0):
+def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, feet_fwd=0.4, _lift=0.0):
     """seated on its chair; arms: side -> (target, pole, grip)"""
     h = H[k]; P = h['P']; root, yaw, cp = CH[k]
     R = Rz(yaw); L = lambda v: R @ Vector(v)
@@ -263,12 +263,11 @@ def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, f
             tgt = hip + L((0.16 * sd, -0.3, 0.06)); sh = P.head(f'upperarm01.{s}')
             P.ik_arm(s, tgt, sh + L((0.4 * sd, 0.3, -0.6))); P.aim(f'wrist.{s}', L((0.05 * sd, -1, -0.15))); P.grip(s, 0.35)
     if _lift == 0.0 and k in SEAT_S:      # thighs/seat of the trousers must rest ON the cushion, not sink into it
-        Ri = R.inverted(); rig = P.rig; zmin = 9.0
+        Ri = np.array(R.inverted()); rig = P.rig; zmin = 9.0; c_ = np.array(cp)
         for bn, A in SEAT_S[k].items():
             W_ = (A @ np.array(rig.matrix_world @ rig.pose.bones[bn].matrix).T)[:, :3]
-            for q in W_:
-                lq = Ri @ (Vector(q) - cp)
-                if abs(lq.x) < 0.22 and -0.26 < lq.y < 0.2: zmin = min(zmin, q[2])
+            lq = (W_ - c_) @ Ri.T; m_ = (np.abs(lq[:, 0]) < 0.22) & (lq[:, 1] > -0.26) & (lq[:, 1] < 0.2)
+            if m_.any(): zmin = min(zmin, float(W_[m_, 2].min()))
         if zmin < SEAT_TOP - 0.006:
             P.reset(); seat_pose(k, t, arms_in, lean, look_in, look_amt, breathe, feet_fwd, _lift=SEAT_TOP - 0.004 - zmin)
 
@@ -383,13 +382,13 @@ def _floor_samples(h, per=160):
             out.setdefault(bn, []).append(Mo @ v.co)
     S_ = {}
     for bn, pts in out.items():
-        pts = sorted(pts, key=lambda q: q.z)[:per // 2] + rnd.sample(pts, min(len(pts), per // 2))
+        if per: pts = sorted(pts, key=lambda q: q.z)[:per // 2] + rnd.sample(pts, min(len(pts), per // 2))
         inv = (rig.matrix_world @ rig.data.bones[bn].matrix_local).inverted()
         S_[bn] = np.array([list(inv @ q) + [1.0] for q in pts])
     return S_
-FLOOR_S = _floor_samples(LD)
+FLOOR_S = _floor_samples(LD, 0)
 SEAT_TOP = 0.455
-SEAT_S = {k: {bn: A for bn, A in _floor_samples(H[k], 240).items() if bn.startswith(('upperleg01', 'upperleg02', 'root', 'pelvis'))} for k in ('girl', 'guy', 'kid', 'p1a', 'p1b', 'single', 'p2a', 'p2b') if k in H}
+SEAT_S = {k: {bn: A for bn, A in _floor_samples(H[k], 0).items() if bn.startswith(('upperleg01', 'upperleg02', 'lowerleg01', 'root', 'pelvis'))} for k in ('girl', 'guy', 'kid', 'p1a', 'p1b', 'single', 'p2a', 'p2b') if k in H}
 def floor_guard(P, clear=0.003):
     rig = P.rig; zmin = 9.0
     for bn, A in FLOOR_S.items():
@@ -815,8 +814,8 @@ def bake_frame(f):
             cpp = NEWCUP.location.copy() if s >= S['cup'] - 1.2 else Vector((-0.2, cafe.RY1 - 1.0, 1.1))
             arms = lambda P, L, cpp=cpp: {'R': (cpp + Vector((0.0, 0.06, 0.07)), P.head('upperarm01.R') + Vector((-0.5, 0.3, -0.5)), 0.6)}
         else:
-            arms = lambda P, L: {'L': (Vector((-1.4, cafe.RY1 - 0.95, 1.15)), P.head('upperarm01.L') + Vector((0.5, 0.3, -0.5)), 0.5),
-                                 'R': (Vector((-1.0, cafe.RY1 - 0.95, 1.14)), P.head('upperarm01.R') + Vector((-0.5, 0.3, -0.5)), 0.5)}
+            arms = lambda P, L: {'L': (Vector((-1.4, cafe.RY1 - 0.95, 1.19)), P.head('upperarm01.L') + Vector((0.5, 0.3, -0.5)), 0.5),
+                                 'R': (Vector((-1.0, cafe.RY1 - 0.95, 1.18)), P.head('upperarm01.R') + Vector((-0.5, 0.3, -0.5)), 0.5)}
         stand_pose(P, bpos, byaw, s, lean=10, arms=arms, look=Vector((-1.2, cafe.RY1 - 1.0, 1.1)), look_amt=0.7)
         g = glance(s, GL['barista'])
         if s > S['cup'] - 2.0: g = max(g, ramp(s, S['cup'] - 2.0, S['cup'] - 1.6))
