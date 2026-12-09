@@ -43,7 +43,7 @@ Never copy the script, topic, characters or assets of a reference. Everything we
 - reels/alaska/comp/mapart.py: flat procedural map (top-down).
 - reels/alaska/comp/toons.py, reels/pointroberts/comp/toons2.py: cairo cartoons (Tsar, Seward, Queen Victoria, Polk,
   people, bubbles, coin, money bag, fridge, nugget, derrick, receipt, bus, car, gas pump, package, passport, palm).
-- Music: FreePD comedy folder (Kevin MacLeod / Bryan Teoh "Public Domain" album tags only).
+- Music: NONE. The user asked (Dec 2026): no background music and no ambient beds (hooves, march, wind) in any reel. Voice only, plus light, quiet sound effects (whoosh/pop at ~0.3 gain). In comp/audio.py: music volume 0, CUSTOM = [], BEDS = [].
 
 ## Made so far in this style
 - Alaska "giant fridge" (flat map, 40 s). Point Roberts (3D tilted, 61 s).
