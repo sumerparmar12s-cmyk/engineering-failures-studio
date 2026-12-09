@@ -131,7 +131,7 @@ def gltf(name, loc, rot=0, s=1.0):
 
 
 POST = Vector((0.0, 7.0, 0.0)); TREE = Vector((0.25, 14.0, 0.0)); TRUNK_R = 0.24; TIE_Z = 0.9
-gltf('island_tree_01', TREE, 40, 1.15)
+gltf('island_tree_01', TREE + Vector((0, 0, -0.12)), 40, 1.15)
 gltf('tree_stump_01', (-3.2, 10.5, 0), 0, 1.0); gltf('barrel_03', (-4.5, -2.5, 0), 15, 1.0); gltf('rock_09', (2.6, 12.0, 0), 0, 0.6)
 
 # ---- grass (with its alpha map) away from the work area
@@ -590,7 +590,7 @@ for f in BAKE:
         tie = TREE + Vector((-0.02, -TRUNK_R - 0.05, TIE_Z))
         wob = 0.03 * math.sin(t * 7)
         arms = {'R': (tie + Vector((0.09 + wob, -0.02, 0.02)), Vector((1.0, 12.6, 0.8))), 'L': (tie + Vector((-0.08, -0.03, -0.01 - wob)), Vector((-0.6, 12.6, 0.8)))}
-        stand(Vector((0.18, 13.2, 0)), math.pi, t, look=(0, 1, -0.5), arms=arms, lean=18, crouch=0.06)
+        stand(Vector((0.18, 12.98, 0)), math.pi, t, look=(0, 1, -0.5), arms=arms, lean=9, crouch=0.08)
     elif t < S['bar']:
         top = POST + Vector((0, 0, post_piv.location.z + POST_H))
         push = 0.0
@@ -671,7 +671,7 @@ SH.append(('c19_same', X['same'], X['dragged'], (5.8, 1.0, 1.15), (5.8, 1.9, 1.2
 SH.append(('c20_dragged', X['dragged'], X['windlass'], None, None, None, None, 26, 4.0))
 SH.append(('c21_windlass', X['windlass'], X['toughest'], (3.1 * math.cos(math.radians(190)), 7 + 3.1 * math.sin(math.radians(190)), 1.5),
            (3.1 * math.cos(math.radians(250)), 7 + 3.1 * math.sin(math.radians(250)), 1.25), (0, 7, 0.6), (0, 7, 0.55), 30, 5.6))
-SH.append(('c22_end', X['toughest'], X['end'], (4.8, 11.8, 1.0), (6.4, 13.4, 4.2), (0, 5.0, 0.9), (0, 4.2, 0.6), 24, 11.0))
+SH.append(('c22_end', X['toughest'], X['end'], (4.8, 11.8, 1.0), (6.4, 13.4, 4.2), (-0.45, 6.0, 0.8), (-0.35, 5.4, 0.5), 24, 11.0))
 for name, t0, t1, p0, p1, q0, q1, lens, fs in SH:
     if p0 is None:      # heroic low shot travelling ahead of Mike
         f0, f1 = int(t0 * FPS) + 1, int(t1 * FPS) + 1
