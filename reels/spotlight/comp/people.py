@@ -22,7 +22,7 @@ def make_girl():      # job-interview girl, smart casual
 
 def make_guy():       # middle-aged man, car payment
     return cafe.person('guy', 1.0, 0.72, race(caucasian=0.9, asian=0.1), 'middleage_caucasian_male',
-                       ['male_casualsuit03', 'shoes01'], 'short02', weight=0.68, muscle=0.5, height=0.5,
+                       ['male_casualsuit01', 'shoes01'], 'short02', weight=0.68, muscle=0.5, height=0.5,
                        targets=(('head-square', 0.4),))
 
 

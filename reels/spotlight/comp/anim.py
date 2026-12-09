@@ -151,7 +151,7 @@ CAST = {
     'lead': people.make_lead, 'girl': people.make_girl, 'guy': people.make_guy, 'kid': people.make_kid,
     'barista': extra('barista', 0.0, 0.42, R_(caucasian=0.8, asian=0.2), 'young_caucasian_female', ['female_casualsuit02', 'shoes04'], 'bob02', 0.45),
     'p1a': extra('p1a', 0.0, 0.62, R_(african=0.9, caucasian=0.1), 'middleage_african_female', ['female_casualsuit01', 'shoes04'], 'afro01', 0.6),
-    'p1b': extra('p1b', 1.0, 0.55, R_(caucasian=0.9, asian=0.1), 'young_caucasian_male', ['male_casualsuit01', 'shoes01'], 'short01', 0.55),
+    'p1b': extra('p1b', 1.0, 0.55, R_(caucasian=0.9, asian=0.1), 'young_caucasian_male', ['namuhekam_male_polo_shirt', 'toigo_wool_pants', 'shoes01'], 'short01', 0.55),
     'single': extra('single', 1.0, 0.88, R_(caucasian=1.0), 'old_caucasian_male', ['male_elegantsuit01', 'shoes01'], 'short02', 0.55),
     'p2a': extra('p2a', 0.0, 0.45, R_(asian=0.9, caucasian=0.1), 'young_asian_female', ['female_sportsuit01', 'shoes05'], 'long01', 0.45),
     'p2b': extra('p2b', 1.0, 0.47, R_(african=0.7, caucasian=0.3), 'young_african_male', ['male_casualsuit03', 'shoes02'], 'short03', 0.5),
@@ -206,6 +206,14 @@ def look_at_bones(P, target, amount=1.0, eyes=True, yaw=None):
     if eyes:
         for s in ('L', 'R'):
             e = P.head(f'eye.{s}'); P.aim(f'eye.{s}', (Vector(target) - e).normalized())
+
+
+def in_hand(ob, f, P, s, face_target, out=0.025):
+    """phone in the palm: long side along the hand, screen towards face_target"""
+    hb = P.head(f'wrist.{s}'); ht = P.tail(f'wrist.{s}'); y = (ht - hb).normalized()
+    n = Vector(face_target) - ht; n = (n - n.dot(y) * y).normalized(); x = y.cross(n)
+    M = Matrix((x, y, n)).transposed().to_4x4(); M.translation = hb.lerp(ht, 1.05) + n * out
+    ob.matrix_world = M; ob.keyframe_insert('location', frame=f); ob.keyframe_insert('rotation_euler', frame=f)
 
 
 def hand_to(P, s, tip, hand_dir, pole, grip=0.4, L=None):
@@ -713,21 +721,21 @@ def bake_frame(f):
                 return a
             seat_pose(k, s, arms=arms, lean=16)
             look_at_bones(P, _ph['p'] + L((0, 0, 0.02)), 1.0)
-            wr = P.tail('wrist.R'); key_obj(PH_GUY, f, loc=wr + L((0.0, -0.05, 0.02)), rot=(R @ Matrix.Rotation(math.radians(-60), 3, 'X')).to_euler())
+            in_hand(PH_GUY, f, P, 'R', P.head('head') + L((0, -0.1, 0.05)))
         elif k == 'kid':     # selfie camera in the left hand at face height, right hand fixes his hair
             fix = ramp(s, 28.3, 28.6) * (1 - ramp(s, 30.6, 31.0))
             _ph = {}
             def arms(P, L, fix=fix, s=s, _ph=_ph):
-                php = P.head('upperarm01.L') + L((-0.12, -0.42, 0.18)); _ph['p'] = php
+                php = P.head('upperarm01.L') + L((-0.14, -0.36, 0.05)); _ph['p'] = php
                 a = {'L': (php, P.head('upperarm01.L') + L((0.5, 0.2, -0.7)), 0.7)}
                 if fix > 0:
                     rest = P.head('upperarm01.R') + L((-0.1, -0.3, -0.45))
-                    hr = P.head('head') + L((-0.05, -0.02 + 0.02 * math.sin(s * 9), 0.2))
-                    a['R'] = (rest.lerp(hr, fix), P.head('upperarm01.R') + L((-0.7, 0.1, -0.1)), 0.25, L((0.0, 0.1, -1.0)).lerp(L((0.55, 0.0, 0.6)), fix))
+                    hr = P.head('head') + L((-0.085, 0.01 + 0.025 * math.sin(s * 8), 0.13))
+                    a['R'] = (rest.lerp(hr, fix), P.head('upperarm01.R') + L((-0.8, 0.2, -0.3)), 0.2, L((0.0, 0.1, -1.0)).lerp(L((0.15, 0.35, 1.0)), fix))
                 return a
             seat_pose(k, s, arms=arms, lean=6)
             look_at_bones(P, _ph['p'], 1.0)
-            wr = P.tail('wrist.L'); key_obj(PH_KID, f, loc=wr + L((0.0, -0.06, 0.03)), rot=(R @ Matrix.Rotation(math.radians(80), 3, 'X') @ Matrix.Rotation(math.pi, 3, 'Z')).to_euler())
+            in_hand(PH_KID, f, P, 'L', P.head('head') + L((0, -0.12, 0.08)))
         else:               # extras: chat with their partner / sip coffee
             other = {'p1a': 'p1b', 'p1b': 'p1a', 'p2a': 'p2b', 'p2b': 'p2a'}.get(k)
             look = (CH[other][2] + Vector((0, 0, 1.2))) if other else (TBL[k if k in TBL else 'single'] + Vector((0, 0, 0.0)))
