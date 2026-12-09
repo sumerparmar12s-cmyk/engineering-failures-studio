@@ -18,21 +18,35 @@ All assets CC0: MakeHuman (MPFB) man, Poly Haven trees/rim/tyre/mud/grass/HDRI, 
 8. Farmer wipes his hands. End line.
 
 ## Narration (final)
-Three tons of tractor... stuck in the mud. And all he's got is a rope... and a stick.
+This farmer's three-ton tractor was stuck in the mud... and all he had was a rope and a stick.
 
-He guns the engine. The wheel just spins, and every turn digs it deeper.
+It rained all night, and by morning his old tractor had sunk all the way up to the axles.
 
-So he ties the rope from the tractor... to a big old tree.
+Mike hit the gas. But instead of climbing out, the wheels just dug in deeper.
 
-Now here's the trick. He stands a post in the middle of the rope, slides a bar through the top... and starts walking.
+No second tractor. No winch. No tow truck on the way.
 
-Every lap winds the rope around the post. The rope gets shorter... and tighter.
+But Mike wasn't about to quit.
 
-That long bar is a lever. A gentle push out here... becomes a massive pull on the rope.
+He grabbed a long rope, tied one end to the tractor... and the other to a big tree at the edge of the field.
 
-And slowly... the tractor crawls out.
+Then he jammed a sturdy post into the middle of the rope... and slid a long wooden bar through it.
 
-Sailors have used this trick for centuries. It's called a Spanish windlass.
+What he did next looks kinda crazy. But there's some serious engineering behind it.
+
+Mike started walking that bar around. With every turn, the rope twisted tighter... and the tension kept building.
+
+See, that bar works like a lever. A little muscle out here... turns into a whole lot of pull on the rope.
+
+And then, all of a sudden... the tractor started to move!
+
+The same tractor its own wheels couldn't get out... was now being dragged out by a rope and a wooden stick.
+
+It's called a Spanish windlass. An old-school trick for twisting a rope tight to pull something heavy.
+
+Sometimes the toughest jobs don't need a bigger machine... just a smarter trick.
+
+(Approved Hindi source: the user's own Hindi script of Dec 9; hook line chosen by the user.)
 
 ## Claim check
 - Spanish windlass: a bar used to twist/wind a rope to shorten it and multiply force; long used by sailors and riggers ("for centuries" is safe).

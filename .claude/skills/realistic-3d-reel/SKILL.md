@@ -35,11 +35,16 @@ Never copy: script lines, exact story, character design, logos, watermarks, musi
 - Hook: line 1 = character + stake, new hook style (check and update HOOK LOG). Use the 4-step loop from STYLE_LIBRARY.
 - Write `reels/<name>/script.md`: shot table (seconds, action, camera, sounds) + narration + claim check.
 - Example: `reels/windlass/script.md` (Spanish windlass, tractor stuck in mud).
-- LANGUAGE FLOW (user rule): first send the user the full script in simple HINDI (Devanagari) so they understand it:
-  hook, every shot with seconds, what happens on screen, what sounds play, and the narration meaning line by line.
-  After the user says OK (or asks for changes), write the final narration in natural US English (American spelling and
-  words, e.g. "pull", "truck", "gotten", feet/pounds in brackets if numbers appear) for a US audience. Narration + captions
-  are English only; Hindi is only for talking to the user.
+- SCRIPT LOOP (user rule, do it exactly like this):
+  1. Send the user a DRAFT script in simple, natural HINDI (Devanagari), written like a person telling a story to a friend
+     (a named character, his problem, "but he didn't give up", a "why does this work?" beat, a warm closing line).
+     Add a small shot table (seconds, what is on screen, sounds) under it. Do NOT start building yet.
+  2. The user edits it and sends their Hindi version back. THEIR version is the source of truth: keep their story, order and
+     lines. Only point out real problems briefly (missing fact, physics wrong, slow first 2 s, too long) and suggest a fix.
+  3. Translate it into natural, spoken US English: how an American friend would tell it (contractions, everyday idioms like
+     "hit the gas", "wasn't about to quit", "kinda crazy", "a whole lot of"), US spelling/units. Not a word-for-word
+     translation. Show the English to the user with a one-line Hindi note on any change, then build after their OK.
+  Narration + captions are English only; Hindi is only for talking to the user.
 - Hook: match the reference's hook TYPE (e.g. instant visual problem in the first second + a surprising promise), but with new words.
 - Editing: add what helps retention: cuts on action, speed ramps on the key moment, a slow-motion beat, a freeze-frame with
   a yellow label/arrow explaining the physics, punch-in zooms, whoosh/impact SFX on cuts, captions (2-3 words).
