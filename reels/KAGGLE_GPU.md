@@ -1,0 +1,12 @@
+# Kaggle GPU sharing (several chats render at the same time on ONE Kaggle account)
+User (Dec 9 2026): 3 chats make 3 different videos at once. All share one account (sumersingh12), about 30 GPU h/week,
+and Kaggle runs only a limited number of GPU sessions at once. Rules for every chat:
+1. Use your OWN kernel slug (<reel>-render), never another reel's slug (a push replaces that kernel's run).
+2. Before a long render: `kaggle kernels list --mine` and check what is running; log your run below (start, est. hours).
+   If the push is refused because too many GPU sessions are running, wait and retry later - do not cancel another chat's kernel.
+3. Test with 1-3 frames first; keep full renders efficient (EEVEE on T4 ~4-10 s/frame).
+4. Never create extra Kaggle accounts (against Kaggle rules, risks a ban of all of them).
+
+| reel | kernel slug | started (UTC) | est. GPU h | status |
+|---|---|---|---|---|
+| spotlight | spotlight-render | - | ~4 | not started |
