@@ -46,9 +46,8 @@ It's called a Spanish windlass. An old-school trick for twisting a rope tight to
 
 Sometimes the toughest jobs don't need a bigger machine... just a smarter trick.
 
-(Approved Hindi source: the user's own Hindi script of Dec 9; hook line chosen by the user.)
-
 ## Claim check
+- Approved source: the user's own Hindi script (Dec 9); hook line chosen by the user.
 - Spanish windlass: a bar used to twist/wind a rope to shorten it and multiply force; long used by sailors and riggers ("for centuries" is safe).
 - "three tons": small/old farm tractors weigh roughly 2-4 t (2-4 short tons); "three tons" is a fair round figure.
 - Lever: force gain ~ bar length / post radius (2 m / 6 cm ~ 30x before friction); VO says "massive", no exact number.
