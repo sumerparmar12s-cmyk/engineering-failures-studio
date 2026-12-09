@@ -9,5 +9,5 @@ and Kaggle runs only a limited number of GPU sessions at once. Rules for every c
 
 | reel | kernel slug | started (UTC) | est. GPU h | status |
 |---|---|---|---|---|
-| spotlight | spotlight-render | - | ~4 | not started |
+| spotlight | spotlight-render-t (test 3 frames), then spotlight-render-a/b/... | 2026-12-09 15:35 | ~0.2 test, full ~4-6 | test pushed |
 | windlass | windlass-render-T (test 3 frames), later windlass-render-A/B | 2026-12-09 13:50 | ~0.2 test, full TBD | test running |
