@@ -1,3 +1,5 @@
+**PAUSED by the user (Dec 9 2026): only the tractor (windlass) reel runs for now. Do not resume until the user says so.**
+
 USER RULE (Dec 9 2026, said in another chat): once the script is final, do NOT stop to wait for approval of stills or previews. Keep working through to the final video; send previews as you go but do not wait. Only stop if something is truly blocked and needs a decision only the user can make.
 
 # Airbag X-ray reel - handoff
@@ -13,3 +15,6 @@ Next:
    Original plan for the rest: scene: sedan (modelled like tools3d/tractor_example.py), snowy night road, pole,
    MPFB driver, steering wheel cutaway, airbag = cloth sim with pressure + vents. Render one key still, send it.
 4. Animate, VO (Kokoro am_michael), SFX, ms timer overlay, captions, encode, deliver. Add hook to HOOK LOG.
+
+State at pause: VO done (vo.py -> work/vo_raw.wav, 67 s), comp/build.py builds the full animated scene (work/airbag.blend, ~15 s),
+comp/shots.py = 13 cameras + render modes (still/sheet/anim). Next: test EEVEE (local or Kaggle) with `sheet`, check every shot for clipping.
