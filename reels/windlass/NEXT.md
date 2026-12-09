@@ -1,8 +1,11 @@
-# Windlass reel (tractor in mud, Spanish windlass) - handoff
-Skill: .claude/skills/realistic-3d-reel. Setup: `bash tools3d/setup3d.sh`.
-Done: script.md (original story), comp/scene.py key still -> stills/key_windlass.png (user saw it), tools3d/tractor_example.py.
-Next:
-1. Test tools3d/mocap.py with .toolchain/mocap/07_01.bvh (contact sheet of 8 frames); fix any limb flips / foot sliding.
-2. Shots per script.md, timeline dict shared by animation + audio; farmer walks the bar around the post (mocap walk bent on a
-   circle via path=, arms IK to the bar), rope coils on the post and goes taut, tractor creeps out in jerks, wheel spin + mud.
-3. VO (Kokoro), SFX (engine, mud, steps, rope/wood creak), render 24 fps in parallel chunks, captions, encode, deliver.
+# Windlass reel - NEXT (handoff)
+Status: script + VO approved (vo/vo.mp3), animation baked by comp/anim.py.
+Pipeline (run from reels/windlass):
+1. Bake: `blender -b --python comp/anim.py -- build work/windlass.blend` (~30 min CPU, run in background).
+2. Events for sound: `blender -b work/windlass.blend --python comp/events.py -- work/events.json`
+3. Sound: `python3 comp/sound.py` -> audio/sfx.wav, audio/mix.wav (sources in audio/src, re-download per audio/CREDITS_audio.md from archive.org).
+4. Render on Kaggle T4: `python3 comp/kaggle_render.py upload`, then `push A 1 875` and `push B 876 1750`, `status A`, `pull A work/kA`.
+   Concatenate parts -> work/raw.mp4.
+5. Edit: `python3 comp/edit.py work/raw.mp4 stills 3 45 48 60` (check), then `python3 comp/edit.py work/raw.mp4 out/Windlass.mp4` (<=40 MB).
+6. Deliver with Hindi summary + US caption + credits.
+Wikimedia blocks this container (429), use archive.org for sounds.
