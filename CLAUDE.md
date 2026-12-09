@@ -24,3 +24,9 @@ If a fact needs the person's judgement (for example names of victims that are no
 Copy the MP3 to `episodes/<topic>/vo/vo.mp3`, then run the skill's stage 5 for that episode: word timing, shots, stills check (fix anything that looks wrong yourself), render and assemble the full 1080p video. Do not stop for a preview approval unless the person asks for one. Finish with the path to `out/final.mp4`, its length, and a ready-to-paste YouTube description with the credits from CREDITS.md.
 
 If the person asks for changes after watching, edit that part and re-render only what changed.
+
+## 4. A reference video (mp4) + "ऐसा 3D वीडियो बनाओ" / "Make a 3D reel like this"
+Use the **realistic-3d-reel** skill in `.claude/skills/`. First run `bash tools3d/setup3d.sh`. Write an original story
+(never copy the reference's story or trick), show one key 3D still, then animate, add real sounds, render and deliver.
+Reply in short, simple Hindi. Commit and push after every milestone; keep `reels/<name>/NEXT.md` current.
+To continue an unfinished reel in a new chat, the person says: "Continue reels/<name>" -> read its NEXT.md and carry on.

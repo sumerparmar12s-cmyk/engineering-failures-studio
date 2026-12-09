@@ -1,6 +1,6 @@
 """Poly Haven CC0 downloader: phget.py tex NAME [res] | model NAME [res] | hdri NAME [res]"""
 import json, subprocess, sys, os
-PH = '/home/user/engineering-failures-studio/.toolchain/ph'
+PH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.toolchain', 'ph')
 def get(url, out):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if not os.path.exists(out): subprocess.run(['curl', '-sfL', '-o', out, url], check=True)
@@ -12,6 +12,8 @@ if kind == 'tex':
 elif kind == 'model':
     g = f['gltf'][res]['gltf']; get(g['url'], f'{PH}/models/{name}/{name}.gltf')
     for p, v in g.get('include', {}).items(): get(v['url'], f'{PH}/models/{name}/{p}')
+    if 'Alpha' in f and res in f['Alpha']:          # foliage cards: the glTF does not ship the alpha map
+        a = f['Alpha'][res]; a = a.get('png') or a.get('jpg'); get(a['url'], f'{PH}/models/{name}/textures/alpha_{res}.png')
 else:
     get(f['hdri'][res]['hdr']['url'], f'{PH}/hdri/{name}_{res}.hdr')
 print('ok', kind, name)

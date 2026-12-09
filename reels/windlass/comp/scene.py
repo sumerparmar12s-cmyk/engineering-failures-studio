@@ -2,8 +2,8 @@
 usage: blender -b --python scene.py -- OUT.png [samples]   env: PCT, SHOT"""
 import bpy, sys, os, math, random, addon_utils
 from mathutils import Vector, Matrix
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import tractor
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '../../../tools3d'))
+import tractor_example as tractor
 argv = sys.argv[sys.argv.index('--') + 1:]
 OUT = argv[0]; SAMPLES = int(argv[1]) if len(argv) > 1 else 64
 PH = '/home/user/engineering-failures-studio/.toolchain/ph'
