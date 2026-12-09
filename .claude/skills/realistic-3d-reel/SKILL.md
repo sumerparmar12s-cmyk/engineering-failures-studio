@@ -50,6 +50,7 @@ Never copy: script lines, exact story, character design, logos, watermarks, musi
   a yellow label/arrow explaining the physics, punch-in zooms, whoosh/impact SFX on cuts, captions (2-3 words).
 
 ## 3. Show ONE key still before animating
+USER RULE (Dec 9 2026, said in another chat): once the script is final, do NOT stop to wait for approval of stills or previews. Keep working through to the final video; send previews as you go but do not wait. Only stop if something is truly blocked and needs a decision only the user can make.
 Send it together with the Hindi script. Build the scene, render one 1080x1920 frame (Cycles 96 spp ~3-4 min on CPU), fix anything wrong (black grass cards,
 floating feet, clipping, wrong scale), send it with SendUserFile and the story in Hindi. Continue only after the user says OK
 (or if they said "don't wait").

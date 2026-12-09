@@ -1,3 +1,5 @@
+USER RULE (Dec 9 2026, said in another chat): once the script is final, do NOT stop to wait for approval of stills or previews. Keep working through to the final video; send previews as you go but do not wait. Only stop if something is truly blocked and needs a decision only the user can make.
+
 # Spotlight Effect reel (cafe tray fall) - handoff
 Skill: .claude/skills/realistic-3d-reel. Setup: `bash tools3d/setup3d.sh` (then `ln -sfn <repo> /home/user/engineering-failures-studio` if the repo is elsewhere).
 Reference notes: reels/lakeboat/ref_notes.md (ref video itself is not committed).

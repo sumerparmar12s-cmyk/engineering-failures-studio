@@ -1,3 +1,5 @@
+USER RULE (Dec 9 2026, said in another chat): once the script is final, do NOT stop to wait for approval of stills or previews. Keep working through to the final video; send previews as you go but do not wait. Only stop if something is truly blocked and needs a decision only the user can make.
+
 # Airbag X-ray reel - handoff
 Skill: .claude/skills/realistic-3d-reel (FORMAT B look). Reference: ref.mp4 in reels/handpump (local only), ref_notes.md.
 Done: Hindi DRAFT 1; user sent their edited Hindi; US English DRAFT 1 in script.md sent for OK (Dec 9 2026).

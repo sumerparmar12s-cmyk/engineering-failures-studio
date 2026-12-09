@@ -1,3 +1,5 @@
+USER RULE (Dec 9 2026, said in another chat): once the script is final, do NOT stop to wait for approval of stills or previews. Keep working through to the final video; send previews as you go but do not wait. Only stop if something is truly blocked and needs a decision only the user can make.
+
 # Windlass reel - NEXT (handoff)
 Status: script + VO approved (vo/vo.mp3), animation baked by comp/anim.py.
 Pipeline (run from reels/windlass):
