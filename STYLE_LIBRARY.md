@@ -140,6 +140,7 @@ Used already (do NOT reuse these styles next):
 - Quiz question + twist answer ("Quick question. Which two American states once sent troops against each other? Not North and South. Ohio... and Michigan.") (Toledo War)
 - Count-up fake-out ("America started with thirteen states. But in 1784, a fourteenth one showed up... Then it vanished.") (State of Franklin)
 - Cold-open mini story, reveal after ("1861. A man checks into a fancy Chicago hotel. Every day, the front steps get... a little steeper.") (Raising Chicago)
+- Document reveal: a real 1859 newspaper letter read aloud ("A San Francisco newspaper prints a letter. The writer declares himself... Emperor of these United States."), twist "San Francisco... played along." (Emperor Norton)
 Fresh styles to rotate: wrong-answer quiz ("Most Americans think X. Wrong."), countdown/number ("3 mistakes that..."),
 character speaks first (a country says a funny line before narration), myth-bust ("Your history book lied about..."),
 "What if" alternate history, object POV ("This cannonball..."), visual mystery (show a strange map, ask what happened), price/stat shock.
