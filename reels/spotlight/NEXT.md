@@ -10,12 +10,17 @@ Done:
 - comp/cafe.py (room, CC0 props, lights, mug/plate/tray/laptop/phone, MakeHuman person(), Pose.aim/sit, ground_rig),
   comp/people.py (lead, girl, guy, kid + seat()), comp/keystill.py (SHOT=fall|wide).
 - stills/key_fall.png (Cycles 64 spp, 1080x1920, ~5.5 min on 4 CPUs) - sent to the user, waiting for OK.
-Next (after OK):
-1. Shot list on VO times (sentences.txt). Hybrid plan: still-per-shot renders at 100% + 2D camera moves, plus true animated
-   shots for the slip (slow-mo, items flying, ~3 s), girl/guy/kid thought bubbles (their own worry: interview card, car bill, hair).
-2. Add background patrons, face expressions (shock), fix tray visibility, splash shape.
-3. SFX: cafe chatter bed (low), footsteps, slip squeak, crash/ceramic break, whoosh, stamp; mix under VO, -14 LUFS.
-4. Captions per STYLE_LIBRARY, encode per reels/lock/comp/edit.py, deliver out/Spotlight.mp4.
+Status (Dec 9-10): full animation pipeline built (no still+zoom shortcut).
+- comp/anim.py: builds the café + cast, bakes every frame (lead walk/slip/fall/sit/get-up/walk back, flying tray/mug/plate/shards,
+  coffee drops + puddle, seated people with typing/phone/worry gestures, glances, faces, light dimming + spotlight beam).
+  Modes: `blender -b --python comp/anim.py -- test OUTDIR PCT SPP` (env FRAMES=1,2,.. LITE=1 NORENDER=1) and `-- build work/spotlight.blend`.
+  Full build also writes work/feet.json (lead foot heights -> footsteps) and work/timeline.json (shots, head screen pos for bubbles).
+- comp/shots.py: 25 camera shots on the VO times.  comp/check.py: clipping finder (run on the built .blend).
+- comp/sound.py -> work/audio.wav (public-domain café bed, see audio/CREDITS_audio.md, + synthesised SFX, -14 LUFS).
+- comp/edit.py FRAMES.mp4 OUT.mp4: captions, thought bubbles, stamp, stopwatch, title, mux audio.
+- comp/kaggle_render.py: upload/push/status/pull (slug spotlight-render-PART, dataset spotlight-blend). Log runs in reels/KAGGLE_GPU.md.
+Next: test frames OK -> build .blend (no LITE) -> check.py, fix -> Kaggle timing test (3 frames) -> full render in parts ->
+join parts -> sound.py -> edit.py -> out/Spotlight.mp4 -> send to the user.
 
 ## USER RULE (Dec 9 2026) - "पूरा professional, कोई गलती नहीं दिखनी चाहिए"
 - Full real animation for every shot (no still + 2D zoom shortcut).
