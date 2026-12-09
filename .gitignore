@@ -102,3 +102,6 @@ reels/lock/stills/s_*
 reels/lock/vo/vo.wav
 reels/lock/3d/work/
 reels/lock/3d/out/
+reels/*/ref.mp4
+reels/*/sheet*.png
+reels/*/caps.png
