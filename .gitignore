@@ -97,3 +97,6 @@ reels/roman/dl
 reels/roman/dlhi
 reels/roman/dlraw/
 reels/lock/work/
+reels/lock/out/
+reels/lock/stills/s_*
+reels/lock/vo/vo.wav
