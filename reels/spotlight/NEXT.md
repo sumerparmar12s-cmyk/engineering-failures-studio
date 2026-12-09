@@ -14,3 +14,9 @@ Next (after OK):
 2. Add background patrons, face expressions (shock), fix tray visibility, splash shape.
 3. SFX: cafe chatter bed (low), footsteps, slip squeak, crash/ceramic break, whoosh, stamp; mix under VO, -14 LUFS.
 4. Captions per STYLE_LIBRARY, encode per reels/lock/comp/edit.py, deliver out/Spotlight.mp4.
+
+## USER RULE (Dec 9 2026) - "पूरा professional, कोई गलती नहीं दिखनी चाहिए"
+- Full real animation for every shot (no still + 2D zoom shortcut).
+- Zero visible mistakes: no body inside tables/chairs (key still had the seated man sunk into chair/table), no floating feet,
+  no clipping hands/props. Run a mesh-intersection check per shot (BVH overlap of people vs furniture) + contact-sheet review.
+- Workflow agreed to propose: low-res animatic for approval first, then final render (Kaggle GPU if the user gives a token).
