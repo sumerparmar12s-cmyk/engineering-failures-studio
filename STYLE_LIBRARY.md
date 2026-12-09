@@ -1,5 +1,12 @@
 # Style library: map-explainer reels (learned from reference videos)
 
+## FORMAT B: 3D X-ray "how it works" short (user, Dec 9 2026) - when the user asks for this look
+Full notes: reels/_refs/xray_howitworks_notes.md. Photoreal Blender scene, see-through cutaway with glowing coloured
+internals, yellow motion arrows, camera always moving (new angle every 2-3 s), 2-3 word white captions, calm step-by-step
+present-tense narration (cause -> effect), ~25-45 s, one mechanism only, no intro. Pick subjects Blender can make photoreal
+(mechanisms, objects, simple organs); realistic animals with skin/fur are beyond our toolchain. Never copy the creator's
+name, signpost watermark or script.
+
 ## STORY ENGINE: the 4-step "dopamine loop" (user, Dec 9 2026) - MUST be used in EVERY script from now on
 Learned from a reference reel the user sent (a 49 s Hindi explainer about addictive storytelling). The user said:
 "exactly this way". Every script is built as a chain of loops; each loop has these 4 steps, in order:
