@@ -6,6 +6,10 @@ Done: Hindi DRAFT 1; user sent their edited Hindi; US English DRAFT 1 in script.
 Next:
 1. Wait for the user's edited Hindi script. Their version is the source of truth.
 2. Translate into natural spoken US English, show it with one-line Hindi notes on changes, wait for OK.
-3. `bash tools3d/setup3d.sh`; scene: sedan (modelled like tools3d/tractor_example.py), snowy night road, pole,
+3. DONE (Dec 9): script FINAL in script.md (user OK). comp/scene.py = key still (inside the car, Jake + x-ray airbag at ~30 ms),
+   comp/overlay_still.py = timer/arrows/caption preview. Render: `blender -b --python reels/airbag/comp/scene.py -- OUT.png 96`
+   (PCT=35 + 16 spp for quick tests; env SKYROT GAS GASD RIM tune the look; DBG=1 = front debug view, red belt).
+   Lessons: AgX turns strong emission white -> keep gas/rim emission low (0.4 / 1.0); glass panes looked like white sheets -> off.
+   Original plan for the rest: scene: sedan (modelled like tools3d/tractor_example.py), snowy night road, pole,
    MPFB driver, steering wheel cutaway, airbag = cloth sim with pressure + vents. Render one key still, send it.
 4. Animate, VO (Kokoro am_michael), SFX, ms timer overlay, captions, encode, deliver. Add hook to HOOK LOG.
