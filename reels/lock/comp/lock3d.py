@@ -216,7 +216,8 @@ def set_spring(so, x, z0, z1):
         pts[i].co = (x + 0.093 * math.cos(a), 0.093 * math.sin(a), z0 + (z1 - z0) * zz, 1)
 # shear line (front side of the plug, between plug and housing)
 ln = prim_cyl('shear', 0.013, 3.0, LINE, loc=(0.0, -math.sqrt(RP ** 2 - 0.16 ** 2) * 0 - 0.16, math.sqrt(RP ** 2 - 0.16 ** 2) + 0.004), rot=(0, math.pi / 2, 0), v=16)
-ln.location = (0.0, -0.30, math.sqrt(RP ** 2 - 0.30 ** 2) + 0.004)
+bpy.data.objects.remove(ln)
+ln = prim_box('shear', (0.0, 0.0, SHEAR), (3.0, 0.24, 0.014), LINE)   # thin glowing strip through the pin splits
 # arrows (yellow): one beside each pin, pointing up while the key lifts the stacks
 arrows = []
 for px in PX:
