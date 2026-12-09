@@ -45,3 +45,33 @@ Platform-safe: low-speed ice skid, no injury shown, seatbelt on, ends with him O
 - Vents in the bag let gas out so it cushions instead of bouncing the occupant back. OK.
 - "Smoke" is mostly powder (cornstarch/talc) used to keep the folded bag from sticking. OK.
 - Airbags are a supplement to seatbelts (SRS); seatbelt line is accurate and responsible.
+
+## USER VERSION (Hindi, Dec 9 2026) = source of truth
+See chat; order and lines kept 1:1 in the English below.
+
+## US English DRAFT 1 (waiting for user OK)
+Jake's car is sliding on ice... and there's a pole dead ahead. He's got just milliseconds before impact. So how do you save a guy's life in less time than it takes to blink?
+
+The second the car takes that hard hit, a tiny sensor inside kicks in.
+
+The car's computer instantly figures out this isn't just some little bump. It's a serious crash.
+
+And that sets off a process that's over in the blink of an eye.
+
+A small inflator inside the steering wheel gets the signal. A chemical reaction kicks off inside it, and in a split second, it's pumping out a whole lot of gas.
+
+That gas blasts the airbag open at up to 200 miles an hour.
+
+But the really clever engineering? That comes next.
+
+An airbag isn't just there to stop your head. It's got little holes in the back that let the gas escape during the crash.
+
+So the bag gives way gently, catching your head and chest and taking a lot of the force out of the hit.
+
+A few seconds later, the car fills up with what looks like white smoke. But don't panic. It's usually just the powder that coats the airbag.
+
+And through all of this, one thing mattered more than anything else...
+
+Jake was wearing his seatbelt.
+
+Because an airbag doesn't replace your seatbelt. It's the two of them working together that keep you safe.
