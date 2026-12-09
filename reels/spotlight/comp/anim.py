@@ -584,6 +584,7 @@ T_REL = S['slip'] + 0.16
 _launch = {}
 
 
+FEET = {}
 def bake_frame(f):
     t = (f - 1) / FPS; s = story(t)
     # ---------------- lead
@@ -612,6 +613,7 @@ def bake_frame(f):
     else:
         lead_after(s); tray_c = None
     PL.key(f)
+    bpy.context.view_layer.update(); FEET[f] = [round(PL.head(b).z, 4) for b in ('foot.L', 'foot.R', 'toe1-1.L', 'toe1-1.R')] + [round(s, 3)]
     for bn in ('eye.L', 'eye.R', 'jaw'):
         pb = LD['rig'].pose.bones[bn]; pb.keyframe_insert('rotation_quaternion', frame=f)
     # lead face
@@ -716,22 +718,22 @@ def bake_frame(f):
                 php = P.head('upperarm01.R') + L((0.1, -0.36, -0.1)); _ph['p'] = php
                 a = {'R': (php, P.head('upperarm01.R') + L((-0.5, 0.2, -0.6)), 0.75)}
                 if worry > 0:
-                    nk = P.head('neck02') + L((0.0, 0.07, 0.02)); rest = P.head('upperarm01.L') + L((0.1, -0.3, -0.45))
-                    a['L'] = (rest.lerp(nk, worry), P.head('upperarm01.L') + L((0.7, 0.2, -0.2)), 0.35, L((-0.6, -0.2, 0.6)).lerp(L((0.0, 0.0, -1.0)), 1 - worry))
+                    chin = P.head('head') + L((0.0, -0.12, -0.03)); rest = P.head('upperarm01.L') + L((0.1, -0.3, -0.45))   # knuckles under his chin, elbow on the table
+                    a['L'] = (rest.lerp(chin, worry), P.head('upperarm01.L') + L((0.25, -0.35, -0.8)), 0.75, L((0.0, -0.2, -1.0)).lerp(L((-0.45, -0.25, 0.85)), worry))
                 return a
             seat_pose(k, s, arms=arms, lean=16)
             look_at_bones(P, _ph['p'] + L((0, 0, 0.02)), 1.0)
-            in_hand(PH_GUY, f, P, 'R', P.head('head') + L((0, -0.1, 0.05)))
+            in_hand(PH_GUY, f, P, 'R', P.head('head') + L((0, -0.3, 0.0)))
         elif k == 'kid':     # selfie camera in the left hand at face height, right hand fixes his hair
             fix = ramp(s, 28.3, 28.6) * (1 - ramp(s, 30.6, 31.0))
             _ph = {}
             def arms(P, L, fix=fix, s=s, _ph=_ph):
-                php = P.head('upperarm01.L') + L((-0.14, -0.36, 0.05)); _ph['p'] = php
+                php = P.head('upperarm01.L') + L((0.1, -0.42, 0.06)); _ph['p'] = php
                 a = {'L': (php, P.head('upperarm01.L') + L((0.5, 0.2, -0.7)), 0.7)}
                 if fix > 0:
                     rest = P.head('upperarm01.R') + L((-0.1, -0.3, -0.45))
-                    hr = P.head('head') + L((-0.085, 0.01 + 0.025 * math.sin(s * 8), 0.13))
-                    a['R'] = (rest.lerp(hr, fix), P.head('upperarm01.R') + L((-0.8, 0.2, -0.3)), 0.2, L((0.0, 0.1, -1.0)).lerp(L((0.15, 0.35, 1.0)), fix))
+                    hr = P.head('head') + L((-0.03, 0.03 + 0.035 * math.sin(s * 7), 0.185))     # fingertips run back over the top of his hair
+                    a['R'] = (rest.lerp(hr, fix), P.head('upperarm01.R') + L((-0.7, 0.3, 0.1)), 0.15, L((0.0, 0.1, -1.0)).lerp(L((0.15, 0.95, -0.3)), fix))
                 return a
             seat_pose(k, s, arms=arms, lean=6)
             look_at_bones(P, _ph['p'], 1.0)
@@ -792,6 +794,7 @@ for f in FR:
     bake_frame(f)
     if f % 24 == 0: print('baked', f, '/', NF, round(time.time() - _t0, 1), flush=True)
 bpy.ops.object.mode_set(mode='OBJECT')
+if not os.environ.get('FRAMES'): json.dump(FEET, open(f'{ROOT}/work/feet.json', 'w'))
 for k in H:
     for o in H[k]['meshes']: o.hide_viewport = False
 # linear interpolation everywhere (baked per frame)
@@ -813,7 +816,11 @@ if argv and argv[0] == 'test':
     od = argv[1]; os.makedirs(od, exist_ok=True)
     sc.render.resolution_percentage = int(argv[2]); sc.cycles.samples = int(argv[3])
     for f in FR:
-        sc.frame_set(f); sc.render.filepath = os.path.join(od, f't_{f:04d}.png'); bpy.ops.render.render(write_still=True)
+        sc.frame_set(f)
+        print('DBG', f, sc.camera.name, tuple(round(x, 2) for x in sc.camera.location), 'lead', tuple(round(x, 2) for x in LD['rig'].pose.bones['root'].head),
+              'tray', tuple(round(x, 2) for x in TRAY.location), 'mug', tuple(round(x, 2) for x in MUG.location), flush=True)
+        if os.environ.get('NORENDER'): continue
+        sc.render.filepath = os.path.join(od, f't_{f:04d}.png'); bpy.ops.render.render(write_still=True)
 if argv and argv[0] == 'build':
     bpy.ops.file.pack_all()
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(argv[1]), compress=True)
