@@ -11,3 +11,10 @@ Pipeline (run from reels/windlass):
 5. Edit: `python3 comp/edit.py work/raw.mp4 stills 3 45 48 60` (check), then `python3 comp/edit.py work/raw.mp4 out/Windlass.mp4` (<=40 MB).
 6. Deliver with Hindi summary + US caption + credits.
 Wikimedia blocks this container (429), use archive.org for sounds.
+
+## Status 2026-12-09 17:30 UTC
+- Rebake done (deeper ruts, tree-tie fix, end reframe, swing-only rope step-over). events.json + audio/mix.wav rebuilt.
+- Kaggle: windlass-render-T (and spotlight) stuck QUEUED for hours (account max 2 GPU sessions).
+- FALLBACK RUNNING: local CPU render 50% (540x960), 16 samples, ~16 s/frame -> work/loc/f_####.png (~8 h).
+  Resume after a crash: delete 0-byte PNGs in work/loc, rerun the same command (use_overwrite=False).
+  Then: ffmpeg upscale to 1080x1920 (lanczos + light unsharp) -> work/raw.mp4 -> comp/edit.py.
