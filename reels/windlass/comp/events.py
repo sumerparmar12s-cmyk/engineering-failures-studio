@@ -13,7 +13,7 @@ for f in range(sc.frame_start, sc.frame_end + 1):
         pb = rig.pose.bones[n]; return list(W @ (pb.tail if tail else pb.head))
     rows.append(dict(f=f, cam=sc.camera.name, campos=list(sc.camera.matrix_world.translation), tr=list(TR.matrix_world.translation),
                      fl=bw('foot.L'), fr=bw('foot.R'), tl=bw('toe1-1.L') if 'toe1-1.L' in rig.pose.bones else bw('foot.L', True),
-                     tR=bw('toe1-1.R') if 'toe1-1.R' in rig.pose.bones else bw('foot.R', True), pel=bw('pelvis'),
+                     tR=bw('toe1-1.R') if 'toe1-1.R' in rig.pose.bones else bw('foot.R', True), pel=bw('root'),
                      postz=pp.location.z, postrot=pp.rotation_euler.z, slide=bs.location.x, coil=coil.data.bevel_factor_end,
                      hidden=rig.hide_render))
 json.dump(rows, open(out, 'w'))

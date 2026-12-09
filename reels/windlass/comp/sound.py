@@ -121,17 +121,19 @@ for o in ONS:
     g = steps[int((o - 0.03) * SR):int((o + 0.32) * SR)].copy(); g *= np.r_[np.linspace(0, 1, 120), np.ones(len(g) - 120 - 2400), np.linspace(1, 0, 2400)]
     grains.append(norm(lp(hp(g, 60), 2600)))
 def contacts(key):
-    z = np.array([r[key][2] for r in EV]); xy = np.array([r[key][:2] for r in EV])
-    vz = np.gradient(z) * FPS; out = []
-    for f in range(3, NFR - 1):
+    p = np.array([r[key] for r in EV]); sp = np.linalg.norm(np.gradient(p[:, :2], axis=0), axis=1) * FPS
+    z = p[:, 2]; out = []
+    for f in range(4, NFR - 1):
         if EV[f]['hidden']: continue
-        lift = z[max(0, f - 10):f].max() - z[f]
-        if vz[f - 1] < -0.12 and vz[f] > -0.06 and lift > 0.03 and z[f] < z[max(0, f - 30):f + 30].min() + 0.05:
-            if not out or f - out[-1] > 8: out.append(f)
+        if max(np.linalg.norm(p[g, :2] - p[g - 1, :2]) for g in range(max(1, f - 9), f + 1)) > 0.3: continue   # cut / teleport
+        moving = sp[max(0, f - 8):f - 1].max() > 0.6
+        if moving and sp[f] < 0.45 and sp[f - 1] >= 0.45:
+            if not out or f - out[-1] > 6: out.append(f)
     return out
 stp = np.zeros(N, np.float32); STEPS = []
 for key in ('fl', 'fr'):
-    for f in contacts(key):
+    cs = contacts(key); print(key, len(cs))
+    for f in cs:
         t0 = f / FPS; STEPS.append(t0)
         add(stp, grains[rng.integers(len(grains))], t0, rng.uniform(0.55, 0.85))
         add(stp, squelch(rng.uniform(0.22, 0.32), rng.uniform(250, 380), rng.uniform(600, 900)), t0 + 0.02, rng.uniform(0.25, 0.45))

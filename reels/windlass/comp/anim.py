@@ -85,13 +85,13 @@ def sstep(x, a, b): return ease((x - a) / (b - a)) if b != a else float(x >= a)
 
 
 def rear_depth(y):      # depth of the rear rut along y (wheel stuck at y=0, rut ends at 1.5)
-    deep = 0.28 * (sstep(y, -0.95, -0.55) * (1 - sstep(y, 0.25, 1.5)))
+    deep = 0.44 * (sstep(y, -0.95, -0.55) * (1 - sstep(y, 0.25, 1.5)))
     trail = 0.10 * sstep(y, -5.0, -0.8) * (1 - sstep(y, -0.75, -0.55))
     return max(deep, trail)
 
 
 def front_depth(y):
-    return max(0.08 * sstep(y, 1.35, 1.75) * (1 - sstep(y, 2.35, 3.6)), 0.035 * sstep(y, -3.0, 0.0) * (1 - sstep(y, 1.3, 1.6)))
+    return max(0.15 * sstep(y, 1.35, 1.75) * (1 - sstep(y, 2.35, 3.6)), 0.035 * sstep(y, -3.0, 0.0) * (1 - sstep(y, 1.3, 1.6)))
 
 
 def ground_h(x, y):
@@ -431,7 +431,9 @@ def pushing(t, f):
     # step over the rope
     for s in ('L', 'R'):
         ank = P.head(f'foot.{s}'); dist, hz = rope_height_at(ank, t)
-        lift = max(0.0, (hz + 0.14) * (1 - dist / 0.32)) if dist < 0.32 else 0.0
+        # only the SWINGING foot steps over the rope; a planted foot stays on the ground (rope passes above it)
+        sw = max(0.0, min(1.0, (ank.z - ground_h(ank.x, ank.y) - 0.085) / 0.05))
+        lift = max(0.0, (hz - ground_h(ank.x, ank.y) + 0.12) * (1 - dist / 0.32)) * sw if dist < 0.32 else 0.0
         if lift > 0.01:
             hip = P.head(f'upperleg01.{s}')
             P.ik_leg(s, ank + Vector((0, 0, lift)), hip + tang * 1.0 + Vector((0, 0, 0.3)))
