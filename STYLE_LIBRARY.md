@@ -206,3 +206,11 @@ character speaks first (a country says a funny line before narration), myth-bust
    no text on text, no text on the 3D subject/booth/screen, no label on a shape/line/ring it doesn't name, no caption on lines.
    Fix all, re-check, and only THEN render the 3D and assemble.
 4. Map data glitches (holes, squares, gaps in lakes/states) are checked in the same sheets.
+
+## RULE (user, Dec 10 2026): 1-SECOND SHOCK HOOK in EVERY video (Facebook/Shorts feed autoplays the first 3 s)
+- By ~1 s the 3D must show a sudden physical event tied to the story: someone falls, the ground gives way,
+  something bursts/explodes/floods, a vehicle drops, a foot sinks into a hole. Not a calm establishing shot.
+- 0-3 s: the shock visual + a spoken hook line that opens a question. No title card or logo first.
+- Every video uses a DIFFERENT shock (log it in the HOOK LOG). Never repeat the same type twice in a row.
+- The storytelling must keep re-hooking (a new question every ~8-10 s) so people watch to the end.
+- Plus the MANDATORY QA checklist above (no text overlaps, moving parts really move, no logos).
