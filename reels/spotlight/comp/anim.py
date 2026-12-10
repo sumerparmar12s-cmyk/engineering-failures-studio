@@ -377,8 +377,10 @@ def _floor_samples(h, per=160):
         Mo = o.matrix_world; names = {g.index: g.name for g in o.vertex_groups}
         for v in o.data.vertices:
             if not v.groups: continue
-            g = max(v.groups, key=lambda g: g.weight); bn = names.get(g.group)
-            if g.weight < 0.5 or bn not in rig.data.bones: continue
+            gb = [g for g in v.groups if names.get(g.group) in rig.data.bones]
+            if not gb: continue
+            g = max(gb, key=lambda g: g.weight); bn = names[g.group]
+            if g.weight < 0.4: continue
             out.setdefault(bn, []).append(Mo @ v.co)
     S_ = {}
     for bn, pts in out.items():
@@ -491,10 +493,10 @@ def lead_fall(t):
     P.aim('head', rot @ Vector((0, -0.6, 1)))
     if t >= t2 - 0.05:      # hands planted behind him on the floor
         for s, sd in (('L', 1), ('R', -1)):
-            hp = Vector((pos.x, pos.y, 0)) + L((0.26 * sd, 0.2, 0)); hp.z = 0.03
+            hp = Vector((pos.x, pos.y, 0)) + L((0.26 * sd, 0.2, 0)); hp.z = 0.065
             sh = P.head(f'upperarm01.{s}'); k = ease((t - (t2 - 0.05)) / 0.2)
             cur = P.tail(f'lowerarm02.{s}')
-            P.ik_arm(s, cur.lerp(hp, k), sh + L((0.6 * sd, 0.1, 0.2))); P.aim(f'wrist.{s}', L((0.1 * sd, 0.3, -1))); P.grip(s, 0.1)
+            P.ik_arm(s, cur.lerp(hp, k), sh + L((0.6 * sd, 0.1, 0.2))); P.aim(f'wrist.{s}', L((0.25 * sd, 0.95, -0.28))); P.grip(s, 0.1)
     return pos
 
 
@@ -514,8 +516,8 @@ def floor_sit(t, look=None, look_amt=1.0, knees=0.0, lean_back=20.0):
         ft = far.lerp(near, knees); ft.z = 0.07 + 0.02 * (1 - knees)
         P.ik_leg(s, ft, hj + L((0.1 * sd, -0.6, 1.0)))
         P.aim(f'foot.{s}', L((0.05 * sd, -0.55 + 0.4 * knees, 0.8 - 1.1 * knees)))
-        hp = Vector((pos.x, pos.y, 0)) + L((0.27 * sd, 0.22, 0)); hp.z = 0.03
-        sh = P.head(f'upperarm01.{s}'); P.ik_arm(s, hp, sh + L((0.7 * sd, 0.2, 0.1))); P.aim(f'wrist.{s}', L((0.1 * sd, 0.3, -1))); P.grip(s, 0.1)
+        hp = Vector((pos.x, pos.y, 0)) + L((0.27 * sd, 0.22, 0)); hp.z = 0.065
+        sh = P.head(f'upperarm01.{s}'); P.ik_arm(s, hp, sh + L((0.7 * sd, 0.2, 0.1))); P.aim(f'wrist.{s}', L((0.25 * sd, 0.95, -0.28))); P.grip(s, 0.1)
     if look is not None: look_at_bones(P, look, look_amt)
     return pos
 
@@ -544,9 +546,9 @@ def lead_getup(t):
         P.aim(f'foot.{s}', L((0.06 * sd, -1, -0.3)))
         sh = P.head(f'upperarm01.{s}')
         if u < 0.45:     # push off the floor behind, then hands to knees
-            hp = base + L((0.27 * sd, 0.22, 0)); hp.z = 0.03
+            hp = base + L((0.27 * sd, 0.22, 0)); hp.z = 0.065
             knee = P.tail(f'upperleg02.{s}') + L((0, -0.05, 0.06))
-            k = ease(u / 0.45); P.ik_arm(s, hp.lerp(knee, k), sh + L((0.6 * sd, 0.2, -0.2))); P.grip(s, 0.3)
+            k = ease(u / 0.45); P.ik_arm(s, hp.lerp(knee, k), sh + L((0.6 * sd, 0.2, -0.2))); P.aim(f'wrist.{s}', L((0.25 * sd, 0.95, -0.28)).lerp(L((0.1 * sd, -0.6, -0.8)), k)); P.grip(s, 0.3)
         else:
             knee = P.tail(f'upperleg02.{s}') + L((0, -0.06, 0.07)); hang = Vector((P.head(f'upperleg01.{s}').x, P.head(f'upperleg01.{s}').y, 0)) + L((0.08 * sd, -0.08, P.root_z - 0.12))
             k = ease((u - 0.45) / 0.55); P.ik_arm(s, knee.lerp(hang, k), sh + L((0.5 * sd, 0.4, -0.5))); P.grip(s, 0.3)
@@ -794,7 +796,7 @@ def bake_frame(f):
             look = (CH[other][2] + Vector((0, 0, 1.2))) if other else (TBL[k if k in TBL else 'single'] + Vector((0, 0, 0.0)))
             if k == 'single': look = TBL['single'] + Vector((0.1, 0, 0.05))
             tb = TBL[{'p1a': 'pair1', 'p1b': 'pair1', 'p2a': 'pair2', 'p2b': 'pair2'}.get(k, 'single')]
-            arms = lambda P, L, tb=tb: {'R': (tb + L((-0.12, 0.22, 0.05)), P.head('upperarm01.R') + L((-0.5, 0.3, -0.6)), 0.6)}
+            arms = lambda P, L, tb=tb: {'R': (tb + L((-0.12, 0.31, 0.05)), P.head('upperarm01.R') + L((-0.5, 0.3, -0.6)), 0.6)}
             seat_pose(k, s, arms=arms, lean=10, look=look)
         if g > 0: look_at_bones(P, head_lead, g)
         P.key(f)
