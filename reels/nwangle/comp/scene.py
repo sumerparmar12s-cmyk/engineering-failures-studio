@@ -265,7 +265,14 @@ TR = bpy.data.objects['truck']; BODY = bpy.data.objects['truck_body']
 WH = {g: bpy.data.objects['truck_' + g] for g in ('FL', 'FR', 'RL', 'RR')}
 WL0 = {g: o.location.copy() for g, o in WH.items()}
 WB = WL0['FL'].y - WL0['RL'].y; RW = 0.429; LANE = 1.5
-for o in [TR, BODY] + list(WH.values()): o.animation_data_clear()
+for o in [TR, BODY] + list(WH.values()): o.animation_data_clear(); o.rotation_mode = 'XYZ'   # blend stores QUATERNION -> euler keys were ignored (wheels froze)
+CAPM = bpy.data.materials.new('hubcap'); CAPM.use_nodes = True
+_cb = CAPM.node_tree.nodes['Principled BSDF']; _cb.inputs['Base Color'].default_value = (0.03, 0.03, 0.032, 1); _cb.inputs['Metallic'].default_value = 0.6; _cb.inputs['Roughness'].default_value = 0.35
+for g, o in WH.items():                                       # plain cap over the hub badge (outer side of each wheel)
+    hub = [v.co for v in o.data.vertices if (v.co.y ** 2 + v.co.z ** 2) ** 0.5 < 0.07]
+    xo = max(hub, key=lambda c: c.x).x if WL0[g].x > 0 else min(hub, key=lambda c: c.x).x
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.062, depth=0.012, vertices=32, rotation=(0, math.pi / 2, 0))
+    cap = bpy.context.object; cap.data.materials.append(CAPM); cap.parent = o; cap.location = (xo + (0.004 if xo > 0 else -0.004), 0, 0)
 def pose(srear, north=True):
     sg_ = 1 if north else -1
     pr, tr = at(srear); pf, tf = at(srear + sg_ * WB)

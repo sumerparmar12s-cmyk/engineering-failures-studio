@@ -23,6 +23,7 @@ out['angle'] = [[W(x, y) for x, y in p.exterior.coords] for p in sorted(ang, key
 us = unary_union(list(SA.values())).buffer(0)
 ca = box(-112, 49.0, -80, 56).difference(us); out['canada'] = rings(ca, 1e-4)
 lk = lakes.buffer(0.01).buffer(-0.01)
+lk = lk.union(lakes.buffer(0.08).buffer(-0.08).intersection(box(-95.22, 48.99, -95.0, 49.13)))   # TIGER leaves a square gap in Muskeg Bay
 out['lake'] = [[W(x, y) for x, y in p.exterior.coords] for p in polys(lk) if p.area > 1e-4]
 # Mississippi (Minnesota): linear bits + water polygons
 ml = []
