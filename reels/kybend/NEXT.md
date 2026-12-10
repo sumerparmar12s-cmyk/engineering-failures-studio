@@ -24,4 +24,4 @@ State line = Census TIGER boundary, crosses the road at scene (0,0). Image seam 
     Segments: work/seg/A (1-128) B (129-1990) C (1991-2117) D (2118-2304) -> concat + audio -> out/KentuckyBend.mp4
 
 ## Status
-- 2026-12-10: user said build the full video without asking. Full edit engine done; rendering segments.
+- 2026-12-10: DONE. out/KentuckyBend.mp4 (96.0 s, 1080x1920, H.264 Main 4.1, 37.7 MB, -14.7 LUFS) delivered. Changes: edit comp/edit.py, re-render only the affected segment, then bash comp/assemble.sh.
