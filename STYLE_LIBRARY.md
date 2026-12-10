@@ -197,3 +197,12 @@ character speaks first (a country says a funny line before narration), myth-bust
   people only with real mocap at the right speed, feet locked to the ground (no sliding), shown at medium/far distance.
   Horses/buggies looked wrong before: avoid them unless a real gait can be shown.
 - Before the full build, send the user a 5 s sample of the 3D opening + first map move and wait for OK.
+
+## MANDATORY QA BEFORE ANY FULL RENDER / DELIVERY (user, Dec 10 2026: "check everything first, don't waste my time")
+1. Moving parts (wheels, props): render 3 consecutive test frames, crop the part and compare. It MUST visibly move/blur.
+   Imported .blend objects are often QUATERNION rotation mode: set `rotation_mode='XYZ'` before keying rotation_euler.
+2. No brand logos anywhere (hub caps, grilles, badges): crop-check close-ups.
+3. Text overlap pass: contact sheets of the WHOLE edit every 0.75 s (`fps=4/3,tile=8x2`, timestamped). Check every tile:
+   no text on text, no text on the 3D subject/booth/screen, no label on a shape/line/ring it doesn't name, no caption on lines.
+   Fix all, re-check, and only THEN render the 3D and assemble.
+4. Map data glitches (holes, squares, gaps in lakes/states) are checked in the same sheets.
