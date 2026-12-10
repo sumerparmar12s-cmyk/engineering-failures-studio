@@ -2,6 +2,7 @@
 everything else (steps, slip squeak, tray, ceramic crash, thuds, spotlight clunk, ticks, pops, whooshes) is synthesised here.
 Event times come from work/timeline.json (story events) and work/feet.json (lead foot heights per frame, from the bake).
 usage: python3 sound.py  ->  work/audio.wav (VO + SFX + bed, -14 LUFS)"""
+(then edit.py reads work/audio14.wav = audio.wav +2.3 dB, measured -14.0 LUFS / -2.2 dBTP)
 import json, os, subprocess, numpy as np
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SR = 48000
 TL = json.load(open(f'{R}/work/timeline.json')); S = TL['S']; FPS = TL['fps']; DUR = TL['frames'] / FPS
