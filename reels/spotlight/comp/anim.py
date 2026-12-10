@@ -380,7 +380,7 @@ def _floor_samples(h, per=160):
             gb = [g for g in v.groups if names.get(g.group) in rig.data.bones]
             if not gb: continue
             g = max(gb, key=lambda g: g.weight); bn = names[g.group]
-            if g.weight < 0.4: continue
+            if g.weight < 0.4 or bn == 'root': continue      # root-weighted helper verts do not follow the real mesh
             out.setdefault(bn, []).append(Mo @ v.co)
     S_ = {}
     for bn, pts in out.items():
@@ -398,7 +398,7 @@ def _skin_samples(h, prefixes):
         Mo = o.matrix_world; names = {g.index: g.name for g in o.vertex_groups}
         for v in o.data.vertices:
             gs = [(names[g.group], g.weight) for g in v.groups if names.get(g.group) in rig.data.bones and g.weight > 0]
-            if not gs or not any(bn.startswith(prefixes) for bn, _ in gs): continue
+            if not gs or any(bn == 'root' for bn, _ in gs) or not any(bn.startswith(prefixes) for bn, _ in gs): continue
             tot = sum(w for _, w in gs); i = len(V); V.append(list(Mo @ v.co) + [1.0])
             for bn, w in gs: Wb.setdefault(bn, []).append((i, w / tot))
     V = np.array(V); out = {}
