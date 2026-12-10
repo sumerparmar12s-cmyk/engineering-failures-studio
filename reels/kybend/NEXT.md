@@ -1,4 +1,6 @@
 # Kentucky Bend reel (#11) – status
+> Language: reply to the user in US English only (no Hindi). Video is US English.
+> Language: reply to the user in US English only (no Hindi). Video is US English.
 
 Script: user's edited Hindi script -> English (hook "What if... to get home, in your own state, you first had to drive into another one?").
 Full shot plan: see chat (KENTUCKY BEND – पूरा VIDEO PLAN).

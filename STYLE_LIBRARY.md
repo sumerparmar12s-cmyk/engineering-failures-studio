@@ -1,5 +1,7 @@
 # Style library: map-explainer reels (learned from reference videos)
 
+> **LANGUAGE RULE (user, 2026-12-10):** Everything in US English: replies to the user, voiceover, captions, labels. No Hindi anywhere.
+
 ## FORMAT B: 3D X-ray "how it works" short (user, Dec 9 2026) - when the user asks for this look
 Full notes: reels/_refs/xray_howitworks_notes.md. Photoreal Blender scene, see-through cutaway with glowing coloured
 internals, yellow motion arrows, camera always moving (new angle every 2-3 s), 2-3 word white captions, calm step-by-step
