@@ -1,8 +1,7 @@
 # Kentucky Bend reel (#11) – status
 > Language: reply to the user in US English only (no Hindi). Video is US English.
-> Language: reply to the user in US English only (no Hindi). Video is US English.
 
-Script: user's edited Hindi script -> English (hook "What if... to get home, in your own state, you first had to drive into another one?").
+Script: user's edited script -> final English (script.md) (hook "What if... to get home, in your own state, you first had to drive into another one?").
 Full shot plan: see chat (KENTUCKY BEND – पूरा VIDEO PLAN).
 
 ## Pipeline (all in reels/kybend)
@@ -16,5 +15,13 @@ Full shot plan: see chat (KENTUCKY BEND – पूरा VIDEO PLAN).
 
 State line = Census TIGER boundary, crosses the road at scene (0,0). Image seam in the USGS aerial is ~38 m north of it.
 
+## Full video (95.5 s VO, 2304 frames)
+7. `python3 comp/vo.py` -> vo/vo.mp3 (Kokoro am_michael, speed 1.15) ; transcribe -> vo/vo.mp3.words.json
+8. `python3 comp/merc.py` (LUS z5, LKY z8) + LR z12 ; `python3 comp/geodata.py` -> work/geo2.json (states, river, route, crossings)
+9. `blender -b work/hook.blend --python comp/ending.py` -> work/end.blend (golden-hour drive home past KENTUCKY sign, 72 fr);
+   render `-o //fe/f_#### -s 1 -e 72 -a -- 50 24`
+10. `python3 comp/sound_full.py` -> audio/full.wav ; `python3 comp/edit.py OUT.mp4 [f0 f1]` (stills: `stills T...` seconds)
+    Segments: work/seg/A (1-128) B (129-1990) C (1991-2117) D (2118-2304) -> concat + audio -> out/KentuckyBend.mp4
+
 ## Status
-- 2026-12-10: 5.5 s sample being rendered / sent for approval. Full build only after the user's OK.
+- 2026-12-10: user said build the full video without asking. Full edit engine done; rendering segments.
