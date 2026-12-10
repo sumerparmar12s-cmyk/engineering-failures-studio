@@ -24,11 +24,12 @@ SOILD = lib.pbr('soild', 'excavated_soil_wall', 0.5, tint=(0.42, 0.36, 0.3))
 ground = lib.box('ground', -20, 20, -20, 30, -0.35, 0.0, LAWN)
 cutter = bpy.data.objects.new('hc', bpy.data.meshes.new('hc')); sc.collection.objects.link(cutter)
 bpy.ops.mesh.primitive_cylinder_add(radius=R, depth=2, vertices=72, location=(0, 0, 0)); hc = bpy.context.object
-lib.cut(ground, hc)
-hc.data.materials.append(SOIL); ground.modifiers['cut'].material_mode = 'TRANSFER'      # cut wall = soil, not grass
+if not AFTER: lib.cut(ground, hc)      # (years later the hole is filled in)
+else: hc.hide_render = True
+if not AFTER: hc.data.materials.append(SOIL); ground.modifiers['cut'].material_mode = 'TRANSFER'      # cut wall = soil, not grass
 # the shaft (inside faces) + a far glow at the bottom
 bpy.ops.mesh.primitive_cylinder_add(radius=R * 1.02, depth=DEEP, vertices=48, location=(0, 0, -DEEP / 2 - 0.3), end_fill_type='NOTHING'); shaft = bpy.context.object
-shaft.data.materials.append(SOILD)
+shaft.data.materials.append(SOILD); shaft.hide_render = AFTER
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.flip_normals(); bpy.ops.object.mode_set(mode='OBJECT')
 d = shaft.modifiers.new('d', 'DISPLACE'); tx = bpy.data.textures.new('sh', 'CLOUDS'); tx.noise_scale = 0.25; d.texture = tx; d.strength = 0.12
 sub = shaft.modifiers.new('s', 'SUBSURF'); sub.levels = sub.render_levels = 2; shaft.modifiers.move(1, 0)
@@ -37,16 +38,20 @@ if not AFTER:
     lib.flicker_light('deep2', (0.2, -0.1, -DEEP * 0.6), 45, 1400, 0.4, seed=2, strength=0.4, scale=5)
 
 if not AFTER and SHOT != 'pull':      # (in 'pull' the boy passes through this plane: it would blow him out)
-    sk = bpy.data.lights.new('holesky', 'AREA'); sk.energy = 40; sk.size = 1.0; sk.color = (0.85, 0.9, 1.0)
-    sko = bpy.data.objects.new('holesky', sk); sc.collection.objects.link(sko); sko.location = (0, 0, -0.4); sko.visible_camera = False; sko.visible_glossy = False
+    sk = bpy.data.lights.new('holesky', 'AREA'); sk.energy = 25; sk.size = 1.0; sk.color = (0.85, 0.9, 1.0)
+    sko = bpy.data.objects.new('holesky', sk); sc.collection.objects.link(sko); sko.location = (0, 0, 0.05); sko.visible_camera = False; sko.visible_glossy = False
 # ---------- grass blades (Poly Haven clump, instanced) ----------
 def grass_col(name):
     bpy.ops.import_scene.gltf(filepath=f'{lib.PH}/models/{name}/{name}.gltf'); objs = list(bpy.context.selected_objects)
-    col = bpy.data.collections.new(name); sc.collection.children.link(col)
+    # the model file lays its clumps out in a row along X: give every clump its own collection, centred on its origin,
+    # so each scattered instance is ONE clump at the scattered point (a row would spill clumps over the hole)
+    col = bpy.data.collections.new(name); sc.collection.children.link(col); cols = []
     for o in objs:
         mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
         for c in list(o.users_collection): c.objects.unlink(o)
-        col.objects.link(o)
+        if o.type != 'MESH': continue
+        o.location = (0, 0, 0)
+        sub = bpy.data.collections.new(o.name); col.children.link(sub); sub.objects.link(o); cols.append(sub)
         for sl in getattr(o, 'material_slots', []):
             m = sl.material
             if m and m.use_nodes and not m.get('fx'):
@@ -62,29 +67,35 @@ def grass_col(name):
                     l = b.inputs['Base Color'].links
                     if l: nt.links.new(l[0].from_socket, hs.inputs['Color']); nt.links.new(hs.outputs[0], b.inputs['Base Color'])
     bpy.context.view_layer.layer_collection.children[name].exclude = True
-    return col
+    return cols
 
 
 G1 = grass_col('grass_medium_01'); G2 = grass_col('grass_medium_02')
+CLUMPS = 8      # instances per old 'row' instance: keeps the lawn as dense as before
 PIECE_GRASS = []
 
 
-def scatter(n, x0, x1, y0, y1, smin, smax, hole_skip=True, parent=None, zs=(0.75, 1.0), cols=(G1, G2), keep=None):
-    for k in range(n):
+def scatter(n, x0, x1, y0, y1, smin, smax, hole_skip=True, parent=None, zs=(0.75, 1.0), cols=None, keep=None):
+    cols = cols or G1 + G2
+    for k in range(n * CLUMPS):
         x = random.uniform(x0, x1); y = random.uniform(y0, y1)
         if keep and not keep(x, y): continue
-        if hole_skip and x * x + y * y < (R + {'hang': 0.35, 'pull': 0.14}.get(SHOT, 0.03)) ** 2: continue
+        if hole_skip and x * x + y * y < (R + {'hang': 0.35}.get(SHOT, 0.05)) ** 2: continue
         inst = bpy.data.objects.new('gi', None); inst.instance_type = 'COLLECTION'; inst.instance_collection = random.choice(cols); sc.collection.objects.link(inst)
         inst.location = (x, y, 0); inst.rotation_euler[2] = random.uniform(0, 6.28); s = random.uniform(smin, smax); inst.scale = (s, s, s * random.uniform(*zs))
         if parent: inst.parent = parent; inst.matrix_parent_inverse = parent.matrix_world.inverted()
 
 
-if AFTER:
-    scatter(3500, -3.5, 3.5, -3.0, 6.0, 0.5, 1.2, False, zs=(0.8, 1.5))
-    scatter(1500, -9, 9, 6.0, 16, 0.8, 1.6, False)
+if AFTER:      # overgrown lot; clear patches at the smoking vents and the old foundation
+    VENTS = ((1.5, 2.4), (-2.3, 5.6), (2.0, 7.2), (-1.0, 2.9), (0.9, 6.6))
+    def clear(x, y):
+        if any((x - vx) ** 2 + (y - vy) ** 2 < 0.95 ** 2 for vx, vy in VENTS): return False
+        return not (-1.7 < x < 1.7 and 3.4 < y < 5.4)      # around the old front steps
+    scatter(3600, -3.5, 3.5, -1.5, 9.5, 0.45, 0.95, False, zs=(0.8, 1.4), keep=clear)
+    scatter(2200, -10, 10, 9.5, 20, 0.7, 1.3, False, keep=clear)
 else:
     scatter(4200, -2.8, 2.8, -2.4, 3.5, 0.16, 0.24, zs=(0.6, 0.9))      # mown lawn near the camera
-    scatter(4500, -9, 9, 3.5, 13, 0.22, 0.32, zs=(0.6, 0.9))
+    scatter(2600, -9, 9, 3.5, 13, 0.22, 0.32, zs=(0.6, 0.9))
 
 # ---------- background: house, fence, trees ----------
 SID = lib.pbr('siding', 'weathered_plank_siding', 0.5, paint=(0.82, 0.8, 0.74))
@@ -99,15 +110,25 @@ if not AFTER:
 else:
     # house gone: only a few foundation stones and steps left
     STONE = lib.pbr('stone', 'rock_face_03', 0.8, tint=(0.55, 0.53, 0.5))
-    lib.box('step1', -2.6, -0.4, 10.0, 10.6, 0.0, 0.25, STONE, 0.02); lib.box('step2', -2.4, -0.6, 10.3, 10.6, 0.25, 0.48, STONE, 0.02)
-    for k in range(7): lib.box('fnd', -5 + k * 1.3, -4.0 + k * 1.3, 10.6, 10.9, 0.0, random.uniform(0.15, 0.3), STONE, 0.02)
+    CONC = lib.pbr('conc', 'rock_face_03', 1.2, tint=(0.62, 0.6, 0.57))
+    for k, (y0, z1) in enumerate(((4.0, 0.2), (4.3, 0.4), (4.6, 0.6))):          # three front steps leading to nothing
+        lib.box(f'step{k}', -0.65, 0.65, y0, 5.0, 0.0, z1, CONC, 0.015)
+    RAIL = lib.pbr('rail', 'rusty_painted_metal', 1.0, tint=(0.35, 0.3, 0.27))      # a bent iron handrail, the house long gone
+    for (x, y0, z0, y1, z1) in ((0.6, 4.0, 0.2, 4.0, 1.05), (0.6, 4.95, 0.6, 4.95, 1.4)):
+        lib.box('post', x - 0.02, x + 0.02, y0 - 0.02, y0 + 0.02, z0, z1, RAIL)
+    cu = bpy.data.curves.new('hr', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.02
+    sp = cu.splines.new('POLY'); sp.points.add(2)
+    for pt, co in zip(sp.points, ((0.6, 3.85, 0.98), (0.6, 4.95, 1.38), (0.66, 5.3, 1.25))): pt.co = (*co, 1)
+    hr = bpy.data.objects.new('hr', cu); sc.collection.objects.link(hr); cu.materials.append(RAIL)
+    for k in range(9): lib.box('fnd', -4.5 + k * 1.0, -3.6 + k * 1.0, 5.0, 5.3, 0.0, random.uniform(0.1, 0.25), STONE, 0.02)
 for x, y, s in ((-7.5, 11, 1.4), (6.0, 10.0, 1.2), (12.5, 13, 1.5), (-12, 15, 1.6)):
-    lib.gltf('tree_small_02' if not AFTER else random.choice(['tree_small_02', 'island_tree_02']), (x, y, 0), random.uniform(0, 360), s)
+    lib.gltf('tree_small_02' if not AFTER else 'tree_small_02', (x, y, 0), random.uniform(0, 360), s)
 if AFTER:
-    lib.gltf('dead_tree_trunk', (2.4, 7.5, 0), 40, 1.0)
+    lib.gltf('dead_tree_trunk', (3.2, 8.5, 0), 40, 1.0)
+    for k in range(9): lib.gltf('tree_small_02', (-14 + k * 3.5 + random.uniform(-1, 1), random.uniform(19, 26), 0), random.uniform(0, 360), random.uniform(1.4, 2.0))
     for k in range(10): lib.gltf('shrub_01', (random.uniform(-6, 6), random.uniform(3, 10), 0), random.uniform(0, 360), random.uniform(0.7, 1.3))
 
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.2 if not AFTER else 0.6; sun.angle = math.radians(2); sun.color = (1.0, 0.94, 0.86)
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.2 if not AFTER else 1.3; sun.angle = math.radians(2); sun.color = (1.0, 0.94, 0.86)
 so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(55), 0, math.radians(-140))
 
 # ---------- the pieces of lawn that drop ----------
@@ -184,11 +205,11 @@ if not AFTER:
     SMOKE.append(lib.volume('holesmoke', (0, 0, -6.5), (1.3, 1.3, 13.0), 'smoke', dens=1.4, speed=1.4, scale=2.2, seed=3, smoke_col=(0.42, 0.4, 0.38)))
     SMOKE.append(lib.volume('plume', (0.15, 0.2, 1.6), (2.4, 2.4, 3.4), 'smoke', dens=0.35, speed=1.0, scale=1.4, seed=7, smoke_col=(0.55, 0.53, 0.5)))
 else:
-    for i, (x, y) in enumerate(((0.3, 2.2), (-1.6, 4.4), (1.7, 5.2))):
-        SMOKE.append(lib.volume(f'vent{i}', (x, y, 1.3), (1.5, 1.5, 2.8), 'smoke', dens=0.9, speed=0.55, scale=1.6, seed=11 + i, smoke_col=(0.62, 0.6, 0.58)))
+    for i, (x, y) in enumerate(VENTS):
+        SMOKE.append(lib.volume(f'vent{i}', (x, y, 1.6), (2.6, 2.6, 3.4), 'smoke', dens=1.1, speed=0.5, scale=1.8, seed=11 + i, smoke_col=(0.66, 0.64, 0.62), stretch=2.0, edge=0.42))
     # cracked, scorched ground at the vents
-    BURN = lib.pbr('burn', 'burned_ground_01', 0.7, tint=(0.7, 0.66, 0.6))
-    for (x, y) in ((0.3, 2.2), (-1.6, 4.4), (1.7, 5.2)):
+    BURN = lib.pbr('burn', 'burned_ground_01', 0.7, tint=(0.42, 0.4, 0.37))
+    for (x, y) in VENTS:
         bpy.ops.mesh.primitive_circle_add(radius=0.7, fill_type='NGON', location=(x, y, 0.004)); c = bpy.context.object; c.data.materials.append(BURN)
         c.scale = (1.3, 0.8, 1); c.rotation_euler[2] = random.uniform(0, 3)
 
@@ -358,7 +379,10 @@ if SHOT == 'fall':
             p.location = c0 + Vector((-c0.x * 0.25 * t, -c0.y * 0.25 * t, -0.02 - 0.5 * G * t * t)); p.rotation_euler = tuple(a * t * 2.5 for a in tilt)
             p.keyframe_insert('location', frame=f); p.keyframe_insert('rotation_euler', frame=f)
             if p.location.z < -2.2 and p.scale.x > 0.5:      # gone into the dark: hide (scale also hides its grass)
-                p.keyframe_insert('scale', frame=f); p.scale = (0.001,) * 3; p.keyframe_insert('scale', frame=f + 1); break
+                p.keyframe_insert('scale', frame=f); p.scale = (0.001,) * 3; p.keyframe_insert('scale', frame=f + 1)
+                for ob in [p] + list(p.children_recursive):      # really gone (scaled grass instances still rendered specks)
+                    ob.hide_render = False; ob.keyframe_insert('hide_render', frame=f); ob.hide_render = True; ob.keyframe_insert('hide_render', frame=f + 1)
+                break
     # dust puff from the cracks, then the smoke column comes up
     dust = lib.volume('dust', (0, 0.0, 0.3), (1.6, 1.6, 0.6), 'smoke', dens=0.0, speed=0.6, scale=3.0, seed=21, smoke_col=(0.66, 0.6, 0.52))
     pv = [n for n in dust.data.materials[0].node_tree.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY'][-1]
@@ -427,7 +451,7 @@ elif SHOT in ('hang', 'pull'):
     sc.frame_start, sc.frame_end = 0, n - 1
 
 elif SHOT == 'after':
-    campath([(0, (0.2, -3.2, 0.55), (0.2, 3.0, 0.7), 28), (233, (0.25, -1.4, 0.48), (0.25, 3.0, 0.75), 30)])
+    campath([(0, (0.5, -2.6, 1.35), (0.0, 4.6, 0.55), 30), (233, (0.35, -0.8, 1.2), (0.0, 4.6, 0.5), 32)])      # eye level, looking over the empty lot
     cam.data.dof.aperture_fstop = 4.0
     lib.shake(cam, 0.002, 25)
     sc.frame_start, sc.frame_end = 0, 233

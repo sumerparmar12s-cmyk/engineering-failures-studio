@@ -27,7 +27,7 @@ CAP = [(0.00, 1.06, 'ONE STEP...'), (1.06, 2.95, 'THE GROUND VANISHED'), (3.16, 
        (7.10, 8.70, 'PULLED OUT'), (8.80, 10.85, 'THE REAL DANGER'), (10.94, 12.10, 'RIGHT UNDER HIM'), (12.10, 13.70, 'A COAL FIRE'),
        (18.26, 21.0, 'BURNING TRASH'), (21.04, 22.95, 'EVERY ATTEMPT FAILED'), (26.36, 28.15, 'THEY MOVED THE TOWN'),
        (28.20, 30.80, 'STILL BURNING'), (30.86, 32.40, 'HE ESCAPED'), (32.44, 34.60, 'CENTRALIA NEVER DID')]
-CAP_Y = {}            # per-shot caption y overrides (set after the overlap QA), default 1385
+CAP_Y = {'wide': 900}          # per-shot caption y overrides (set after the overlap QA), default 1385
 
 # ------------------------------------------------------------------ 3D frames
 CACHE = {}
@@ -174,8 +174,8 @@ def compose(fi):
         if shot == 'wide':
             ca = win(t, 22.98, 26.3, 0.2, 0.25)
             if ca > 0:
-                scr.text(W / 2, 470, f'${money(t)} MILLION', 118, ca, back((t - 22.98) / 0.2), fill=YEL, stroke=10)
-                scr.text(W / 2, 600, '1983 ESTIMATE TO PUT IT OUT', 46, ca * clamp((t - 23.4) / 0.25), 1.0, font='Bold', stroke=6)
+                scr.text(W / 2, 205, f'${money(t)} MILLION', 110, ca, back((t - 22.98) / 0.2), fill=YEL, stroke=10)
+                scr.text(W / 2, 305, '1983 ESTIMATE TO PUT IT OUT', 44, ca * clamp((t - 23.4) / 0.25), 1.0, font='Bold', stroke=6)
     scr = Screen(img); caption(scr, t, shot); img = scr.img.convert('RGB')
     # transitions: short dissolves into the map and into the ending, fade to black at the end
     if shot == 'map' and lt < 0.2: img = Image.blend(frame('dive', 146), img, ease(lt / 0.2))
