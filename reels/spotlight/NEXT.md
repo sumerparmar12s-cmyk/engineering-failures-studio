@@ -35,3 +35,8 @@ join parts -> sound.py -> edit.py -> out/Spotlight.mp4 -> send to the user.
 - Zero visible mistakes: no body inside tables/chairs (key still had the seated man sunk into chair/table), no floating feet,
   no clipping hands/props. Run a mesh-intersection check per shot (BVH overlap of people vs furniture) + contact-sheet review.
 - Workflow agreed to propose: low-res animatic for approval first, then final render (Kaggle GPU if the user gives a token).
+
+## Dec 10 render (local CPU)
+- patch_cup.py MUST be re-run after any rebuild of work/spotlight.blend (end-shot hand rests on counter, cup on counter; depth check 0 cm).
+- Full render running: `blender -b work/spotlight.blend --python comp/local_render.py -- work/loc 50 16` (resumable: just re-run the same command, done frames are skipped).
+- Then: ffmpeg upscale work/loc/f_%04d.png -> work/raw.mp4 (1080x1920 lanczos + light unsharp, 30 fps), sound.py (two-pass loudnorm -14 LUFS), `python3 comp/edit.py work/raw.mp4 out/Spotlight.mp4`.
