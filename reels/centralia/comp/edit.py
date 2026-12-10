@@ -27,7 +27,7 @@ CAP = [(0.00, 1.06, 'ONE STEP...'), (1.06, 2.95, 'THE GROUND VANISHED'), (3.16, 
        (7.10, 8.70, 'PULLED OUT'), (8.80, 10.85, 'THE REAL DANGER'), (10.94, 12.10, 'RIGHT UNDER HIM'), (12.10, 13.70, 'A COAL FIRE'),
        (18.26, 21.0, 'BURNING TRASH'), (21.04, 22.95, 'EVERY ATTEMPT FAILED'), (26.36, 28.15, 'THEY MOVED THE TOWN'),
        (28.20, 30.80, 'STILL BURNING'), (30.86, 32.40, 'HE ESCAPED'), (32.44, 34.60, 'CENTRALIA NEVER DID')]
-CAP_Y = {'wide': 900}          # per-shot caption y overrides (set after the overlap QA), default 1385
+CAP_Y = {'wide': 900, 'dive': 1505}          # per-shot caption y overrides (set after the overlap QA), default 1385
 
 # ------------------------------------------------------------------ 3D frames
 CACHE = {}
