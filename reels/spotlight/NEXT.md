@@ -44,3 +44,6 @@ join parts -> sound.py -> edit.py -> out/Spotlight.mp4 -> send to the user.
 
 ## Dec 10 15:30 UTC
 Rebuild + patch_cup done, check/depth PASS (only small cushion dips). Full render restarted from frame 1 into work/loc (resumable: rerun local_render.py, delete 0-byte png first). ETA ~03:00 UTC Dec 11. Then upscale -> edit.py -> deliver.
+
+## Dec 10 22:30 UTC
+Found + fixed: lead floated 0.8 m after the fall (floor guard used root-weighted / masked helper verts). Guards now use only rendered vertices. Rebuilt, check/depth PASS (single-table 25 cm = false positive, top view shows feet 10 cm clear). Full render restarted from frame 1, ETA ~11:30 UTC Dec 11.
