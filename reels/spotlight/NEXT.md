@@ -1,4 +1,4 @@
-**PAUSED by the user (Dec 9 2026, ~17:45 UTC): only the tractor (windlass) reel runs for now. Do not resume until the user says so.**
+**RESUMED by the user (Dec 10 2026, ~00:40 UTC: "Start"). Paused Dec 9 17:45-Dec 10 00:40.**
 State at pause: all fixes committed (floor guard, adaptive seat height, tables turned, shins clear of table legs, cakes moved,
 barista hands raised). A rebuild with these fixes was stopped at frame ~850; on resume run the build again
 (`blender -b --python comp/anim.py -- build work/spotlight.blend`, ~60 min), then `check.py` + `depth.py`, then render.
@@ -26,7 +26,8 @@ Status (Dec 9-10): full animation pipeline built (no still+zoom shortcut).
 - comp/sound.py -> work/audio.wav (public-domain café bed, see audio/CREDITS_audio.md, + synthesised SFX, -14 LUFS).
 - comp/edit.py FRAMES.mp4 OUT.mp4: captions, thought bubbles, stamp, stopwatch, title, mux audio.
 - comp/kaggle_render.py: upload/push/status/pull (slug spotlight-render-PART, dataset spotlight-blend). Log runs in reels/KAGGLE_GPU.md.
-Next: test frames OK -> build .blend (no LITE) -> check.py, fix -> Kaggle timing test (3 frames) -> full render in parts ->
+Render plan (Kaggle GPU queue stuck for hours): Kaggle CPU kernels `KACC=none python3 comp/kaggle_render.py push PART A B SPP PCT`
+(several in parallel), or local CPU like windlass. Next: test frames OK -> build .blend (no LITE) -> check.py, fix -> Kaggle timing test (3 frames) -> full render in parts ->
 join parts -> sound.py -> edit.py -> out/Spotlight.mp4 -> send to the user.
 
 ## USER RULE (Dec 9 2026) - "पूरा professional, कोई गलती नहीं दिखनी चाहिए"
