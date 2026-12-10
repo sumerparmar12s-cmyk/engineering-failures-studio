@@ -66,15 +66,22 @@ PAINT = sys.argv[sys.argv.index('--') + 1:]
 for g, o in out.items():
     for s in o.material_slots:
         if s.material and s.material.name in PAINT: s.material = paint if g == 'body' else rubber
-# bumpers: the source has paint faces fighting with the chrome bumper faces -> make bumper-zone paint faces satin chrome
-chrome = pbr('chrome', (0.16, 0.16, 0.17), 0.38, 0.6)
-bm_ = out['body'].data; out['body'].data.materials.append(chrome); ci = len(bm_.materials) - 1
-pi_ = [i for i, m in enumerate(bm_.materials) if m and m.name == 'paint']
-for poly in bm_.polygons:
-    mn = bm_.materials[poly.material_index].name if bm_.materials[poly.material_index] else ''
-    if 'light' not in mn and 'glass' not in mn and mn != 'rubber':
-        c = poly.center
-        if (c.y > 2.5 and c.z < 0.98) or (c.y < -2.62 and c.z < 0.68): poly.material_index = ci
-        elif 2.0 < c.y <= 2.5 and c.z < 0.95 and mn not in ('paint', 'chrome') and abs(c.x) > 0.7: poly.material_index = pi_[0]
+# front bumper/fender: the source has trim faces fighting with the paint skin (speckles). Make the whole zone body colour,
+# keeping lights, glass, tyres and black trim, so any remaining overlap is paint-on-paint and invisible.
+me_ = out['body'].data; pidx = [i for i, m in enumerate(me_.materials) if m and m.name == 'paint'][0]
+nre = 0
+for p in me_.polygons:
+    m = me_.materials[p.material_index]; mo = m.name if m else ''
+    c = p.center
+    if c.y > 2.2 and c.z < 1.0 and p.material_index != pidx and (mo == 'black__env_3' or not any(k in mo.lower() for k in ('light', 'glass', 'rubber', 'black', 'g07', 'e04', 'c07'))):
+        p.material_index = pidx; nre += 1
+print('front faces repainted', nre)
+# speckles = smooth-shading across faces with mixed winding: recalc winding + flat shade that zone
+import bmesh
+bm = bmesh.new(); bm.from_mesh(me_); bm.faces.ensure_lookup_table()
+zone = [f for f in bm.faces if f.calc_center_median().y > 2.2 and f.calc_center_median().z < 1.0]
+bmesh.ops.recalc_face_normals(bm, faces=zone)
+for f in zone: f.smooth = False
+bm.to_mesh(me_); bm.free()
 print('WHEELS', {g: tuple(round(x, 3) for x in o.location) for g, o in out.items()})
 bpy.ops.wm.save_as_mainfile(filepath=bpy.path.abspath('//') + 'x' if False else 'work/truck.blend')
