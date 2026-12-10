@@ -156,14 +156,14 @@ class Screen:
     def __init__(s, img): s.img = img; s.rects = []
     def free(s, r):
         return all(r[2] < q[0] or r[0] > q[2] or r[3] < q[1] or r[1] > q[3] for q in s.rects)
-    def pill(s, cx, cy, txt, a=1.0, sc=1.0, size=64, label=True, fill=YEL, fg=(10, 10, 12)):
+    def pill(s, cx, cy, txt, a=1.0, sc=1.0, size=64, label=True, fill=YEL, fg=(10, 10, 12), lo=900):
         if a <= 0.02 or sc <= 0.02: return
         f = F('Black', size); tw = ImageDraw.Draw(s.img).textlength(txt, font=f); w, h = int(tw + size * 0.95), int(size * 1.5)
         cx = clamp(cx, w / 2 + 30, W - w / 2 - 30)
         if label:                                                   # labels: inside the safe zone, never over the captions or each other
-            c0 = clamp(cy, 900 + h / 2, 1290 - h / 2)
+            c0 = clamp(cy, lo + h / 2, 1290 - h / 2)
             for k in range(60):
-                cy = clamp(c0 + (k + 1) // 2 * 16 * (-1 if k % 2 else 1), 900 + h / 2, 1290 - h / 2)
+                cy = clamp(c0 + (k + 1) // 2 * 16 * (-1 if k % 2 else 1), lo + h / 2, 1290 - h / 2)
                 r = (cx - w / 2 - 18, cy - h / 2 - 18, cx + w / 2 + 18, cy + h / 2 + 18)
                 if s.free(r): break
             s.rects.append(r)
@@ -423,7 +423,7 @@ def frame(f):
         im = im.crop(((W - cw) // 2, (H - ch) // 2, (W - cw) // 2 + cw, (H - ch) // 2 + ch)).resize((W, H), Image.BICUBIC)
         scr = Screen(darken(im.convert('RGBA'), 0.35)); call_card(scr, t, 12.15)
     elif t < 15.7:                                        # L4: welcome to the Northwest Angle
-        u = (t - 13.75) / 1.95; uu = eio(u); AC2 = (AC[0], AC[1] - 21000); cam = Cam(lerp2(INL, AC2, uu), math.exp(lerp(math.log(7000), math.log(70000), uu)), lerp(0.35, 0.55, uu))
+        u = (t - 13.75) / 1.95; uu = eio(clamp(u / 0.4)); AC2 = (AC[0], AC[1] - 21000); cam = Cam(lerp2(INL, AC2, uu), math.exp(lerp(math.log(7000), math.log(70000), uu)), lerp(0.35, 0.55, uu))
         def dr(ov): angle(ov, 0.35 * ease((t - 14.4) / 0.3), ease((t - 14.4) / 0.3), 8)
         img = render_map(cam, dr); scr = Screen(img)
         scr.big(W / 2, 1200, 'NORTHWEST', 112, 1.0, back((t - 14.45) / 0.2)); scr.big(W / 2, 1325, 'ANGLE', 150, 1.0, back((t - 14.7) / 0.2))
@@ -498,7 +498,7 @@ def frame(f):
             pu = 0.5 + 0.5 * math.sin((t - 40.4) * 9) if 40.4 < t < 41.9 else 1.0; angle(ov, 0.4 + 0.3 * pu, 1, 9)
         img = render_map(cam, dr); scr = Screen(img)
         x, y = cam.S(*AC); scr.pill(x, y - 110, 'STRANGE PIECE', 1.0, back((t - 40.5) / 0.15), 46)
-        scr.big(830, 1130, '?', 230, 1.0, back((t - 42.2) / 0.25), stroke=14, rot=4 * math.sin(t * 5))
+        scr.big(860, 1035, '?', 220, 1.0, back((t - 42.2) / 0.25), stroke=14, rot=4 * math.sin(t * 5))
     elif t < 48.5:                                        # L11-12: blame an old map / 1783
         u = (t - 43.4) / 5.1; img, box = kenburns((2936, 2015), 4031, (1500, 1300), 2400, u); img = vignette(img, 0.5); scr = Screen(img)
         scr.pill(W / 2, 930, 'OLD MAP', 1.0, back((t - 43.8) / 0.15), 52, label=False) if t < 44.8 else None
@@ -546,8 +546,8 @@ def frame(f):
             ov.borders(0.5, 3); lake_glow(ov, 0.4); hline(ov, 0, 0, -60000, (255, 60, 40), 0.5 + 0.5 * bl, 10)
             ov.circle(NW, 50000 + 12000 * bl, (255, 60, 40), 0.9, 8)
         img = render_map(cam, dr, lambda im: darken(sepia(im, 0.5), 0.2)); scr = Screen(img)
-        x, y = cam.S(*NW); scr.pill(x + 330, y, 'HOLE IN THE BORDER', 1.0, back((t - 67.26) / 0.15), 44, fill=(230, 40, 30), fg=(255, 255, 255))
-        scr.big(W / 2, 1210, '35 YEARS', 112, 1.0, back((t - 68.16) / 0.2), fill=(255, 90, 70), rot=-8, box=True) if t >= 68.1 else None
+        x, y = cam.S(*NW); scr.pill(x, y + 215, 'HOLE IN THE BORDER', 1.0, back((t - 67.26) / 0.15), 44, fill=(230, 40, 30), fg=(255, 255, 255))
+        scr.big(W / 2, 1235, '35 YEARS', 100, 1.0, back((t - 68.16) / 0.2), fill=(255, 90, 70), rot=-8, box=True) if t >= 68.1 else None
     elif t < 77.0:                                        # L16: 1818 patch - due south to the 49th parallel, then west
         if t < 75.0:
             u = (t - 69.8) / 5.2; cam = Cam((-6000, -22000), 110000 * (1 - 0.12 * eio(u)), 0.55)
@@ -581,8 +581,8 @@ def frame(f):
         scr.pill(W / 2, 930, 'SURVEYORS', 1.0, back((t - 77.24) / 0.15), 52, label=False) if t < 79.6 else None
         x, y = cam.S(*NW)
         if t > 79.66:
-            dy = -260 * (1 - ease((t - 79.66) / 0.25)); scr.dot(x, y, 1.0, t); scr.pill(x - 290 + dy, y, 'WAY UP HERE', 1.0, back((t - 79.66) / 0.15), 50)
-            scr.pill(x - 290, y + 120, 'DEEP IN THE LAKE', 1.0, back((t - 80.7) / 0.15), 42, fill=(110, 210, 255))
+            dy = -260 * (1 - ease((t - 79.66) / 0.25)); scr.dot(x, y, 1.0, t); scr.pill(x - 345 + dy, y, 'WAY UP HERE', 1.0, back((t - 79.66) / 0.15), 50)
+            scr.pill(x - 345, y + 120, 'DEEP IN THE LAKE', 1.0, back((t - 80.7) / 0.15), 42, fill=(110, 210, 255))
     elif t < 87.4:                                        # L18: the short line south sliced off this piece of land
         u = (t - 82.0) / 5.4; cam = Cam((2000, -33000), 62000 * (1 - 0.1 * u), 0.55)
         ys = Y49 * eio(clamp((t - 82.56) / 0.9))
@@ -592,20 +592,20 @@ def frame(f):
             ov.line([(0, 0), (0, ys)], (0, 0, 0), 0.6, 18); ov.line([(0, 0), (0, ys)], (255, 60, 40), 1.0, 10, glow=18)
             ov.line([(0, Y49), (-200000, Y49)], GRN, 0.8, 8)
         img = render_map(cam, dr); scr = Screen(img)
-        if t > 83.2: x, y = cam.S(0, Y49 * 0.55); scr.pill(x - 140, y, 'SLICED', 1.0, back((t - 83.2) / 0.15), 50, fill=(230, 40, 30), fg=(255, 255, 255))
-        x, y = cam.S(*AC); scr.pill(x, y, 'THIS PIECE', 1.0, back((t - 84.0) / 0.15), 46) if t < 85.9 else None
-        if t > 85.9: x, y = cam.S(*AC); scr.pill(x, y, 'USA', 1.0, back((t - 86.08) / 0.15), 60, fill=(40, 200, 80))
+        if t > 83.2: x, y = cam.S(0, Y49 * 0.55); scr.pill(x - 150, y, 'SLICED', 1.0, back((t - 83.2) / 0.15), 50, fill=(230, 40, 30), fg=(255, 255, 255))
+        x, y = cam.S(*AC); scr.pill(x + 30, y, 'THIS PIECE', 1.0, back((t - 84.0) / 0.15), 46, lo=600) if t < 85.9 else None
+        if t > 85.9: x, y = cam.S(*AC); scr.pill(x + 30, y, 'USA', 1.0, back((t - 86.08) / 0.15), 60, fill=(40, 200, 80), lo=600)
     elif t < 90.4:                                        # L19: golden hour drive home (3D)
         scr = Screen(shot('e1', 1 + int((t - 87.4) * FPS), 72))
     elif t < 91.65:                                       # L19: the CANADA sign again
         scr = Screen(shot('h2', 1 + int((t - 90.4) * FPS), 30))
     elif t < 93.0:                                        # L19: back on the map, the way home
-        u = eio((t - 91.65) / 1.35); cam = Cam(lerp2(INL, (-14000, -24000), u), math.exp(lerp(math.log(12000), math.log(100000), u)), 0.55)
-        def dr(ov): canada(ov, 0.2 * u); ov.borders(0.85, 4); angle(ov, 0.35, 1.0); draw_route(ov, 1 - u, 1.0, 1.0)
+        u = eio((t - 91.65) / 1.35); cam = Cam(lerp2(INL, (-14000, -30000), u), math.exp(lerp(math.log(12000), math.log(100000), u)), 0.55)
+        def dr(ov): canada(ov, 0.2 * u); ov.borders(0.85, 4); angle(ov, 0.35 * u, 1.0); draw_route(ov, 1 - u, 1.0, 1.0)
         img = render_map(cam, dr); sp = 0.5 * math.sin(math.pi * clamp((t - 91.65) / 1.35)) * abs(math.log(100000 / 12000)) / 32
         img = zoomblur(img.convert('RGB'), sp).convert('RGBA'); scr = Screen(img)
     else:                                                 # L20: home is in America, but the road starts in Canada
-        u = (t - 93.0) / 4.5; cam = Cam((-14000, -24000), 100000 * (1 + 0.05 * u), 0.55)
+        u = (t - 93.0) / 4.5; cam = Cam((-14000, -30000), 100000 * (1 + 0.05 * u), 0.55)
         rp = 0.5 + 0.5 * math.sin((t - 95.9) * 9) if t > 95.9 else 1.0
         def dr(ov):
             canada(ov, 0.2 + 0.15 * ease((t - 95.9) / 0.3)); ov.borders(0.85, 4); angle(ov, 0.45, 1, 9); draw_route(ov, 0, 1.0, 1.0)
