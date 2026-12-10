@@ -160,6 +160,7 @@ def flicker_light(name, loc, energy, temp=1500, radius=0.3, seed=0, strength=0.3
     L = bpy.data.lights.new(name, 'POINT'); L.energy = energy; L.shadow_soft_size = radius
     L.use_nodes = False; L.color = blackbody(temp)
     o = bpy.data.objects.new(name, L); bpy.context.scene.collection.objects.link(o); o.location = loc
+    o.visible_camera = False; o.visible_glossy = False      # the light itself must never show as a glowing ball
     L.keyframe_insert('energy', frame=1); fc = L.animation_data.action.fcurves[0]
     nm = fc.modifiers.new('NOISE'); nm.scale = scale; nm.strength = energy * strength; nm.phase = seed * 13.7; nm.blend_in = 0
     return o

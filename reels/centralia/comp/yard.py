@@ -8,7 +8,7 @@ import bpy, bmesh, sys, os, math, random, addon_utils
 from mathutils import Vector, Matrix, Quaternion
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '../../../tools3d'))
 import lib
-A = lib.args(); SHOT = A[0]; OUT = A[1]; F0, F1 = int(A[2]), int(A[3]); PCT = int(A[4]) if len(A) > 4 else 50; SPP = int(A[5]) if len(A) > 5 else 16
+A = lib.args(); SHOT = A[0]; OUT = A[1]; FR = [int(x) for x in A[2].split(',')] if ',' in A[2] else list(range(int(A[2]), int(A[3]) + 1)); F0, F1 = FR[0], FR[-1]; PCT = int(A[4]) if len(A) > 4 else 50; SPP = int(A[5]) if len(A) > 5 else 16
 sc = lib.setup(PCT, SPP); random.seed(5)
 AFTER = SHOT == 'after'
 if AFTER: lib.world('farmland_overcast_4k.hdr', 0.9, 200)
@@ -16,7 +16,7 @@ else: lib.world('kloofendal_48d_partly_cloudy_puresky_2k.hdr', 1.0, 120)
 R = 0.62                     # hole radius (about 4 ft across)
 DEEP = 14.0                  # visible shaft depth (the rest is darkness)
 
-LAWN = lib.pbr('lawn', 'leafy_grass', 0.6, tint=(0.62, 0.8, 0.5) if not AFTER else (0.62, 0.6, 0.5))
+LAWN = lib.pbr('lawn', 'sparse_grass', 0.5, tint=(0.62, 0.86, 0.45) if not AFTER else (0.8, 0.75, 0.6))
 SOIL = lib.pbr('soil', 'excavated_soil_wall', 0.8, tint=(0.8, 0.68, 0.56))
 SOILD = lib.pbr('soild', 'excavated_soil_wall', 0.5, tint=(0.42, 0.36, 0.3))
 
@@ -33,8 +33,11 @@ d = shaft.modifiers.new('d', 'DISPLACE'); tx = bpy.data.textures.new('sh', 'CLOU
 sub = shaft.modifiers.new('s', 'SUBSURF'); sub.levels = sub.render_levels = 2; shaft.modifiers.move(1, 0)
 if not AFTER:
     lib.flicker_light('deep', (0, 0, -DEEP), 900, 1300, 0.5, seed=1, strength=0.4, scale=6)
-    lib.flicker_light('deep2', (0.2, -0.1, -DEEP * 0.6), 120, 1400, 0.4, seed=2, strength=0.4, scale=5)
+    lib.flicker_light('deep2', (0.2, -0.1, -DEEP * 0.6), 45, 1400, 0.4, seed=2, strength=0.4, scale=5)
 
+if not AFTER:
+    sk = bpy.data.lights.new('holesky', 'AREA'); sk.energy = 40; sk.size = 1.3; sk.color = (0.85, 0.9, 1.0)
+    sko = bpy.data.objects.new('holesky', sk); sc.collection.objects.link(sko); sko.location = (0, 0, 0.05); sko.visible_camera = False; sko.visible_glossy = False
 # ---------- grass blades (Poly Haven clump, instanced) ----------
 def grass_col(name):
     bpy.ops.import_scene.gltf(filepath=f'{lib.PH}/models/{name}/{name}.gltf'); objs = list(bpy.context.selected_objects)
@@ -69,7 +72,7 @@ def scatter(n, x0, x1, y0, y1, smin, smax, hole_skip=True, parent=None, zs=(0.75
     for k in range(n):
         x = random.uniform(x0, x1); y = random.uniform(y0, y1)
         if keep and not keep(x, y): continue
-        if hole_skip and x * x + y * y < (R + 0.03) ** 2: continue
+        if hole_skip and x * x + y * y < (R + {'hang': 0.35, 'pull': 0.14}.get(SHOT, 0.03)) ** 2: continue
         inst = bpy.data.objects.new('gi', None); inst.instance_type = 'COLLECTION'; inst.instance_collection = random.choice(cols); sc.collection.objects.link(inst)
         inst.location = (x, y, 0); inst.rotation_euler[2] = random.uniform(0, 6.28); s = random.uniform(smin, smax); inst.scale = (s, s, s * random.uniform(*zs))
         if parent: inst.parent = parent; inst.matrix_parent_inverse = parent.matrix_world.inverted()
@@ -79,8 +82,8 @@ if AFTER:
     scatter(3500, -3.5, 3.5, -3.0, 6.0, 0.5, 1.2, False, zs=(0.8, 1.5))
     scatter(1500, -9, 9, 6.0, 16, 0.8, 1.6, False)
 else:
-    scatter(2600, -2.6, 2.6, -2.2, 3.5, 0.16, 0.24, zs=(0.6, 0.9))      # mown lawn near the camera
-    scatter(1800, -8, 8, 3.5, 12, 0.2, 0.3, zs=(0.6, 0.9))
+    scatter(4200, -2.8, 2.8, -2.4, 3.5, 0.16, 0.24, zs=(0.6, 0.9))      # mown lawn near the camera
+    scatter(4500, -9, 9, 3.5, 13, 0.22, 0.32, zs=(0.6, 0.9))
 
 # ---------- background: house, fence, trees ----------
 SID = lib.pbr('siding', 'weathered_plank_siding', 0.5, paint=(0.82, 0.8, 0.74))
@@ -161,8 +164,8 @@ def build_pieces():
         PIECES.append(o)
 
 
-LAWN_UV = lib.pbr('lawnuv', 'leafy_grass', 0.6, tint=(0.62, 0.8, 0.5), box=False)
-if not AFTER:
+LAWN_UV = lib.pbr('lawnuv', 'sparse_grass', 0.5, tint=(0.62, 0.86, 0.45), box=False)
+if SHOT == 'fall':
     build_pieces()
     for p in PIECES:   # grass rides on the pieces
         bb = [p.matrix_world @ v.co for v in p.data.vertices]
@@ -177,8 +180,8 @@ if not AFTER:
 # ---------- smoke from the hole ----------
 SMOKE = []
 if not AFTER:
-    SMOKE.append(lib.volume('holesmoke', (0, 0, -3.0), (1.3, 1.3, 6.0), 'smoke', dens=1.6, speed=1.4, scale=2.2, seed=3, smoke_col=(0.42, 0.4, 0.38)))
-    SMOKE.append(lib.volume('plume', (0.15, 0.2, 1.6), (2.4, 2.4, 3.4), 'smoke', dens=0.7, speed=1.0, scale=1.4, seed=7, smoke_col=(0.55, 0.53, 0.5)))
+    SMOKE.append(lib.volume('holesmoke', (0, 0, -6.5), (1.3, 1.3, 13.0), 'smoke', dens=1.4, speed=1.4, scale=2.2, seed=3, smoke_col=(0.42, 0.4, 0.38)))
+    SMOKE.append(lib.volume('plume', (0.15, 0.2, 1.6), (2.4, 2.4, 3.4), 'smoke', dens=0.35, speed=1.0, scale=1.4, seed=7, smoke_col=(0.55, 0.53, 0.5)))
 else:
     for i, (x, y) in enumerate(((0.3, 2.2), (-1.6, 4.4), (1.7, 5.2))):
         SMOKE.append(lib.volume(f'vent{i}', (x, y, 1.3), (1.5, 1.5, 2.8), 'smoke', dens=0.9, speed=0.55, scale=1.6, seed=11 + i, smoke_col=(0.62, 0.6, 0.58)))
@@ -195,7 +198,7 @@ def make_kid(name, age, height, skin, shirt, pants, shoes, hair):
     info = HumanService._create_default_human_info_dict()
     info['phenotype'].update(gender=1.0, age=age, muscle=0.5, weight=0.45, height=height, proportions=0.5, race=dict(asian=0.0, caucasian=1.0, african=0.0))
     info.update(skin_mhmat=skin, skin_material_type='ENHANCED_SSS', eyes='high-poly/high-poly.mhclo', eyebrows='eyebrow010/eyebrow010.mhclo',
-                eyelashes='eyelashes01/eyelashes01.mhclo', hair=hair, clothes=[shirt, pants, shoes], rig='default', alternative_materials={}, name=name, targets=[])
+                eyelashes='eyelashes01/eyelashes01.mhclo', hair=hair, clothes=[c for c in (shirt, pants, shoes) if c], rig='default', alternative_materials={}, name=name, targets=[])
     st = HumanService.get_default_deserialization_settings(); st['subdiv_levels'] = 1
     before = set(bpy.data.objects)
     base = HumanService.deserialize_from_dict(info, st)
@@ -205,12 +208,12 @@ def make_kid(name, age, height, skin, shirt, pants, shoes, hair):
 
 if not AFTER:
     import mocap
-    BOY = make_kid('boy', 0.19, 0.3, 'young_caucasian_male/young_caucasian_male.mhmat', 'elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo',
-                   'male_casualsuit02/male_casualsuit02.mhclo', 'shoes02/shoes02.mhclo', 'short04/short04.mhclo')
+    BOY = make_kid('boy', 0.19, 0.3, 'young_caucasian_male/young_caucasian_male.mhmat', None,
+                   'male_casualsuit06/male_casualsuit06.mhclo', 'shoes02/shoes02.mhclo', 'short04/short04.mhclo')
     PB = mocap.Poser(BOY)
     if SHOT == 'pull':
-        COUS = make_kid('cousin', 0.24, 0.55, 'young_caucasian_male2/young_caucasian_male2.mhmat', 'namuhekam_male_polo_shirt/namuhekam_male_polo_shirt.mhclo',
-                        'male_casualsuit04/male_casualsuit04.mhclo', 'shoes01/shoes01.mhclo', 'short02/short02.mhclo')
+        COUS = make_kid('cousin', 0.24, 0.55, 'young_caucasian_male2/young_caucasian_male2.mhmat', None,
+                        'male_casualsuit03/male_casualsuit03.mhclo', 'shoes01/shoes01.mhclo', 'short02/short02.mhclo')
         PC = mocap.Poser(COUS)
 
 FOOT_Z = None
@@ -225,7 +228,7 @@ def boy_pose(hips, lf, rf, arms='down', lean=0.0, t=0.0, grip=0.0, hand_tg=None)
         pass
     P.ik_leg('L', lf, Vector(lf) + Vector((0, -1.0, 0.4)))
     P.ik_leg('R', rf, Vector(rf) + Vector((0, -1.0, 0.4)))
-    P.aim('foot.L', (0, -1, -0.25)); P.aim('foot.R', (0, -1, -0.25))
+    P.aim('foot.L', (0, -1, -0.1)); P.aim('foot.R', (0, -1, -0.1))
     if arms == 'down':
         for s, sd in (('L', 1), ('R', -1)):
             sw = math.sin(t) * 0.25 * sd
@@ -264,12 +267,22 @@ if not AFTER:
     GRIP = {'L': Vector((-0.12, R * 0.55, ROOTZ - 0.05)), 'R': Vector((0.12, R * 0.5, ROOTZ - 0.07))}
     # a thicker, plainly visible root bar under the hands (the scanned root is thin)
     RT = lib.pbr('rootbark', 'bark_brown_02', 2.0, tint=(0.55, 0.42, 0.32))
-    cu = bpy.data.curves.new('rootc', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.028; cu.bevel_resolution = 3
+    cu = bpy.data.curves.new('rootc', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.022; cu.bevel_resolution = 3
     spl = cu.splines.new('BEZIER'); spl.bezier_points.add(3)
     for bp, co in zip(spl.bezier_points, ((-0.35, R * 1.05, ROOTZ + 0.12), (-0.15, R * 0.6, ROOTZ - 0.02), (0.15, R * 0.45, ROOTZ - 0.08), (0.42, R * 0.2, ROOTZ - 0.3))):
         bp.co = co; bp.handle_left_type = bp.handle_right_type = 'AUTO'
     spl.bezier_points[0].radius = 1.3; spl.bezier_points[3].radius = 0.4
     rc = bpy.data.objects.new('rootc', cu); sc.collection.objects.link(rc); cu.materials.append(RT)
+    # thin rootlets hanging off the main root and out of the wall
+    for k in range(9):
+        c2 = bpy.data.curves.new(f'rl{k}', 'CURVE'); c2.dimensions = '3D'; c2.bevel_depth = random.uniform(0.003, 0.007); c2.bevel_resolution = 1
+        sp2 = c2.splines.new('NURBS'); u = random.uniform(0.0, 0.8)
+        p0 = Vector((-0.35 + 0.75 * u, R * (1.0 - 0.8 * u), ROOTZ + 0.1 - 0.35 * u))
+        pts = [p0 + Vector((random.uniform(-0.03, 0.03) * j, random.uniform(-0.03, 0.02) * j, -0.06 * j - random.uniform(0, 0.03) * j)) for j in range(5)]
+        sp2.points.add(len(pts) - 1)
+        for pt, co in zip(sp2.points, pts): pt.co = (*co, 1)
+        sp2.use_endpoint_u = True; sp2.order_u = 3
+        o2 = bpy.data.objects.new(f'rl{k}', c2); sc.collection.objects.link(o2); c2.materials.append(RT)
 
 # ---------- animation per shot ----------
 cam, tgt = lib.camera(30)
@@ -313,18 +326,28 @@ if SHOT == 'fall':
         elif f < TDROP:
             hips = Vector((0, 0.26, HIPZ - 0.02)); boy_pose(hips, LF, RF1, 'down', lean=-3, t=2.2)
         else:
-            t = (f - TDROP) / 30; dz = 0.5 * G * t * t
-            hips = Vector((0, 0.26 - 0.25 * min(1, t * 3), HIPZ - 0.02 - dz))
-            boy_pose(hips, hips + Vector((-FX, 0.05, -LEGL * 0.92)), hips + Vector((FX, -0.12, -LEGL * 0.85)), 'up', lean=-8)
+            HANG = Vector((0, R * 0.42 - 0.12, ROOTZ - ARM - SH + 0.12))
+            z0 = HIPZ - 0.02; tc = math.sqrt(2 * (z0 - HANG.z) / G); FC = TDROP + int(round(tc * 30))
+            if f < FC:
+                t = (f - TDROP) / 30; u = t / tc
+                hips = Vector((0, 0.26 + (HANG.y - 0.26) * u, z0 - 0.5 * G * t * t))
+                if u < 0.6: boy_pose(hips, hips + Vector((-FX, 0.05, -LEGL * 0.92)), hips + Vector((FX, -0.12, -LEGL * 0.85)), 'up', lean=-8)
+                else:     # reaching for the root
+                    k = (u - 0.6) / 0.4
+                    tg = {sd: (hips + Vector((0.15 if sd == 'R' else -0.15, 0.1, SH + ARM + 0.05))).lerp(GRIP[sd], k) for sd in 'LR'}
+                    boy_pose(hips, hips + Vector((-FX, 0.0, -LEGL * 0.9)), hips + Vector((FX, -0.1, -LEGL * 0.86)), 'hang', lean=4, grip=0.3 + 0.7 * k * k, hand_tg=tg)
+            else:
+                t = (f - FC) / 30; b = -0.06 * math.exp(-t * 6) * math.cos(t * 18)       # catch jolt, damped
+                hips = HANG + Vector((0.02 * math.sin(t * 2.1), 0, b)); kick = math.sin(t * 5.0) * 0.12 * min(1, t * 2)
+                boy_pose(hips, hips + Vector((-FX, -0.1 + kick, -LEGL * 0.9)), hips + Vector((FX, -0.1 - kick, -LEGL * 0.88)), 'hang', lean=8, grip=1.0, hand_tg=GRIP)
         key_boy(f)
-        if f > TDROP + 30: break
     bpy.ops.object.mode_set(mode='OBJECT')
     # pieces: settle a little (cracks open) then drop with gravity, tumbling
     for i, p in enumerate(PIECES):
         c0 = p.location.copy(); r = c0.length
         p.rotation_mode = 'XYZ'; p.keyframe_insert('location', frame=0); p.keyframe_insert('rotation_euler', frame=0)
         s0 = 14 + int(r * 10) + random.randint(0, 3)
-        p.location = c0 + Vector((0, 0, -random.uniform(0.01, 0.03))); p.rotation_euler = (random.uniform(-0.04, 0.04), random.uniform(-0.04, 0.04), 0)
+        p.location = c0 + Vector((0, 0, -random.uniform(0.02, 0.05))); p.rotation_euler = (random.uniform(-0.07, 0.07), random.uniform(-0.07, 0.07), 0)
         p.keyframe_insert('location', frame=s0); p.keyframe_insert('rotation_euler', frame=s0)
         td = TDROP - 3 + int(r * 6) + random.randint(0, 2)
         p.keyframe_insert('location', frame=td); p.keyframe_insert('rotation_euler', frame=td)
@@ -333,11 +356,13 @@ if SHOT == 'fall':
             t = (f - td) / 30
             p.location = c0 + Vector((-c0.x * 0.25 * t, -c0.y * 0.25 * t, -0.02 - 0.5 * G * t * t)); p.rotation_euler = tuple(a * t * 2.5 for a in tilt)
             p.keyframe_insert('location', frame=f); p.keyframe_insert('rotation_euler', frame=f)
+            if p.location.z < -2.2 and p.scale.x > 0.5:      # gone into the dark: hide (scale also hides its grass)
+                p.keyframe_insert('scale', frame=f); p.scale = (0.001,) * 3; p.keyframe_insert('scale', frame=f + 1); break
     # dust puff from the cracks, then the smoke column comes up
-    dust = lib.volume('dust', (0, 0.0, 0.35), (1.8, 1.8, 0.8), 'smoke', dens=0.0, speed=0.6, scale=3.0, seed=21, smoke_col=(0.5, 0.45, 0.38))
+    dust = lib.volume('dust', (0, 0.0, 0.3), (1.6, 1.6, 0.6), 'smoke', dens=0.0, speed=0.6, scale=3.0, seed=21, smoke_col=(0.66, 0.6, 0.52))
     pv = [n for n in dust.data.materials[0].node_tree.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY'][-1]
-    pv.inputs[1].default_value = 0.0; pv.inputs[1].keyframe_insert('default_value', frame=16)
-    pv.inputs[1].default_value = 1.6; pv.inputs[1].keyframe_insert('default_value', frame=30)
+    pv.inputs[1].default_value = 0.0; pv.inputs[1].keyframe_insert('default_value', frame=24)
+    pv.inputs[1].default_value = 0.7; pv.inputs[1].keyframe_insert('default_value', frame=32)
     pv.inputs[1].default_value = 0.5; pv.inputs[1].keyframe_insert('default_value', frame=70)
     for s_ in SMOKE:
         m = [n for n in s_.data.materials[0].node_tree.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY'][-1]
@@ -345,7 +370,7 @@ if SHOT == 'fall':
         m.inputs[1].default_value = v; m.inputs[1].keyframe_insert('default_value', frame=50)
     # camera: low at his feet, then rises and tilts to look down the hole
     campath([(0, (0.95, -0.85, 0.36), (0.05, 0.15, 0.26), 35), (26, (0.85, -0.75, 0.36), (0.05, 0.05, 0.22), 35),
-             (60, (0.55, -0.6, 0.95), (0.0, 0.02, -1.2), 24), (92, (0.4, -0.45, 1.15), (0.0, 0.0, -2.0), 22)])
+             (50, (0.55, -0.6, 0.85), (0.0, 0.15, -0.9), 26), (92, (0.35, -0.5, 1.05), (0.0, 0.15, -1.35), 24)])
     bump(None, 0.05, TDROP, 22)
     lib.shake(cam, 0.004, 10)
     sc.frame_start, sc.frame_end = 0, 92
@@ -365,34 +390,38 @@ elif SHOT in ('hang', 'pull'):
             boy_pose(hips, hips + Vector((-FX, -0.1 + kick, -LEGL * 0.9)), hips + Vector((FX, -0.1 - kick, -LEGL * 0.88)), 'hang', lean=8, grip=1.0, hand_tg=GRIP)
             key_boy(f)
         else:
-            # G(t): meeting point of the two hands; boy's right hand lets go of the root and reaches up
-            up = ease((t - 0.8) / 1.9)             # pulled up from 0.8 s to 2.7 s
-            reach = ease(t / 0.55)
-            Gp = lerpv((0.12, R * 0.3, ROOTZ + 0.45), (0.12, R * 0.3, ROOTZ + 0.45 + 1.4), up)
-            hips = Vector((0.0, R * 0.42 - 0.12, ROOTZ - ARM - SH + 0.12)) + Vector((0, -0.05 * up, 1.4 * up))
-            tg = {'L': GRIP['L'] if up < 0.12 else None, 'R': GRIP['R'].lerp(Gp, reach)}
-            if up >= 0.12: tg['L'] = Gp + Vector((-0.2, 0.05, -0.15))
-            boy_pose(hips, hips + Vector((-FX, -0.05, -LEGL * 0.9)), hips + Vector((FX, -0.12, -LEGL * 0.86)), 'hang', lean=10, grip=1.0, hand_tg=tg)
+            # Boy has hauled himself up the root (left hand on it), right hand reaching up. Cousin lies flat at the rim and
+            # reaches down with both hands. Hands meet at G (f18), grip settles (f18-24), then the pull f24-88.
+            reach = ease(t / 0.6); up = ease((t - 0.8) / 2.13); climb = ease(t / 0.6)
+            G0 = Vector((0.1, R - 0.12, -0.25)); G1 = Vector((0.1, R - 0.07, 0.3)); Gp = G0.lerp(G1, up)
+            sag = 0.03 * math.exp(-max(0, t - 0.6) * 8) * math.sin(max(0, t - 0.6) * 20)          # small load jolt on contact
+            Gp = Gp + Vector((0, 0, -sag))
+            base = Vector((0.0, 0.22, -1.15)).lerp(Vector((0.0, 0.3, -0.85)), climb)                 # hauls himself up the root
+            hips = base.lerp(Gp - Vector((0.0, 0.12, ARM * 0.9 + SH)), up)
+            tgR = (hips + Vector((0.12, 0.05, SH + 0.25))).lerp(Gp, reach)
+            tgL = GRIP['L'] if up < 0.08 else Gp + Vector((-0.11, 0.0, -0.06))
+            kick = math.sin(t * 6.0) * 0.1 * (1 - up)
+            boy_pose(hips, hips + Vector((-FX, 0.05 + kick, -LEGL * 0.88)), hips + Vector((FX, 0.1 - kick, -LEGL * 0.8)), 'hang', lean=12 - 10 * up, grip=1.0, hand_tg={'L': tgL, 'R': tgR})
             key_boy(f)
-            # cousin kneels on the far rim (+y), leans over the hole, right hand to G
+            # cousin: prone on the far rim (+y), head toward the hole, slides back while pulling
             PC.reset(); PC.upd()
-            lean = 55 - 25 * up
-            ch = Vector((0.15, R + 0.55, 0.42 + 0.1 * up))
-            PC.root(Matrix.Rotation(math.radians(lean), 3, 'X'), ch)
-            PC.ik_leg('L', ch + Vector((-0.12, 0.25, -0.36)), ch + Vector((-0.1, -1, 0)))
-            PC.ik_leg('R', ch + Vector((0.12, 0.3, -0.36)), ch + Vector((0.1, -1, 0)))
-            PC.aim('foot.L', (0, 0.3, -1)); PC.aim('foot.R', (0, 0.3, -1))
-            hand_in = ease((t - 0.1) / 0.55)
-            cg = lerpv((0.2, R + 0.3, 0.6), Gp + Vector((0.0, 0.08, 0.1)), hand_in)
-            PC.ik_arm('R', cg, ch + Vector((0.8, 0.2, 0.3))); PC.aim('wrist.R', (0, -0.3, -1)); PC.grip('R', 0.9 if hand_in > 0.95 else 0.3)
-            PC.ik_arm('L', Vector((-0.45, R + 0.15, 0.03)), ch + Vector((-0.8, 0.2, 0.3))); PC.aim('wrist.L', (0, -1, -0.3)); PC.grip('L', 0.2)
-            PC.aim('neck01', (0, -0.6, 0.6)); PC.aim('head', (0, -0.8, -0.3))
+            ch = Vector((0.1, R + 0.5 + 0.35 * up, 0.13))
+            PC.root(Matrix.Rotation(math.radians(90), 3, 'X') @ Matrix.Rotation(math.radians(-6 * up), 3, 'X'), ch)
+            PC.ik_leg('L', ch + Vector((-0.12, 0.85, -0.04)), ch + Vector((-0.1, 0.4, -1)))
+            PC.ik_leg('R', ch + Vector((0.14, 0.82, -0.04)), ch + Vector((0.1, 0.4, -1)))
+            PC.aim('foot.L', (0, 0.4, -1)); PC.aim('foot.R', (0, 0.4, -1))
+            hand_in = ease(t / 0.6)
+            rest = {'R': Vector((0.3, R + 0.3, 0.05)), 'L': Vector((-0.1, R + 0.3, 0.05))}
+            for sd, off in (('R', Vector((0.04, 0.03, 0.05))), ('L', Vector((-0.07, 0.03, 0.02)))):
+                tgt_ = rest[sd].lerp(Gp + off, hand_in)
+                PC.ik_arm(sd, tgt_, ch + Vector((0.7 if sd == 'R' else -0.7, 0.0, 0.4))); PC.aim(f'wrist.{sd}', (0, -0.3, -1)); PC.grip(sd, 0.25 + 0.7 * ease((t - 0.5) / 0.25))
+            PC.aim('neck01', (0, -0.8, 0.2)); PC.aim('head', (0, -0.6, -0.6))
             PC.key(f)
     bpy.ops.object.mode_set(mode='OBJECT')
     if SHOT == 'hang':
-        campath([(0, (0.3, -0.45, 1.25), (0.0, 0.1, -1.6), 22), (77, (0.22, -0.32, 0.75), (0.0, 0.12, -1.55), 22)])
+        campath([(0, (0.12, -0.36, 0.55), (0.0, 0.22, -1.25), 28), (77, (0.1, -0.3, 0.05), (0.0, 0.24, -1.2), 28)])
     else:
-        campath([(0, (0.55, -1.25, 0.9), (0.0, 0.2, -0.9), 26), (92, (0.6, -1.4, 1.2), (0.05, 0.25, 0.0), 26)])
+        campath([(0, (1.35, -0.55, 0.85), (0.1, 0.45, -0.35), 26), (92, (1.45, -0.7, 1.05), (0.1, 0.55, 0.05), 26)])
     lib.shake(cam, 0.003, 12)
     sc.frame_start, sc.frame_end = 0, n - 1
 
@@ -405,7 +434,7 @@ elif SHOT == 'after':
 if OUT.endswith('.blend'):
     bpy.ops.wm.save_as_mainfile(filepath=OUT); sys.exit(0)
 os.makedirs(OUT, exist_ok=True)
-for f in range(F0, F1 + 1):
+for f in FR:
     p = f'{OUT}/f_{f:04d}.jpg'
     if os.path.exists(p): continue
     sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True)
