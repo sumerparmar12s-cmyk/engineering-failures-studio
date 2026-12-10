@@ -74,7 +74,9 @@ eng = (eng_lo * (1 - 0.65 * thr) + hi_seg * 0.85 * thr) * amp_off
 fire = 107 * rate / 2; ph = np.cumsum(2 * np.pi * fire / SR)
 body = (np.sin(ph) + 0.5 * np.sin(2 * ph + 0.3) + 0.25 * np.sin(3 * ph)) * (0.5 + 0.5 * np.sign(np.sin(ph * 0.5)) * 0.3)
 eng = norm(hp(eng, 45)) * 0.9 + lp(body, 220) * 0.10 * amp_off * (0.6 + 0.6 * thr)
-sfx = eng * G_TR * 0.55
+# engine kept LOW (user: hook voice must be crystal clear): very soft under the hook, gentle elsewhere
+eng_lvl = np.where(t_s < S['rain'], 0.12, 0.30).astype(np.float32); eng_lvl = smooth(eng_lvl, 0.4)
+sfx = eng * np.minimum(G_TR, 1.0) * eng_lvl
 # key-off clunk + last cough
 add(sfx, lp(rng.standard_normal(int(0.25 * SR)) * np.exp(-np.linspace(0, 9, int(0.25 * SR))), 400) * 0.5, OFF_T + 0.95)
 
@@ -98,7 +100,7 @@ def splat(d=0.18):
     return x.astype(np.float32)
 sp = np.zeros(N, np.float32)
 for tt in splat_t: add(sp, splat(), tt, rng.uniform(0.3, 0.8))
-sfx += (norm(slurp) * 0.33 + norm(sp) * 0.25) * G_TR
+sfx += (norm(slurp) * 0.18 + norm(sp) * 0.14) * np.minimum(G_TR, 1.0) * np.where(t_s < S['rain'], 0.5, 1.0)
 
 # ---------------------------------------------------------------- squelch (wet mud suction) synth
 def squelch(d=0.35, f0=300, f1=900, gain=1.0):
@@ -178,7 +180,7 @@ for t0 in [S['rope'] + 0.2, S['rope'] + 1.1, S['tree'] + 0.4, S['tree'] + 1.2, S
 # ---------------------------------------------------------------- tractor breaks free and is dragged
 trv = np.abs(np.gradient(trp[:, 1]) * FPS); trv_s = frame_curve(trv)
 mv = S['move']
-add(sfx, squelch(0.9, 160, 420, 0.75) * G_TR[int(mv * SR)], mv - 0.05)         # big suction release
+add(sfx, squelch(0.9, 160, 420, 0.5) * min(1.0, G_TR[int(mv * SR)]), mv - 0.05)         # big suction release
 add(sfx, squelch(0.6, 140, 300, 0.55) * G_TR[int(mv * SR)], mv + 0.35)
 chassis = bp(np.sign(np.sin(np.cumsum(2 * np.pi * (60 + 25 * np.sin(t_s * 1.3)) / SR))) * 1.0, 60, 900)
 roll = np.zeros(N, np.float32); t = mv
@@ -188,7 +190,7 @@ while t < DUR - 0.5:
         add(roll, squelch(rng.uniform(0.25, 0.45), rng.uniform(150, 260), rng.uniform(380, 650)), t, min(1, v / 0.4) * rng.uniform(0.3, 0.6))
         t += max(0.12, 0.35 / (v / 0.3 + 0.3))
     else: t += 0.05
-sfx += roll * G_TR * 0.55 + norm(chassis) * 0.035 * smooth(np.clip(trv_s / 0.3, 0, 1), 0.2) * G_TR
+sfx += roll * np.minimum(G_TR, 1.0) * 0.3 + norm(chassis) * 0.02 * smooth(np.clip(trv_s / 0.3, 0, 1), 0.2) * G_TR
 
 # ---------------------------------------------------------------- ambience: meadow + birds + breeze
 amb = load(f'{SRC}/aporee_53604_61263_meadow20210604093124.mp3', 30, DUR + 1)[:N]
@@ -198,7 +200,7 @@ ambL = norm(hp(amb, 120)) * 0.10 + norm(hp(amb2, 150)) * 0.05
 ambR = np.roll(ambL, int(0.013 * SR))
 
 # ---------------------------------------------------------------- stereo + VO
-sfx = np.nan_to_num(sfx); sfx = sfx / max(1e-6, np.percentile(np.abs(sfx), 99.9)) * 0.55
+sfx = np.nan_to_num(sfx); sfx = sfx / max(1e-6, np.percentile(np.abs(sfx), 99.9)) * 0.42
 L = sfx + ambL; Rr = sfx + ambR
 st2 = np.stack([L, Rr], 1)
 def wr(path, x):
@@ -207,8 +209,8 @@ def wr(path, x):
 wr(f'{R}/audio/sfx.wav', st2 * 0.9)
 vo = load(f'{R}/vo/vo.mp3'); vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
 env = smooth((np.abs(vo) > 0.02).astype(np.float32), 0.12); env = np.clip(env * 3, 0, 1)
-duck = 1 - 0.45 * env
-mix = st2 * duck[:, None] * 0.8 + vo[:, None] * 0.95
+duck = 1 - 0.72 * env
+mix = st2 * duck[:, None] * 0.7 + vo[:, None] * 1.0
 wr(f'{R}/audio/mix_raw.wav', mix)
 subprocess.run(['ffmpeg', '-v', 'quiet', '-y', '-i', f'{R}/audio/mix_raw.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', f'{R}/audio/mix.wav'])
 json.dump(dict(steps=sorted(STEPS)), open(f'{R}/work/sound_events.json', 'w'))
