@@ -39,11 +39,11 @@ Never copy: script lines, exact story, character design, logos, watermarks, musi
   1. Send the user a DRAFT script in simple, natural US English, written like a person telling a story to a friend
      (a named character, his problem, "but he didn't give up", a "why does this work?" beat, a warm closing line).
      Add a small shot table (seconds, what is on screen, sounds) under it. Do NOT start building yet.
-  2. The user edits it and sends their Hindi version back. THEIR version is the source of truth: keep their story, order and
+  2. The user edits it and sends their edited version back. THEIR version is the source of truth: keep their story, order and
      lines. Only point out real problems briefly (missing fact, physics wrong, slow first 2 s, too long) and suggest a fix.
-  3. Translate it into natural, spoken US English: how an American friend would tell it (contractions, everyday idioms like
+  3. Polish it into natural, spoken US English: how an American friend would tell it (contractions, everyday idioms like
      "hit the gas", "wasn't about to quit", "kinda crazy", "a whole lot of"), US spelling/units. Not a word-for-word
-     translation. Show the English to the user with a one-line note on any change, then build after their OK.
+     rewrite. Show the final text to the user with a one-line note on any change, then build after their OK.
   Everything is US English: narration, captions and talking to the user.
 - Hook: match the reference's hook TYPE (e.g. instant visual problem in the first second + a surprising promise), but with new words.
 - Editing: add what helps retention: cuts on action, speed ramps on the key moment, a slow-motion beat, a freeze-frame with
