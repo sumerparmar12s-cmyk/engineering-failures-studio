@@ -6,7 +6,7 @@ import bpy, sys, os, math, random
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib
-A = lib.args(); SHOT = A[0]; OUT = A[1]; F0, F1 = int(A[2]), int(A[3]); PCT = int(A[4]) if len(A) > 4 else 50; SPP = int(A[5]) if len(A) > 5 else 16
+A = lib.args(); SHOT = A[0]; OUT = A[1]; FR = [int(x) for x in A[2].split(',')] if ',' in A[2] else list(range(int(A[2]), int(A[3]) + 1)); PCT = int(A[4]) if len(A) > 4 else 50; SPP = int(A[5]) if len(A) > 5 else 16
 sc = lib.setup(PCT, SPP); random.seed(3)
 sc.cycles.max_bounces = 4
 lib.world('kloofendal_48d_partly_cloudy_puresky_2k.hdr', 0.55, 140, cam_col=(0.012, 0.012, 0.014))
@@ -195,7 +195,7 @@ elif SHOT == 'wide':
 if OUT.endswith('.blend'):
     bpy.ops.wm.save_as_mainfile(filepath=OUT); sys.exit(0)
 os.makedirs(OUT, exist_ok=True)
-for f in range(F0, F1 + 1):
+for f in FR:
     p = f'{OUT}/f_{f:04d}.jpg'
     if os.path.exists(p): continue
     sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True)

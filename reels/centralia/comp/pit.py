@@ -4,7 +4,7 @@ import bpy, sys, os, math, random
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib
-A = lib.args(); OUT = A[0]; F0, F1 = int(A[1]), int(A[2]); PCT = int(A[3]) if len(A) > 3 else 50; SPP = int(A[4]) if len(A) > 4 else 16
+A = lib.args(); OUT = A[0]; FR = [int(x) for x in A[1].split(',')] if ',' in A[1] else list(range(int(A[1]), int(A[2]) + 1)); PCT = int(A[3]) if len(A) > 3 else 50; SPP = int(A[4]) if len(A) > 4 else 16
 sc = lib.setup(PCT, SPP); random.seed(11)
 lib.world('farmland_overcast_4k.hdr', 0.7, 60)
 WALL = lib.pbr('wall', 'cliff_side', 0.25, tint=(0.62, 0.58, 0.54))
@@ -59,7 +59,7 @@ lib.shake(cam, 0.002, 18)
 sc.frame_start, sc.frame_end = 0, 83
 if OUT.endswith('.blend'): bpy.ops.wm.save_as_mainfile(filepath=OUT); sys.exit(0)
 os.makedirs(OUT, exist_ok=True)
-for f in range(F0, F1 + 1):
+for f in FR:
     p = f'{OUT}/f_{f:04d}.jpg'
     if os.path.exists(p): continue
     sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True)

@@ -25,6 +25,7 @@ ground = lib.box('ground', -20, 20, -20, 30, -0.35, 0.0, LAWN)
 cutter = bpy.data.objects.new('hc', bpy.data.meshes.new('hc')); sc.collection.objects.link(cutter)
 bpy.ops.mesh.primitive_cylinder_add(radius=R, depth=2, vertices=72, location=(0, 0, 0)); hc = bpy.context.object
 lib.cut(ground, hc)
+hc.data.materials.append(SOIL); ground.modifiers['cut'].material_mode = 'TRANSFER'      # cut wall = soil, not grass
 # the shaft (inside faces) + a far glow at the bottom
 bpy.ops.mesh.primitive_cylinder_add(radius=R * 1.02, depth=DEEP, vertices=48, location=(0, 0, -DEEP / 2 - 0.3), end_fill_type='NOTHING'); shaft = bpy.context.object
 shaft.data.materials.append(SOILD)
@@ -35,9 +36,9 @@ if not AFTER:
     lib.flicker_light('deep', (0, 0, -DEEP), 900, 1300, 0.5, seed=1, strength=0.4, scale=6)
     lib.flicker_light('deep2', (0.2, -0.1, -DEEP * 0.6), 45, 1400, 0.4, seed=2, strength=0.4, scale=5)
 
-if not AFTER:
-    sk = bpy.data.lights.new('holesky', 'AREA'); sk.energy = 40; sk.size = 1.3; sk.color = (0.85, 0.9, 1.0)
-    sko = bpy.data.objects.new('holesky', sk); sc.collection.objects.link(sko); sko.location = (0, 0, 0.05); sko.visible_camera = False; sko.visible_glossy = False
+if not AFTER and SHOT != 'pull':      # (in 'pull' the boy passes through this plane: it would blow him out)
+    sk = bpy.data.lights.new('holesky', 'AREA'); sk.energy = 40; sk.size = 1.0; sk.color = (0.85, 0.9, 1.0)
+    sko = bpy.data.objects.new('holesky', sk); sc.collection.objects.link(sko); sko.location = (0, 0, -0.4); sko.visible_camera = False; sko.visible_glossy = False
 # ---------- grass blades (Poly Haven clump, instanced) ----------
 def grass_col(name):
     bpy.ops.import_scene.gltf(filepath=f'{lib.PH}/models/{name}/{name}.gltf'); objs = list(bpy.context.selected_objects)
@@ -393,11 +394,11 @@ elif SHOT in ('hang', 'pull'):
             # Boy has hauled himself up the root (left hand on it), right hand reaching up. Cousin lies flat at the rim and
             # reaches down with both hands. Hands meet at G (f18), grip settles (f18-24), then the pull f24-88.
             reach = ease(t / 0.6); up = ease((t - 0.8) / 2.13); climb = ease(t / 0.6)
-            G0 = Vector((0.1, R - 0.12, -0.25)); G1 = Vector((0.1, R - 0.07, 0.3)); Gp = G0.lerp(G1, up)
+            G0 = Vector((0.1, R - 0.12, -0.25)); G1 = Vector((0.1, R - 0.1, 0.1)); Gp = G0.lerp(G1, up)
             sag = 0.03 * math.exp(-max(0, t - 0.6) * 8) * math.sin(max(0, t - 0.6) * 20)          # small load jolt on contact
             Gp = Gp + Vector((0, 0, -sag))
             base = Vector((0.0, 0.22, -1.15)).lerp(Vector((0.0, 0.3, -0.85)), climb)                 # hauls himself up the root
-            hips = base.lerp(Gp - Vector((0.0, 0.12, ARM * 0.9 + SH)), up)
+            hips = base.lerp(Gp - Vector((0.0, 0.16, ARM * 0.8 + SH)), up)
             tgR = (hips + Vector((0.12, 0.05, SH + 0.25))).lerp(Gp, reach)
             tgL = GRIP['L'] if up < 0.08 else Gp + Vector((-0.11, 0.0, -0.06))
             kick = math.sin(t * 6.0) * 0.1 * (1 - up)
