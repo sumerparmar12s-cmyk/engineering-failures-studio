@@ -184,3 +184,12 @@ character speaks first (a country says a funny line before narration), myth-bust
   buildings rise from the ground. Never just pop 2D cartoons up.
 - No text on top of other text or objects; bubbles placed beside, never over buildings/characters.
 - Story: retention-first, simple, funny, not clickbait, not violent, platform-safe.
+
+## RULE (user, Dec 10 2026): every map/history reel OPENS with 3-4 s of real 3D
+- First 3-4 s = photoreal Blender 3D hook in the same look as the Windlass reel (Cycles, Poly Haven HDRI + PBR ground,
+  real sounds), because viewers do not click on a plain map opening. Then explain with maps; add short 3D inserts
+  mid-video wherever a moment needs it. Map <-> 3D transitions are seamless (camera flies up from 3D into the map).
+- Motion must look real: vehicles with wheel spin = distance/radius, suspension bounce on terrain, steering, dust;
+  people only with real mocap at the right speed, feet locked to the ground (no sliding), shown at medium/far distance.
+  Horses/buggies looked wrong before: avoid them unless a real gait can be shown.
+- Before the full build, send the user a 5 s sample of the 3D opening + first map move and wait for OK.
