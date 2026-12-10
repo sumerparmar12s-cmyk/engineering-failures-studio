@@ -214,3 +214,9 @@ character speaks first (a country says a funny line before narration), myth-bust
 - Every video uses a DIFFERENT shock (log it in the HOOK LOG). Never repeat the same type twice in a row.
 - The storytelling must keep re-hooking (a new question every ~8-10 s) so people watch to the end.
 - Plus the MANDATORY QA checklist above (no text overlaps, moving parts really move, no logos).
+
+## STORY SHAPE (user, Dec 10 2026; inspired by the techniques of top 3D Shorts channels like Zack D. Films - techniques only)
+Shock (real 3D event in 1 s) -> Mystery (open loop: "but that wasn't the real danger") -> Explanation (one simple mechanism,
+shown on the map/3D) -> Escalation (each fact bigger than the last) -> Emotional ending that mirrors the first line.
+Use pattern interrupts ("You'd think X. No.") 2-3 times. Keep it ONE idea, aim 50-65 s.
+NEVER copy their look (clay-style characters), catchphrases, topics or scenes: our look stays photoreal + satellite maps.
