@@ -55,7 +55,7 @@ for k, (x, y) in enumerate([(WALL_X - 0.45, -3.2), (WALL_X - 0.45, 3.9), (-cafe.
     cafe.gltf('potted_plant_01' if k % 2 else 'potted_plant_02', (x, y, 0), 40 * k, 1.15)
 
 # tables + chairs: explicit layout, clear aisle x in [-0.2, 2.0] from the counter (y 4.3) down to y -2.9
-TAB = {'girl': (-1.05, -0.2), 'guy': (3.35, 1.7), 'kid': (3.25, -2.3), 'pair1': (-3.6, 2.6), 'single': (-3.7, -1.9),
+TAB = {'girl': (-1.05, -0.2), 'guy': (3.22, 1.7), 'kid': (3.25, -2.3), 'pair1': (-3.6, 2.6), 'single': (-3.7, -1.9),
        'pair2': (-1.3, -3.9), 'empty1': (3.4, 4.0), 'empty2': (-3.5, 0.4)}
 TBL = {}
 for k, (x, y) in TAB.items():
@@ -74,11 +74,11 @@ def chair(name, table, face_deg, d=0.72):
 # yaw: 0 faces -Y, 90 faces +X, -90 faces -X, 180 faces +Y
 chair('girl', 'girl', 90)            # faces +X (towards the aisle)
 chair('girl_b', 'girl', -90)
-chair('guy', 'guy', -90)             # faces -X (towards the aisle)
-chair('kid', 'kid', -90)
-chair('p1a', 'pair1', 90, 0.8); chair('p1b', 'pair1', -90, 0.8)
-chair('single', 'single', 60, 0.8)
-chair('p2a', 'pair2', 0, 0.8); chair('p2b', 'pair2', 180, 0.8)
+chair('guy', 'guy', -90, 0.85)           # faces -X (towards the aisle)
+chair('kid', 'kid', -90, 0.78)
+chair('p1a', 'pair1', 90, 0.88); chair('p1b', 'pair1', -90, 0.88)
+chair('single', 'single', 60, 0.88)
+chair('p2a', 'pair2', 0, 0.88); chair('p2b', 'pair2', 180, 0.88)
 chair('e1a', 'empty1', 0); chair('e1b', 'empty1', 180)
 chair('e2a', 'empty2', 90); chair('e2b', 'empty2', -90)
 
@@ -236,12 +236,13 @@ def hand_to(P, s, tip, hand_dir, pole, grip=0.4, L=None):
     P.ik_arm(s, wrist, pole); P.aim(f'wrist.{s}', hd); P.grip(s, grip)
 
 
-def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, feet_fwd=0.4, _lift=0.0):
+def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, feet_fwd=0.37, _lift=0.0, _it=0):
     """seated on its chair; arms: side -> (target, pole, grip)"""
+    if k == 'kid' and _it == 0: feet_fwd += 0.03       # shorter legs: feet a bit forward so the calves clear the seat edge
     h = H[k]; P = h['P']; root, yaw, cp = CH[k]
     R = Rz(yaw); L = lambda v: R @ Vector(v)
     br = math.sin(t * 2 * math.pi / 3.8 + hash(k) % 7) * breathe
-    hip = cp + L((0, 0.07, 0)) + Vector((0, 0, 0.455 + 0.095 + 0.003 * br + _lift))
+    hip = cp + L((0, 0.09, 0)) + Vector((0, 0, 0.455 + 0.095 + 0.003 * br + _lift))
     P.root(R, hip)
     for i, b in enumerate(['spine05', 'spine04', 'spine03', 'spine02', 'spine01']):
         a = math.radians(lean * (0.3 + 0.18 * i) + 0.5 * br); P.aim(b, L((0, -math.sin(a), math.cos(a))))
@@ -262,14 +263,13 @@ def seat_pose(k, t, arms=None, lean=8.0, look=None, look_amt=1.0, breathe=1.0, f
         else:   # hands resting on the thighs
             tgt = hip + L((0.16 * sd, -0.3, 0.06)); sh = P.head(f'upperarm01.{s}')
             P.ik_arm(s, tgt, sh + L((0.4 * sd, 0.3, -0.6))); P.aim(f'wrist.{s}', L((0.05 * sd, -1, -0.15))); P.grip(s, 0.35)
-    if _lift == 0.0 and k in SEAT_S:      # thighs/seat of the trousers must rest ON the cushion, not sink into it
-        Ri = np.array(R.inverted()); rig = P.rig; zmin = 9.0; c_ = np.array(cp)
-        for bn, A in SEAT_S[k].items():
-            W_ = (A @ np.array(rig.matrix_world @ rig.pose.bones[bn].matrix).T)[:, :3]
-            lq = (W_ - c_) @ Ri.T; m_ = (np.abs(lq[:, 0]) < 0.22) & (lq[:, 1] > -0.26) & (lq[:, 1] < 0.2)
-            if m_.any(): zmin = min(zmin, float(W_[m_, 2].min()))
-        if zmin < SEAT_TOP - 0.006:
-            P.reset(); seat_pose(k, t, arms_in, lean, look_in, look_amt, breathe, feet_fwd, _lift=SEAT_TOP - 0.004 - zmin)
+    if _it < 3 and k in SEAT_S:      # thighs/buttocks rest ON the cushion (~1 cm give), never sink into it
+        Ri = np.array(R.inverted()); c_ = np.array(cp); W_ = _skin(P.rig, SEAT_S[k])
+        lq = (W_ - c_) @ Ri.T; m_ = (np.abs(lq[:, 0]) < 0.21) & (lq[:, 1] > 0.03) & (lq[:, 1] < 0.2) & (lq[:, 2] > 0.25)
+        zmin = float(W_[m_, 2].min()) if m_.any() else 9.0
+        if os.environ.get('SEATDBG'): print('SEATDBG', k, _it, round(_lift, 3), round(zmin, 3))
+        if zmin < SEAT_TOP - 0.02 and _lift < 0.2:
+            P.reset(); seat_pose(k, t, arms_in, lean, look_in, look_amt, breathe, feet_fwd, _lift=min(0.2, _lift + SEAT_TOP - 0.01 - zmin), _it=_it + 1)
 
 
 def stand_pose(P, pos, yaw, t, lean=0.0, arms=None, look=None, look_amt=1.0, crouch=0.0, stance=0.13):
@@ -390,7 +390,29 @@ def _floor_samples(h, per=160):
     return S_
 FLOOR_S = _floor_samples(LD, 0)
 SEAT_TOP = 0.455
-SEAT_S = {k: {bn: A for bn, A in _floor_samples(H[k], 0).items() if bn.startswith(('upperleg01', 'upperleg02', 'lowerleg01', 'root', 'pelvis'))} for k in ('girl', 'guy', 'kid', 'p1a', 'p1b', 'single', 'p2a', 'p2b') if k in H}
+def _skin_samples(h, prefixes):
+    """vertices near the seat with ALL their bone weights (normalised), for exact linear-blend skinning in numpy"""
+    rig = h['rig']; V = []; Wb = {}
+    for o in h['meshes']:
+        if any(x in o.name for x in ('eyelash', 'eyebrow', 'high-poly', 'eye', 'teeth', 'tongue')): continue
+        Mo = o.matrix_world; names = {g.index: g.name for g in o.vertex_groups}
+        for v in o.data.vertices:
+            gs = [(names[g.group], g.weight) for g in v.groups if names.get(g.group) in rig.data.bones and g.weight > 0]
+            if not gs or not any(bn.startswith(prefixes) for bn, _ in gs): continue
+            tot = sum(w for _, w in gs); i = len(V); V.append(list(Mo @ v.co) + [1.0])
+            for bn, w in gs: Wb.setdefault(bn, []).append((i, w / tot))
+    V = np.array(V); out = {}
+    for bn, lst in Wb.items():
+        idx = np.array([i for i, _ in lst]); w = np.array([w for _, w in lst])
+        inv = np.array((rig.matrix_world @ rig.data.bones[bn].matrix_local).inverted())
+        out[bn] = (idx, w, V[idx] @ inv.T)
+    return (len(V), out)
+def _skin(rig, S_):
+    n, out = S_; P_ = np.zeros((n, 3))
+    for bn, (idx, w, A) in out.items():
+        M = np.array(rig.matrix_world @ rig.pose.bones[bn].matrix); P_[idx] += w[:, None] * (A @ M.T)[:, :3]
+    return P_
+SEAT_S = {k: _skin_samples(H[k], ('upperleg01', 'upperleg02', 'pelvis', 'spine05', 'spine04')) for k in ('girl', 'guy', 'kid', 'p1a', 'p1b', 'single', 'p2a', 'p2b') if k in H}
 def floor_guard(P, clear=0.003):
     rig = P.rig; zmin = 9.0
     for bn, A in FLOOR_S.items():
@@ -797,7 +819,7 @@ def bake_frame(f):
             if k == 'single': look = TBL['single'] + Vector((0.1, 0, 0.05))
             tb = TBL[{'p1a': 'pair1', 'p1b': 'pair1', 'p2a': 'pair2', 'p2b': 'pair2'}.get(k, 'single')]
             arms = lambda P, L, tb=tb: {'R': (tb + L((-0.12, 0.31, 0.05)), P.head('upperarm01.R') + L((-0.5, 0.3, -0.6)), 0.6)}
-            seat_pose(k, s, arms=arms, lean=10, look=look)
+            seat_pose(k, s, arms=arms, lean=10, look=look, feet_fwd=0.42)
         if g > 0: look_at_bones(P, head_lead, g)
         P.key(f)
         for bn in ('eye.L', 'eye.R'): H[k]['rig'].pose.bones[bn].keyframe_insert('rotation_quaternion', frame=f)
