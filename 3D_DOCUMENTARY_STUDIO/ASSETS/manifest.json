@@ -1,0 +1,728 @@
+{
+ "hdri:evening_road_01_puresky": {
+  "cache": ".toolchain/ph/hdri/evening_road_01_puresky_2k.hdr",
+  "category": "ENVIRONMENTS",
+  "kind": "hdri",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "evening_road_01_puresky",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/evening_road_01_puresky"
+ },
+ "hdri:farm_field": {
+  "cache": ".toolchain/ph/hdri/farm_field_2k.hdr",
+  "category": "ENVIRONMENTS",
+  "kind": "hdri",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "farm_field",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/farm_field"
+ },
+ "hdri:farmland_overcast": {
+  "cache": ".toolchain/ph/hdri/farmland_overcast_4k.hdr",
+  "category": "ENVIRONMENTS",
+  "kind": "hdri",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "farmland_overcast",
+  "res": "4k",
+  "source": "https://polyhaven.com/a/farmland_overcast"
+ },
+ "hdri:kloofendal_48d_partly_cloudy_puresky": {
+  "cache": ".toolchain/ph/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+  "category": "ENVIRONMENTS",
+  "kind": "hdri",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "kloofendal_48d_partly_cloudy_puresky",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+ },
+ "hdri:lonely_road_afternoon_puresky": {
+  "cache": ".toolchain/ph/hdri/lonely_road_afternoon_puresky_2k.hdr",
+  "category": "ENVIRONMENTS",
+  "kind": "hdri",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "lonely_road_afternoon_puresky",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/lonely_road_afternoon_puresky"
+ },
+ "hdri:mud_road": {
+  "cache": ".toolchain/ph/hdri/mud_road_2k.hdr",
+  "category": "ENVIRONMENTS",
+  "kind": "hdri",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "mud_road",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/mud_road"
+ },
+ "model:barrel_03": {
+  "cache": ".toolchain/ph/models/barrel_03",
+  "category": "PROPS",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "barrel_03",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/barrel_03"
+ },
+ "model:cardboard_box_01": {
+  "cache": ".toolchain/ph/models/cardboard_box_01",
+  "category": "PROPS",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "cardboard_box_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/cardboard_box_01"
+ },
+ "model:dead_tree_trunk": {
+  "cache": ".toolchain/ph/models/dead_tree_trunk",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "dead_tree_trunk",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/dead_tree_trunk"
+ },
+ "model:fern_02": {
+  "cache": ".toolchain/ph/models/fern_02",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "fern_02",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/fern_02"
+ },
+ "model:fir_sapling_medium": {
+  "cache": ".toolchain/ph/models/fir_sapling_medium",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "fir_sapling_medium",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/fir_sapling_medium"
+ },
+ "model:fir_tree_01": {
+  "cache": ".toolchain/ph/models/fir_tree_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "fir_tree_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/fir_tree_01"
+ },
+ "model:grass_bermuda_01": {
+  "cache": ".toolchain/ph/models/grass_bermuda_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "grass_bermuda_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/grass_bermuda_01"
+ },
+ "model:grass_medium_01": {
+  "cache": ".toolchain/ph/models/grass_medium_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "grass_medium_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/grass_medium_01"
+ },
+ "model:grass_medium_02": {
+  "cache": ".toolchain/ph/models/grass_medium_02",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "grass_medium_02",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/grass_medium_02"
+ },
+ "model:island_tree_01": {
+  "cache": ".toolchain/ph/models/island_tree_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "island_tree_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/island_tree_01"
+ },
+ "model:island_tree_02": {
+  "cache": ".toolchain/ph/models/island_tree_02",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "island_tree_02",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/island_tree_02"
+ },
+ "model:island_tree_03": {
+  "cache": ".toolchain/ph/models/island_tree_03",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "island_tree_03",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/island_tree_03"
+ },
+ "model:metal_trash_can": {
+  "cache": ".toolchain/ph/models/metal_trash_can",
+  "category": "PROPS",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "metal_trash_can",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/metal_trash_can"
+ },
+ "model:old_tyre": {
+  "cache": ".toolchain/ph/models/old_tyre",
+  "category": "PROPS",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "old_tyre",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/old_tyre"
+ },
+ "model:pine_roots": {
+  "cache": ".toolchain/ph/models/pine_roots",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "pine_roots",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/pine_roots"
+ },
+ "model:pine_sapling_medium": {
+  "cache": ".toolchain/ph/models/pine_sapling_medium",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "pine_sapling_medium",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/pine_sapling_medium"
+ },
+ "model:pine_tree_01": {
+  "cache": ".toolchain/ph/models/pine_tree_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "pine_tree_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/pine_tree_01"
+ },
+ "model:rock_09": {
+  "cache": ".toolchain/ph/models/rock_09",
+  "category": "ENVIRONMENTS",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "rock_09",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/rock_09"
+ },
+ "model:rock_moss_set_01": {
+  "cache": ".toolchain/ph/models/rock_moss_set_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "rock_moss_set_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/rock_moss_set_01"
+ },
+ "model:root_cluster_01": {
+  "cache": ".toolchain/ph/models/root_cluster_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "root_cluster_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/root_cluster_01"
+ },
+ "model:rusted_wheel_rim_01": {
+  "cache": ".toolchain/ph/models/rusted_wheel_rim_01",
+  "category": "PROPS",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "rusted_wheel_rim_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/rusted_wheel_rim_01"
+ },
+ "model:shrub_01": {
+  "cache": ".toolchain/ph/models/shrub_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "shrub_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/shrub_01"
+ },
+ "model:single_root": {
+  "cache": ".toolchain/ph/models/single_root",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "single_root",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/single_root"
+ },
+ "model:trashbag": {
+  "cache": ".toolchain/ph/models/trashbag",
+  "category": "PROPS",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "trashbag",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/trashbag"
+ },
+ "model:tree_small_02": {
+  "cache": ".toolchain/ph/models/tree_small_02",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "tree_small_02",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/tree_small_02"
+ },
+ "model:tree_stump_01": {
+  "cache": ".toolchain/ph/models/tree_stump_01",
+  "category": "VEGETATION",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "tree_stump_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/tree_stump_01"
+ },
+ "model:wooden_crate_01": {
+  "cache": ".toolchain/ph/models/wooden_crate_01",
+  "category": "PROPS",
+  "kind": "model",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "wooden_crate_01",
+  "res": "1k",
+  "source": "https://polyhaven.com/a/wooden_crate_01"
+ },
+ "pack:cmu_mocap": {
+  "cache": ".toolchain/mocap",
+  "category": "CHARACTERS",
+  "kind": "pack",
+  "licence": "free to use (CMU Graphics Lab: \"may be used for any purpose\")",
+  "name": "CMU motion capture BVH clips (walk, run, jump...)",
+  "restore": "bash tools3d/setup3d.sh",
+  "source": "http://mocap.cs.cmu.edu/"
+ },
+ "pack:eox_s2": {
+  "cache": "reels/<reel>/dl/tiles",
+  "category": "GRAPHICS",
+  "kind": "pack",
+  "licence": "CC BY 4.0 - credit: \"Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)\"",
+  "name": "Sentinel-2 cloudless 2016 satellite tiles (maps)",
+  "restore": "GRAPHICS_TEMPLATES/tiles.py downloads on demand",
+  "source": "https://s2maps.eu"
+ },
+ "pack:fonts": {
+  "cache": "3D_DOCUMENTARY_STUDIO/GRAPHICS_TEMPLATES/fonts",
+  "category": "GRAPHICS",
+  "kind": "pack",
+  "licence": "SIL Open Font License 1.1",
+  "name": "Bebas Neue, Oswald, Playfair Display, Courier Prime, Special Elite",
+  "restore": "in git",
+  "source": "https://fonts.google.com"
+ },
+ "pack:kokoro": {
+  "cache": ".toolchain/kokoro",
+  "category": "AUDIO",
+  "kind": "pack",
+  "licence": "Apache 2.0",
+  "name": "Kokoro TTS v1.0 ONNX + voices (voice am_michael)",
+  "restore": "bash tools3d/setup3d.sh",
+  "source": "https://github.com/thewh1teagle/kokoro-onnx"
+ },
+ "pack:makehuman_mpfb": {
+  "cache": ".toolchain/mpfb",
+  "category": "CHARACTERS",
+  "kind": "pack",
+  "licence": "CC0 1.0 (assets) / GPL (add-on code)",
+  "name": "MakeHuman MPFB 2 + system assets (skins, hair, clothes, eyes)",
+  "restore": "bash tools3d/setup3d.sh",
+  "source": "https://static.makehumancommunity.org/mpfb.html"
+ },
+ "pack:tiger": {
+  "cache": "reels/<reel>/dl",
+  "category": "GRAPHICS",
+  "kind": "pack",
+  "licence": "Public domain (US Government work)",
+  "name": "US Census TIGER/Line boundaries, water",
+  "restore": "per-reel geodata.py",
+  "source": "https://www.census.gov/geographies/mapping-files.html"
+ },
+ "tex:asphalt_02": {
+  "cache": ".toolchain/ph/tex/asphalt_02",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "asphalt_02",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/asphalt_02"
+ },
+ "tex:asphalt_04": {
+  "cache": ".toolchain/ph/tex/asphalt_04",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "asphalt_04",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/asphalt_04"
+ },
+ "tex:asphalt_06": {
+  "cache": ".toolchain/ph/tex/asphalt_06",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "asphalt_06",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/asphalt_06"
+ },
+ "tex:bark_brown_02": {
+  "cache": ".toolchain/ph/tex/bark_brown_02",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "bark_brown_02",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/bark_brown_02"
+ },
+ "tex:brown_mud_02": {
+  "cache": ".toolchain/ph/tex/brown_mud_02",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "brown_mud_02",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/brown_mud_02"
+ },
+ "tex:brown_mud_leaves_01": {
+  "cache": ".toolchain/ph/tex/brown_mud_leaves_01",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "brown_mud_leaves_01",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/brown_mud_leaves_01"
+ },
+ "tex:burned_ground_01": {
+  "cache": ".toolchain/ph/tex/burned_ground_01",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "burned_ground_01",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/burned_ground_01"
+ },
+ "tex:cliff_side": {
+  "cache": ".toolchain/ph/tex/cliff_side",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "cliff_side",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/cliff_side"
+ },
+ "tex:dark_planks": {
+  "cache": ".toolchain/ph/tex/dark_planks",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "dark_planks",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/dark_planks"
+ },
+ "tex:dark_rock": {
+  "cache": ".toolchain/ph/tex/dark_rock",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "dark_rock",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/dark_rock"
+ },
+ "tex:excavated_soil_wall": {
+  "cache": ".toolchain/ph/tex/excavated_soil_wall",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "excavated_soil_wall",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/excavated_soil_wall"
+ },
+ "tex:farm_soil": {
+  "cache": ".toolchain/ph/tex/farm_soil",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "farm_soil",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/farm_soil"
+ },
+ "tex:forest_ground_04": {
+  "cache": ".toolchain/ph/tex/forest_ground_04",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "forest_ground_04",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/forest_ground_04"
+ },
+ "tex:forest_leaves_02": {
+  "cache": ".toolchain/ph/tex/forest_leaves_02",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "forest_leaves_02",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/forest_leaves_02"
+ },
+ "tex:grass_path_2": {
+  "cache": ".toolchain/ph/tex/grass_path_2",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "grass_path_2",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/grass_path_2"
+ },
+ "tex:gravel": {
+  "cache": ".toolchain/ph/tex/gravel",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "gravel",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/gravel"
+ },
+ "tex:gravel_road": {
+  "cache": ".toolchain/ph/tex/gravel_road",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "gravel_road",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/gravel_road"
+ },
+ "tex:green_metal_rust": {
+  "cache": ".toolchain/ph/tex/green_metal_rust",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "green_metal_rust",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/green_metal_rust"
+ },
+ "tex:leafy_grass": {
+  "cache": ".toolchain/ph/tex/leafy_grass",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "leafy_grass",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/leafy_grass"
+ },
+ "tex:metal_plate": {
+  "cache": ".toolchain/ph/tex/metal_plate",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "metal_plate",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/metal_plate"
+ },
+ "tex:rock_face_03": {
+  "cache": ".toolchain/ph/tex/rock_face_03",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "rock_face_03",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/rock_face_03"
+ },
+ "tex:rock_wall_08": {
+  "cache": ".toolchain/ph/tex/rock_wall_08",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "rock_wall_08",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/rock_wall_08"
+ },
+ "tex:rusty_painted_metal": {
+  "cache": ".toolchain/ph/tex/rusty_painted_metal",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "rusty_painted_metal",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/rusty_painted_metal"
+ },
+ "tex:weathered_plank_siding": {
+  "cache": ".toolchain/ph/tex/weathered_plank_siding",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "weathered_plank_siding",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/weathered_plank_siding"
+ },
+ "tex:wood_planks_dirt": {
+  "cache": ".toolchain/ph/tex/wood_planks_dirt",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "wood_planks_dirt",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/wood_planks_dirt"
+ }
+}
