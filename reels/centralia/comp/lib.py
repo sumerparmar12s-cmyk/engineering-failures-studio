@@ -95,6 +95,23 @@ def gltf(name, loc, rot=0, s=1.0):
     root.location = loc; root.rotation_euler[2] = math.radians(rot); root.scale = (s, s, s); return root
 
 
+_INST = {}
+
+
+def gltf_inst(name, loc, rot=0, s=1.0):
+    """Like gltf(), but the model is loaded ONCE into a hidden collection and every call places an instance of it.
+    Use for repeated heavy models (trees, rocks, props): memory stays flat however many copies you place."""
+    sc = bpy.context.scene
+    if name not in _INST:
+        root = gltf(name, (0, 0, 0)); col = bpy.data.collections.new('inst_' + name); sc.collection.children.link(col)
+        for ob in [root] + list(root.children_recursive):
+            for c in list(ob.users_collection): c.objects.unlink(ob)
+            col.objects.link(ob)
+        bpy.context.view_layer.layer_collection.children[col.name].exclude = True; _INST[name] = col
+    e = bpy.data.objects.new(name + '_i', None); e.instance_type = 'COLLECTION'; e.instance_collection = _INST[name]
+    sc.collection.objects.link(e); e.location = loc; e.rotation_euler[2] = math.radians(rot); e.scale = (s, s, s); return e
+
+
 def _frame_driver(sock, expr):
     fc = sock.driver_add('default_value'); fc.driver.type = 'SCRIPTED'; fc.driver.expression = expr
     return fc

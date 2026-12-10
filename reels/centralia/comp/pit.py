@@ -27,8 +27,8 @@ for o in bpy.data.objects:
         s = o.modifiers.new('s', 'SUBSURF'); s.subdivision_type = 'SIMPLE'; s.levels = s.render_levels = 5; o.modifiers.move(1, 0)
 # rim ground + scrub
 lib.box('rim', -30, 30, 6, 40, -0.3, 0.0, lib.pbr('rimg', 'leafy_grass', 0.4, tint=(0.55, 0.6, 0.45)))
-for k in range(6): lib.gltf('shrub_01', (random.uniform(-7, 7), random.uniform(6.5, 9), 0), random.uniform(0, 360), random.uniform(0.8, 1.3))
-for x in (-9, 3, 10): lib.gltf('tree_small_02', (x, random.uniform(10, 14), 0), random.uniform(0, 360), 1.3)
+for k in range(6): lib.gltf_inst('shrub_01', (random.uniform(-7, 7), random.uniform(6.5, 9), 0), random.uniform(0, 360), random.uniform(0.8, 1.3))
+for x in (-9, 3, 10): lib.gltf_inst('tree_small_02', (x, random.uniform(10, 14), 0), random.uniform(0, 360), 1.3)
 # trash heap: a low charred mound against the back wall, piled with boxes, bags, crates, tyres, paper
 TR = Vector((0.0, 1.7, -4.0)); HX, HY, HZ = 2.0, 1.0, 0.55
 def hz(x, y):      # mound surface height at (x, y)

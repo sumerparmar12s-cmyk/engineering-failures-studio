@@ -43,15 +43,14 @@ if not AFTER and SHOT != 'pull':      # (in 'pull' the boy passes through this p
 # ---------- grass blades (Poly Haven clump, instanced) ----------
 def grass_col(name):
     bpy.ops.import_scene.gltf(filepath=f'{lib.PH}/models/{name}/{name}.gltf'); objs = list(bpy.context.selected_objects)
-    # the model file lays its clumps out in a row along X: give every clump its own collection, centred on its origin,
-    # so each scattered instance is ONE clump at the scattered point (a row would spill clumps over the hole)
-    col = bpy.data.collections.new(name); sc.collection.children.link(col); cols = []
+    # NOTE: the model file lays its clumps out in a ROW along X (offsets up to +-2.4 m before scaling). scatter() checks
+    # every clump of the row against the hole, so no clump lands over it.
+    col = bpy.data.collections.new(name); sc.collection.children.link(col); offs = []
     for o in objs:
         mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
         for c in list(o.users_collection): c.objects.unlink(o)
-        if o.type != 'MESH': continue
-        o.location = (0, 0, 0)
-        sub = bpy.data.collections.new(o.name); col.children.link(sub); sub.objects.link(o); cols.append(sub)
+        col.objects.link(o)
+        if o.type == 'MESH': offs.append(o.matrix_world.translation.x)
         for sl in getattr(o, 'material_slots', []):
             m = sl.material
             if m and m.use_nodes and not m.get('fx'):
@@ -66,23 +65,28 @@ def grass_col(name):
                     hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Hue'].default_value = 0.47; hs.inputs['Saturation'].default_value = 0.7; hs.inputs['Value'].default_value = 0.85
                     l = b.inputs['Base Color'].links
                     if l: nt.links.new(l[0].from_socket, hs.inputs['Color']); nt.links.new(hs.outputs[0], b.inputs['Base Color'])
+    col['offs'] = offs
     bpy.context.view_layer.layer_collection.children[name].exclude = True
-    return cols
+    return col
 
 
 G1 = grass_col('grass_medium_01'); G2 = grass_col('grass_medium_02')
-CLUMPS = 8      # instances per old 'row' instance: keeps the lawn as dense as before
 PIECE_GRASS = []
 
 
-def scatter(n, x0, x1, y0, y1, smin, smax, hole_skip=True, parent=None, zs=(0.75, 1.0), cols=None, keep=None):
-    cols = cols or G1 + G2
-    for k in range(n * CLUMPS):
-        x = random.uniform(x0, x1); y = random.uniform(y0, y1)
+def scatter(n, x0, x1, y0, y1, smin, smax, hole_skip=True, parent=None, zs=(0.75, 1.0), cols=(G1, G2), keep=None):
+    rr = R + {'hang': 0.35}.get(SHOT, 0.06)
+    for k in range(n):
+        x = random.uniform(x0, x1); y = random.uniform(y0, y1); col = random.choice(cols); s = random.uniform(smin, smax)
         if keep and not keep(x, y): continue
-        if hole_skip and x * x + y * y < (R + {'hang': 0.35}.get(SHOT, 0.05)) ** 2: continue
-        inst = bpy.data.objects.new('gi', None); inst.instance_type = 'COLLECTION'; inst.instance_collection = random.choice(cols); sc.collection.objects.link(inst)
-        inst.location = (x, y, 0); inst.rotation_euler[2] = random.uniform(0, 6.28); s = random.uniform(smin, smax); inst.scale = (s, s, s * random.uniform(*zs))
+        for tries in range(10):      # turn the row until none of its clumps is over the hole
+            rot = random.uniform(0, 6.28); ca, sa = math.cos(rot), math.sin(rot)
+            pts = [(x + ca * o * s, y + sa * o * s) for o in col['offs']]
+            if not hole_skip or all(px * px + py * py > rr * rr for px, py in pts): break
+        else:
+            continue
+        inst = bpy.data.objects.new('gi', None); inst.instance_type = 'COLLECTION'; inst.instance_collection = col; sc.collection.objects.link(inst)
+        inst.location = (x, y, 0); inst.rotation_euler[2] = rot; inst.scale = (s, s, s * random.uniform(*zs))
         if parent: inst.parent = parent; inst.matrix_parent_inverse = parent.matrix_world.inverted()
 
 
@@ -95,7 +99,7 @@ if AFTER:      # overgrown lot; clear patches at the smoking vents and the old f
     scatter(2200, -10, 10, 9.5, 20, 0.7, 1.3, False, keep=clear)
 else:
     scatter(4200, -2.8, 2.8, -2.4, 3.5, 0.16, 0.24, zs=(0.6, 0.9))      # mown lawn near the camera
-    scatter(2600, -9, 9, 3.5, 13, 0.22, 0.32, zs=(0.6, 0.9))
+    scatter(4500, -9, 9, 3.5, 13, 0.22, 0.32, zs=(0.6, 0.9))
 
 # ---------- background: house, fence, trees ----------
 SID = lib.pbr('siding', 'weathered_plank_siding', 0.5, paint=(0.82, 0.8, 0.74))
@@ -122,11 +126,11 @@ else:
     hr = bpy.data.objects.new('hr', cu); sc.collection.objects.link(hr); cu.materials.append(RAIL)
     for k in range(9): lib.box('fnd', -4.5 + k * 1.0, -3.6 + k * 1.0, 5.0, 5.3, 0.0, random.uniform(0.1, 0.25), STONE, 0.02)
 for x, y, s in ((-7.5, 11, 1.4), (6.0, 10.0, 1.2), (12.5, 13, 1.5), (-12, 15, 1.6)):
-    lib.gltf('tree_small_02' if not AFTER else 'tree_small_02', (x, y, 0), random.uniform(0, 360), s)
+    lib.gltf_inst('tree_small_02' if not AFTER else 'tree_small_02', (x, y, 0), random.uniform(0, 360), s)
 if AFTER:
     lib.gltf('dead_tree_trunk', (3.2, 8.5, 0), 40, 1.0)
-    for k in range(9): lib.gltf('tree_small_02', (-14 + k * 3.5 + random.uniform(-1, 1), random.uniform(19, 26), 0), random.uniform(0, 360), random.uniform(1.4, 2.0))
-    for k in range(10): lib.gltf('shrub_01', (random.uniform(-6, 6), random.uniform(3, 10), 0), random.uniform(0, 360), random.uniform(0.7, 1.3))
+    for k in range(9): lib.gltf_inst('tree_small_02', (-14 + k * 3.5 + random.uniform(-1, 1), random.uniform(19, 26), 0), random.uniform(0, 360), random.uniform(1.4, 2.0))
+    for k in range(10): lib.gltf_inst('shrub_01', (random.uniform(-6, 6), random.uniform(3, 10), 0), random.uniform(0, 360), random.uniform(0.7, 1.3))
 
 sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.2 if not AFTER else 1.3; sun.angle = math.radians(2); sun.color = (1.0, 0.94, 0.86)
 so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(55), 0, math.radians(-140))
@@ -206,7 +210,7 @@ if not AFTER:
     SMOKE.append(lib.volume('plume', (0.15, 0.2, 1.6), (2.4, 2.4, 3.4), 'smoke', dens=0.35, speed=1.0, scale=1.4, seed=7, smoke_col=(0.55, 0.53, 0.5)))
 else:
     for i, (x, y) in enumerate(VENTS):
-        SMOKE.append(lib.volume(f'vent{i}', (x, y, 1.6), (2.6, 2.6, 3.4), 'smoke', dens=1.1, speed=0.5, scale=1.8, seed=11 + i, smoke_col=(0.66, 0.64, 0.62), stretch=2.0, edge=0.42))
+        SMOKE.append(lib.volume(f'vent{i}', (x, y, 1.6), (2.6, 2.6, 3.4), 'smoke', dens=0.8, speed=0.5, scale=1.8, seed=11 + i, smoke_col=(0.66, 0.64, 0.62), stretch=2.0, edge=0.42))
     # cracked, scorched ground at the vents
     BURN = lib.pbr('burn', 'burned_ground_01', 0.7, tint=(0.42, 0.4, 0.37))
     for (x, y) in VENTS:
