@@ -38,21 +38,62 @@ def pill(img, cx, cy, txt, a=1.0, sc=1.0, size=64):
     cx = clamp(cx, im.width / 2 + 20, W - im.width / 2 - 20)
     img.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
 
-def caption(img, t):
-    for g in GROUPS:
-        if g[0]['s'] - 0.04 <= t < g[-1]['e'] + 0.12:
-            txt = ' '.join(x['w'] for x in g).strip(',').replace('...', '…').upper()
-            txt = re.sub(r'[.,…]+$', '', txt)
-            pill(img, W / 2, cap_y(t), txt, sc=0.92 + 0.08 * eout((t - g[0]['s'] + 0.04) / 0.1), size=62)
-            return
 
-# physics labels (beat-synced) : (text, t0, t1, x, y)
-LABELS = [('LEVER', S['lever'] + 0.3, S['muscle'], 540, 1160),
-          ('SMALL PUSH', S['muscle'] + 0.1, S['pull'], 540, 1160),
-          ('HUGE PULL', S['pull'] + 0.1, S['sudden'], 540, 1160),
-          ('SPANISH WINDLASS', S['windlass'] + 0.9, S['oldschool'] + 2.0, 540, 330)]
+# ---- no text over the farmer: his projected box per frame (work/bbox.json from comp/bbox.py), padded for flesh/clothes
+BB = json.load(open(f'{R}/work/bbox.json'))
+def mike_boxes(t0, t1):
+    out = []
+    for f in range(max(0, int(t0 * FPS) - 2), min(len(BB), int(t1 * FPS) + 3)):
+        b = BB[f]
+        if not b or b[2] < 0 or b[0] > 1080 or b[3] < 0 or b[1] > 1920: continue
+        b = [max(-50, b[0]), max(-50, b[1]), min(1130, b[2]), min(1970, b[3])]
+        h = max(40, b[3] - b[1]); px, py = max(22, 0.10 * h), max(20, 0.04 * h)
+        out.append((b[0] - px, b[1] - py * 1.5, b[2] + px, b[3] + py))
+    return out
+def pill_wh(txt, size): return ImageDraw.Draw(Image.new('L', (1, 1))).textlength(txt, font=F('Black', size)) + 60, size * 1.5
+def hits(r, boxes): return sum(max(0, min(r[2], b[2]) - max(r[0], b[0])) * max(0, min(r[3], b[3]) - max(r[1], b[1])) for b in boxes)
+def place(txt, size, t0, t1, pref_y, lo=890, hi=1420, extra=()):
+    w, h = pill_wh(txt, size); boxes = mike_boxes(t0, t1) + list(extra); best = None
+    ys = sorted(range(int(lo + h / 2), int(hi - h / 2) + 1, 10), key=lambda y: abs(y - pref_y))
+    ys2 = sorted(range(int(200 + h / 2), int(1640 - h / 2) + 1, 10), key=lambda y: abs(y - pref_y))      # fallback: wider band
+    for xs, yy in (((540,), ys), ((w / 2 + 22, 1080 - w / 2 - 22), ys), ((540, w / 2 + 30, 1080 - w / 2 - 30), ys2)):
+        for y in yy:
+            for x in xs:
+                r = (x - w / 2 - 8, y - h / 2 - 8, x + w / 2 + 8, y + h / 2 + 8); o = hits(r, boxes)
+                if o == 0: return x, y, r
+                if best is None or o < best[0]: best = (o, x, y, r)
+    return best[1], best[2], best[3]
+
+def cap_text(g): return re.sub(r'[.,…]+$', '', ' '.join(x['w'] for x in g).strip(',').replace('...', '…').upper())
+
+# physics labels (beat-synced) : (text, t0, t1, preferred y, lo, hi)
+LABELS = [('LEVER', S['lever'] + 0.3, S['muscle'], 1160, 890, 1420),
+          ('SMALL PUSH', S['muscle'] + 0.1, S['pull'], 1160, 890, 1420),
+          ('HUGE PULL', S['pull'] + 0.1, S['sudden'], 1160, 890, 1420)]
+LAB_POS = [place(txt, 72, a, b, py, lo, hi) for txt, a, b, py, lo, hi in LABELS]
+CUTS = [a for n, a, b in TL['shots']][1:]
+CAP_POS = []          # per group: list of (t0, t1, x, y) pieces, re-placed at every camera cut
+for g in GROUPS:
+    t0, t1 = g[0]['s'] - 0.04, g[-1]['e'] + 0.12
+    edges = [t0] + [c for c in CUTS if t0 < c < t1] + [t1]; pieces = []
+    for a_, b_ in zip(edges, edges[1:]):
+        extra = [r for (txt, a, b, *_), (_, _, r) in zip(LABELS, LAB_POS) if a < b_ and b > a_]
+        sz = 62
+        for sz in (62, 52, 44):
+            x, y, r = place(cap_text(g), sz, a_, b_, 1330, extra=extra)
+            if hits(r, mike_boxes(a_, b_) + extra) == 0: break
+        pieces.append((a_, b_, x, y, sz))
+    CAP_POS.append(pieces)
+
+def caption(img, t):
+    for g, pieces in zip(GROUPS, CAP_POS):
+        for a_, b_, x, y, sz in pieces:
+            if a_ <= t < b_:
+                pill(img, x, y, cap_text(g), sc=0.92 + 0.08 * eout((t - g[0]['s'] + 0.04) / 0.1), size=sz)
+                return
+
 def labels(img, t):
-    for txt, a, b, x, y in LABELS:
+    for (txt, a, b, *_), (x, y, _) in zip(LABELS, LAB_POS):
         if a <= t < b: pill(img, x, y, txt, a=clamp((b - t) / 0.2), sc=back((t - a) / 0.3), size=72)
 
 def overlay(fr, t):

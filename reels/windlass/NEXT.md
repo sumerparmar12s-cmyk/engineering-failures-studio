@@ -18,3 +18,9 @@ Wikimedia blocks this container (429), use archive.org for sounds.
 - FALLBACK RUNNING: local CPU render 50% (540x960), 16 samples, ~16 s/frame -> work/loc/f_####.png (~8 h).
   Resume after a crash: delete 0-byte PNGs in work/loc, rerun the same command (use_overwrite=False).
   Then: ffmpeg upscale to 1080x1920 (lanczos + light unsharp) -> work/raw.mp4 -> comp/edit.py.
+
+## Status 2026-12-10: DELIVERED out/Windlass.mp4 (72.9 s, 38 MB)
+- User feedback applied: engine much quieter (hook VO ~14 dB over the bed, ducking 0.72), captions auto-placed off the farmer
+  using work/bbox.json (comp/bbox.py on the baked blend), re-placed at every camera cut, smaller size only when needed.
+- Post-jam grip lowered to chest height (windlass2.blend, frames 650-740 re-rendered into work/loc).
+- Re-edit only: `python3 comp/sound.py && python3 comp/edit.py work/raw.mp4 out/Windlass.mp4`.
