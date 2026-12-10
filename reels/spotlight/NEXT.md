@@ -41,3 +41,6 @@ join parts -> sound.py -> edit.py -> out/Spotlight.mp4 -> send to the user.
 - Full render running: `blender -b work/spotlight.blend --python comp/local_render.py -- work/loc 50 16` (resumable: just re-run the same command, done frames are skipped).
 - Then: ffmpeg upscale work/loc/f_%04d.png -> work/raw.mp4 (1080x1920 lanczos + light unsharp, 30 fps), sound.py (two-pass loudnorm -14 LUFS), `python3 comp/edit.py work/raw.mp4 out/Spotlight.mp4`.
 - IMPORTANT: the container shuts down a few minutes after no background task runs, killing blender. Always keep a background wait loop (run_in_background, 2h timeout, re-arm on timeout) while rendering. Delete the 0-byte placeholder png before restarting.
+
+## Dec 10 15:30 UTC
+Rebuild + patch_cup done, check/depth PASS (only small cushion dips). Full render restarted from frame 1 into work/loc (resumable: rerun local_render.py, delete 0-byte png first). ETA ~03:00 UTC Dec 11. Then upscale -> edit.py -> deliver.
