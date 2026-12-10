@@ -596,7 +596,8 @@ for f in BAKE:
         push = 0.0
         for b_ in (S['post'] + 0.45, S['post'] + 1.25, S['post'] + 2.05):
             push += math.exp(-((t - b_ - 0.05) / 0.12) ** 2)
-        arms = {'R': (top + Vector((0.1, 0.05, 0.03)), Vector((0.9, 7.6, 0.6))), 'L': (top + Vector((0.1, -0.05, 0.03)), Vector((0.9, 6.4, 0.6)))}
+        zg = min(top.z - 0.07, 1.12)           # grip the post at chest height (hands never above the head)
+        arms = {'R': (Vector((POST.x + POST_R + 0.03, POST.y + 0.06, zg)), Vector((0.9, 7.6, 0.6))), 'L': (Vector((POST.x + POST_R + 0.03, POST.y - 0.06, zg - 0.16)), Vector((0.9, 6.4, 0.6)))}
         stand(Vector((0.52, 7.0, 0)), -math.pi / 2, t, look=(-1, 0, -0.6), arms=arms, lean=22 + 8 * push, crouch=0.05 + 0.06 * push)
     elif t < S['walk']:
         sl = bar_slide.location.x
