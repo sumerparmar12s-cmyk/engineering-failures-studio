@@ -105,3 +105,5 @@ reels/lock/3d/out/
 reels/*/ref.mp4
 reels/*/sheet*.png
 reels/*/caps.png
+*.blend1
+reels/*/vo/vo_raw.wav

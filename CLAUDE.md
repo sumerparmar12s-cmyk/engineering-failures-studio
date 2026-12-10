@@ -30,3 +30,11 @@ Use the **realistic-3d-reel** skill in `.claude/skills/`. First run `bash tools3
 (never copy the reference's story or trick), show one key 3D still, then animate, add real sounds, render and deliver.
 Reply in short, simple US English (no Hindi). Commit and push after every milestone; keep `reels/<name>/NEXT.md` current.
 To continue an unfinished reel in a new chat, the person says: "Continue reels/<name>" -> read its NEXT.md and carry on.
+
+## PERMANENT STUDIO STANDARD (all 3D videos and reels)
+Before planning or building ANY 3D documentary video or reel, read and follow, without asking the person to repeat them:
+`3D_DOCUMENTARY_STUDIO/DOCUMENTATION/MASTER_3D_DOCUMENTARY_PRODUCTION_STANDARD.md` and the five MASTER guides next to it
+(character animation, object physics, camera and lighting, sound design, quality control), plus `MASTER_PRODUCTION_GUIDE.md`
+(where the reusable assets, materials, templates, presets and scripts are). Re-use the studio library first; save new reusable,
+tested assets back into `3D_DOCUMENTARY_STUDIO/` and update the guide's status table. Write `reels/<name>/production_plan.md`
+(design sheet, animation timeline, camera, lighting, SFX/music cue sheet) and `reels/<name>/qc.md` (per-shot reports).

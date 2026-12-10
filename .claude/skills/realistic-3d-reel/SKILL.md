@@ -5,6 +5,9 @@ description: Make a 25-40 s photoreal 3D animated reel (Blender, real humans + m
 
 # Realistic 3D reel from a reference video
 
+FIRST read `3D_DOCUMENTARY_STUDIO/DOCUMENTATION/MASTER_3D_DOCUMENTARY_PRODUCTION_STANDARD.md` (+ the MASTER guides) and re-use the studio library
+(`3D_DOCUMENTARY_STUDIO/PYTHON_SCRIPTS/docstudio`, materials, templates). It overrides older rules here where they differ (e.g. music is now used).
+
 The user (Hindi speaker, beginner) posts 1-2 reels a day on Facebook/YouTube for a US/UK/CA/NZ audience.
 They send a reference video (human-made 3D animation, e.g. a farmer pulling a tractor out of mud) and want
 "same feel, same detail, fully realistic" but a DIFFERENT story. Reply to them in short, simple US English (no Hindi).
