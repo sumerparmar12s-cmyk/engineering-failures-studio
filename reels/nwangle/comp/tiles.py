@@ -1,4 +1,4 @@
-"""USGS National Map imagery (public domain) mosaic: tiles.py z lon0 lat0 lon1 lat1 out.jpg"""
+"""Sentinel-2 cloudless 2016 by EOX (CC-BY 4.0) mosaic: tiles.py z lon0 lat0 lon1 lat1 out.jpg"""
 import math, sys, os, subprocess
 from PIL import Image
 z = int(sys.argv[1]); lon0, lat0, lon1, lat1 = map(float, sys.argv[2:6]); out = sys.argv[6]
@@ -14,8 +14,8 @@ jobs = []
 for i, x in enumerate(X):
     for j, y in enumerate(Y):
         f = f'{C}/{z}_{x}_{y}.jpg'
-        if not os.path.exists(f): jobs.append(subprocess.Popen(['curl', '-sfL', '-o', f, f'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}']))
-        if len(jobs) > 12: [p.wait() for p in jobs]; jobs = []
+        if not os.path.exists(f): jobs.append(subprocess.Popen(['curl', '-sfL', '-o', f, f'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg']))
+        if len(jobs) > 8: [p.wait() for p in jobs]; jobs = []
 [p.wait() for p in jobs]
 for i, x in enumerate(X):
     for j, y in enumerate(Y):

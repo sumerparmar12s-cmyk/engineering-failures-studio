@@ -13,7 +13,7 @@ FPS = 24; V = 15.0 / FPS
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = FPS
 sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
-sc.cycles.max_bounces = 5; sc.cycles.transparent_max_bounces = 16; sc.cycles.adaptive_threshold = 0.03
+sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 8; sc.cycles.adaptive_threshold = 0.03
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; sc.render.resolution_percentage = PCT
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
@@ -299,7 +299,7 @@ def shake(f, a): return Vector((a * math.sin(f * 0.83) * math.sin(f * 0.31 + 1),
 
 C = None
 if SHOT == 'h1':                      # wheel close-up: camera rig on the truck's front-right, low, the verge and pines whipping past
-    NF = 28; C = cam(18, 2.8)
+    NF = 48; C = cam(18, 2.8)
     for f in range(1, NF + 1):
         s = 120 + V * (f - 1); mid, fwd = key_truck(f, s, s); u = (f - 1) / (NF - 1)
         M = Matrix.Translation(mid) @ Matrix.Rotation(math.atan2(fwd.y, fwd.x) - math.pi / 2, 4, 'Z')
