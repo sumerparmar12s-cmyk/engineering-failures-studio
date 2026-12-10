@@ -173,6 +173,7 @@ Used already (do NOT reuse these styles next):
 - Document reveal: a real 1859 newspaper letter read aloud ("A San Francisco newspaper prints a letter. The writer declares himself... Emperor of these United States."), twist "San Francisco... played along." (Emperor Norton)
 - Inventory hook: huge problem + tiny tools ("This farmer's three-ton tractor was stuck in the mud... and all he had was a rope and a stick.") (Windlass 3D reel)
 - "What if" personal road-trip question ("What if... to get home, in your own state, you first had to drive into another one?") (Kentucky Bend)
+- Step-by-step "directions" hook ("Want to visit this town in Minnesota? Easy. First... leave the United States.") (Northwest Angle)
 Fresh styles to rotate: wrong-answer quiz ("Most Americans think X. Wrong."), countdown/number ("3 mistakes that..."),
 character speaks first (a country says a funny line before narration), myth-bust ("Your history book lied about..."),
 "What if" alternate history, object POV ("This cannonball..."), visual mystery (show a strange map, ask what happened), price/stat shock.
