@@ -87,6 +87,7 @@ def cut(o, cutter, solver='EXACT'):
 
 def gltf(name, loc, rot=0, s=1.0):
     sc = bpy.context.scene
+    for o in bpy.context.selected_objects: o.select_set(False)      # only the imported objects get parented to the root
     bpy.ops.import_scene.gltf(filepath=f'{PH}/models/{name}/{name}.gltf'); objs = bpy.context.selected_objects
     root = bpy.data.objects.new(name + '_root', None); sc.collection.objects.link(root)
     for ob in objs:
@@ -94,12 +95,29 @@ def gltf(name, loc, rot=0, s=1.0):
     root.location = loc; root.rotation_euler[2] = math.radians(rot); root.scale = (s, s, s); return root
 
 
+_INST = {}
+
+
+def gltf_inst(name, loc, rot=0, s=1.0):
+    """Like gltf(), but the model is loaded ONCE into a hidden collection and every call places an instance of it.
+    Use for repeated heavy models (trees, rocks, props): memory stays flat however many copies you place."""
+    sc = bpy.context.scene
+    if name not in _INST:
+        root = gltf(name, (0, 0, 0)); col = bpy.data.collections.new('inst_' + name); sc.collection.children.link(col)
+        for ob in [root] + list(root.children_recursive):
+            for c in list(ob.users_collection): c.objects.unlink(ob)
+            col.objects.link(ob)
+        bpy.context.view_layer.layer_collection.children[col.name].exclude = True; _INST[name] = col
+    e = bpy.data.objects.new(name + '_i', None); e.instance_type = 'COLLECTION'; e.instance_collection = _INST[name]
+    sc.collection.objects.link(e); e.location = loc; e.rotation_euler[2] = math.radians(rot); e.scale = (s, s, s); return e
+
+
 def _frame_driver(sock, expr):
     fc = sock.driver_add('default_value'); fc.driver.type = 'SCRIPTED'; fc.driver.expression = expr
     return fc
 
 
-def volume(name, loc, size, kind='fire', dens=1.0, speed=1.0, scale=1.6, temp=1450, glow=6.0, seed=0.0, top_fade=True, smoke_col=(0.18, 0.17, 0.16)):
+def volume(name, loc, size, kind='fire', dens=1.0, speed=1.0, scale=1.6, temp=1450, glow=6.0, seed=0.0, top_fade=True, smoke_col=(0.18, 0.17, 0.16), smoke=1.0, stretch=1.0, flame_h=0.7, edge=None):
     """Procedural animated volume in a cube. kind: fire (flames + smoke on top) or smoke.
     The noise scrolls upward with the frame number (drivers), so no simulation bake is needed."""
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.object; o.name = name; o.scale = size
@@ -115,7 +133,11 @@ def volume(name, loc, size, kind='fire', dens=1.0, speed=1.0, scale=1.6, temp=14
     nz = t.nodes.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'; nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 6
     nz.inputs['Roughness'].default_value = 0.6; nz.inputs['Distortion'].default_value = 0.6
     _frame_driver(nz.inputs['W'], f'frame*0.35*{speed}/{FPS}+{seed}')
-    t.links.new(add.outputs[0], nz.inputs['Vector'])
+    if stretch != 1.0:      # stretch the noise vertically -> tall flame tongues / wisps
+        st = t.nodes.new('ShaderNodeVectorMath'); st.operation = 'MULTIPLY'; st.inputs[1].default_value = (1.0, 1.0, 1.0 / stretch)
+        t.links.new(add.outputs[0], st.inputs[0]); t.links.new(st.outputs[0], nz.inputs['Vector'])
+    else:
+        t.links.new(add.outputs[0], nz.inputs['Vector'])
     # height falloff: 1 at bottom -> 0 at top; edge falloff on x/y
     def mr(src, a, b, c, d, clamp=True):
         n = t.nodes.new('ShaderNodeMapRange'); n.clamp = clamp; t.links.new(src, n.inputs[0])
@@ -127,17 +149,19 @@ def volume(name, loc, size, kind='fire', dens=1.0, speed=1.0, scale=1.6, temp=14
             else: t.links.new(v, n.inputs[i])
         return n.outputs[0]
     hz = sep.outputs[2]
-    ex = mul(mr(sep.outputs[0], 0.0, 0.12, 0, 1), mr(sep.outputs[0], 0.88, 1.0, 1, 0))
-    ey = mul(mr(sep.outputs[1], 0.0, 0.12, 0, 1), mr(sep.outputs[1], 0.88, 1.0, 1, 0))
+    eb = edge if edge else (0.12 if flame_h == 0.7 else 0.32)      # soft-edge band (wider for open flames / wisps: no box sides)
+    ex = mul(mr(sep.outputs[0], 0.0, eb, 0, 1), mr(sep.outputs[0], 1 - eb, 1.0, 1, 0))
+    ey = mul(mr(sep.outputs[1], 0.0, eb, 0, 1), mr(sep.outputs[1], 1 - eb, 1.0, 1, 0))
     edge = mul(ex, ey)
     if kind == 'fire':
         # flames: noise above a threshold that rises with height
-        thr = mr(hz, 0.0, 0.7, 0.5, 0.8)
+        thr = mr(hz, 0.0, flame_h, 0.5 if flame_h == 0.7 else 0.42, 0.8)      # flame_h: share of the box height the flames reach
         sb = t.nodes.new('ShaderNodeMath'); sb.operation = 'SUBTRACT'; t.links.new(nz.outputs[0], sb.inputs[0]); t.links.new(thr, sb.inputs[1])
         flame = mul(mr(sb.outputs[0], 0.0, 0.12, 0, 1), edge)
         heat = mul(flame, mr(hz, 0.0, 0.8, 1.0, 0.3))
         smk = mul(mul(mr(nz.outputs[0], 0.4, 0.75, 0, 1), mr(hz, 0.35, 0.8, 0, 1)), edge)
         if top_fade: smk = mul(smk, mr(hz, 0.85, 1.0, 1, 0))
+        smk = mul(smk, smoke)      # smoke=0.1 for an open fire whose smoke is a separate column
         t.links.new(mul(add_(t, mul(flame, 0.6), smk), dens), pv.inputs['Density'])
         pv.inputs['Color'].default_value = (*smoke_col, 1)
         t.links.new(mul(heat, glow), pv.inputs['Blackbody Intensity'])
@@ -160,6 +184,7 @@ def flicker_light(name, loc, energy, temp=1500, radius=0.3, seed=0, strength=0.3
     L = bpy.data.lights.new(name, 'POINT'); L.energy = energy; L.shadow_soft_size = radius
     L.use_nodes = False; L.color = blackbody(temp)
     o = bpy.data.objects.new(name, L); bpy.context.scene.collection.objects.link(o); o.location = loc
+    o.visible_camera = False; o.visible_glossy = False      # the light itself must never show as a glowing ball
     L.keyframe_insert('energy', frame=1); fc = L.animation_data.action.fcurves[0]
     nm = fc.modifiers.new('NOISE'); nm.scale = scale; nm.strength = energy * strength; nm.phase = seed * 13.7; nm.blend_in = 0
     return o

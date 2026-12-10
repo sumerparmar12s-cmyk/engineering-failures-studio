@@ -6,7 +6,7 @@ import bpy, sys, os, math, random
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib
-A = lib.args(); SHOT = A[0]; OUT = A[1]; F0, F1 = int(A[2]), int(A[3]); PCT = int(A[4]) if len(A) > 4 else 50; SPP = int(A[5]) if len(A) > 5 else 16
+A = lib.args(); SHOT = A[0]; OUT = A[1]; FR = [int(x) for x in A[2].split(',')] if ',' in A[2] else list(range(int(A[2]), int(A[3]) + 1)); PCT = int(A[4]) if len(A) > 4 else 50; SPP = int(A[5]) if len(A) > 5 else 16
 sc = lib.setup(PCT, SPP); random.seed(3)
 sc.cycles.max_bounces = 4
 lib.world('kloofendal_48d_partly_cloudy_puresky_2k.hdr', 0.55, 140, cam_col=(0.012, 0.012, 0.014))
@@ -140,7 +140,7 @@ for i, x in enumerate((-12, -6.5, -1.0, 4.3, 9.6)):
 TREES = [lib.gltf('tree_small_02', (x, y, 0), random.uniform(0, 360), random.uniform(0.8, 1.1)) for x, y in ((-13, 1.2), (-7.8, 15), (2.6, 14.5), (7.6, 1.0), (12.8, 15.5), (-2.6, 1.0))]
 SMOKE = []
 for i, (vx, vy) in enumerate(VENTS):
-    SMOKE.append(lib.volume(f'vent{i}', (vx, vy, 4.5), (3.0, 3.0, 9.0), 'smoke', dens=0.9, speed=0.7, scale=0.9, seed=30 + i, smoke_col=(0.55, 0.55, 0.55)))
+    SMOKE.append(lib.volume(f'vent{i}', (vx, vy, 4.5), (3.0, 3.0, 9.0), 'smoke', dens=0.9, speed=0.7, scale=0.9, seed=30 + i, smoke_col=(0.55, 0.55, 0.55), edge=0.45))      # wide soft edge: no box-shaped columns
 # soft daylight on the town
 sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.2; sun.angle = math.radians(3); sun.color = (1.0, 0.93, 0.85)
 so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(-50), math.radians(10), math.radians(-25))
@@ -195,7 +195,7 @@ elif SHOT == 'wide':
 if OUT.endswith('.blend'):
     bpy.ops.wm.save_as_mainfile(filepath=OUT); sys.exit(0)
 os.makedirs(OUT, exist_ok=True)
-for f in range(F0, F1 + 1):
+for f in FR:
     p = f'{OUT}/f_{f:04d}.jpg'
     if os.path.exists(p): continue
     sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True)
