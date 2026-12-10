@@ -28,5 +28,5 @@ If the person asks for changes after watching, edit that part and re-render only
 ## 4. A reference video (mp4) + "ऐसा 3D वीडियो बनाओ" / "Make a 3D reel like this"
 Use the **realistic-3d-reel** skill in `.claude/skills/`. First run `bash tools3d/setup3d.sh`. Write an original story
 (never copy the reference's story or trick), show one key 3D still, then animate, add real sounds, render and deliver.
-Reply in short, simple Hindi. Commit and push after every milestone; keep `reels/<name>/NEXT.md` current.
+Reply in short, simple US English (no Hindi). Commit and push after every milestone; keep `reels/<name>/NEXT.md` current.
 To continue an unfinished reel in a new chat, the person says: "Continue reels/<name>" -> read its NEXT.md and carry on.

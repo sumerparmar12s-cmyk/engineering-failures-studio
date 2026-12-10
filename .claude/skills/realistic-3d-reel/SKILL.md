@@ -7,7 +7,7 @@ description: Make a 25-40 s photoreal 3D animated reel (Blender, real humans + m
 
 The user (Hindi speaker, beginner) posts 1-2 reels a day on Facebook/YouTube for a US/UK/CA/NZ audience.
 They send a reference video (human-made 3D animation, e.g. a farmer pulling a tractor out of mud) and want
-"same feel, same detail, fully realistic" but a DIFFERENT story. Reply to them in short, simple Hindi.
+"same feel, same detail, fully realistic" but a DIFFERENT story. Reply to them in short, simple US English (no Hindi).
 Read STYLE_LIBRARY.md (story engine, HOOK LOG, caption/pill rules, encode rules) before writing anything.
 
 Every container is fresh: commit + push after every milestone, and keep `reels/<name>/NEXT.md` up to date
@@ -36,23 +36,23 @@ Never copy: script lines, exact story, character design, logos, watermarks, musi
 - Write `reels/<name>/script.md`: shot table (seconds, action, camera, sounds) + narration + claim check.
 - Example: `reels/windlass/script.md` (Spanish windlass, tractor stuck in mud).
 - SCRIPT LOOP (user rule, do it exactly like this):
-  1. Send the user a DRAFT script in simple, natural HINDI (Devanagari), written like a person telling a story to a friend
+  1. Send the user a DRAFT script in simple, natural US English, written like a person telling a story to a friend
      (a named character, his problem, "but he didn't give up", a "why does this work?" beat, a warm closing line).
      Add a small shot table (seconds, what is on screen, sounds) under it. Do NOT start building yet.
-  2. The user edits it and sends their Hindi version back. THEIR version is the source of truth: keep their story, order and
+  2. The user edits it and sends their edited version back. THEIR version is the source of truth: keep their story, order and
      lines. Only point out real problems briefly (missing fact, physics wrong, slow first 2 s, too long) and suggest a fix.
-  3. Translate it into natural, spoken US English: how an American friend would tell it (contractions, everyday idioms like
+  3. Polish it into natural, spoken US English: how an American friend would tell it (contractions, everyday idioms like
      "hit the gas", "wasn't about to quit", "kinda crazy", "a whole lot of"), US spelling/units. Not a word-for-word
-     translation. Show the English to the user with a one-line Hindi note on any change, then build after their OK.
-  Narration + captions are English only; Hindi is only for talking to the user.
+     rewrite. Show the final text to the user with a one-line note on any change, then build after their OK.
+  Everything is US English: narration, captions and talking to the user.
 - Hook: match the reference's hook TYPE (e.g. instant visual problem in the first second + a surprising promise), but with new words.
 - Editing: add what helps retention: cuts on action, speed ramps on the key moment, a slow-motion beat, a freeze-frame with
   a yellow label/arrow explaining the physics, punch-in zooms, whoosh/impact SFX on cuts, captions (2-3 words).
 
 ## 3. Show ONE key still before animating
 USER RULE (Dec 9 2026, said in another chat): once the script is final, do NOT stop to wait for approval of stills or previews. Keep working through to the final video; send previews as you go but do not wait. Only stop if something is truly blocked and needs a decision only the user can make.
-Send it together with the Hindi script. Build the scene, render one 1080x1920 frame (Cycles 96 spp ~3-4 min on CPU), fix anything wrong (black grass cards,
-floating feet, clipping, wrong scale), send it with SendUserFile and the story in Hindi. Continue only after the user says OK
+Send it together with the script. Build the scene, render one 1080x1920 frame (Cycles 96 spp ~3-4 min on CPU), fix anything wrong (black grass cards,
+floating feet, clipping, wrong scale), send it with SendUserFile and the story. Continue only after the user says OK
 (or if they said "don't wait").
 
 ## 4. Build blocks (reuse, don't start from zero)
@@ -99,7 +99,7 @@ floating feet, clipping, wrong scale), send it with SendUserFile and the story i
 ## 8. Edit + deliver
 - Captions/pills per STYLE_LIBRARY (safe zone y 890-1420, yellow pill + black bold text, no overlap, no blur).
 - Encode: H.264 Main 4.1, 1080x1920, two-pass ~4 Mbps, AAC 160k, <= 40 MB (pattern in reels/lock/comp/edit.py).
-- Send `out/<Name>.mp4` with SendUserFile + a short Hindi summary + a ready English caption/description. Commit + push.
+- Send `out/<Name>.mp4` with SendUserFile + a short English summary + a ready English caption/description. Commit + push.
 
 ## Honest limits (tell the user when relevant)
 Finger grip and facial expressions are the weakest parts (~70% of a pro studio). Animals with fur and crowds are hard.

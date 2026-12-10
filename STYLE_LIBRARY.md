@@ -1,5 +1,7 @@
 # Style library: map-explainer reels (learned from reference videos)
 
+> **LANGUAGE RULE (user, 2026-12-10):** Everything in US English: replies to the user, voiceover, captions, labels. No Hindi anywhere.
+
 ## FORMAT B: 3D X-ray "how it works" short (user, Dec 9 2026) - when the user asks for this look
 Full notes: reels/_refs/xray_howitworks_notes.md. Photoreal Blender scene, see-through cutaway with glowing coloured
 internals, yellow motion arrows, camera always moving (new angle every 2-3 s), 2-3 word white captions, calm step-by-step
@@ -170,6 +172,7 @@ Used already (do NOT reuse these styles next):
 - Cold-open mini story, reveal after ("1861. A man checks into a fancy Chicago hotel. Every day, the front steps get... a little steeper.") (Raising Chicago)
 - Document reveal: a real 1859 newspaper letter read aloud ("A San Francisco newspaper prints a letter. The writer declares himself... Emperor of these United States."), twist "San Francisco... played along." (Emperor Norton)
 - Inventory hook: huge problem + tiny tools ("This farmer's three-ton tractor was stuck in the mud... and all he had was a rope and a stick.") (Windlass 3D reel)
+- "What if" personal road-trip question ("What if... to get home, in your own state, you first had to drive into another one?") (Kentucky Bend)
 Fresh styles to rotate: wrong-answer quiz ("Most Americans think X. Wrong."), countdown/number ("3 mistakes that..."),
 character speaks first (a country says a funny line before narration), myth-bust ("Your history book lied about..."),
 "What if" alternate history, object POV ("This cannonball..."), visual mystery (show a strange map, ask what happened), price/stat shock.
