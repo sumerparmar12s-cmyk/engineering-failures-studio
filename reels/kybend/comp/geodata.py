@@ -22,7 +22,7 @@ out['river'] = [r for f in hy['features'] if f['properties']['NAME'] == 'Mississ
 # route graph
 g = json.load(open(f'{R}/work/geo.json'))
 bend = [(LON0 + x / KX, LAT0 + y / KY) for x, y in g['route']]          # Kentucky Bend Rd + first part of TN-22 (local metres)
-want = ('State Rte 22', 'State Rte 78', 'State Hwy 78 N', 'State Hwy 94', 'State Hwy 94 W', 'State Rte 78 S')
+want = ('State Rte 22', 'State Rte 78', 'State Hwy 78 N', 'State Hwy 94', 'State Hwy 94 W', 'State Rte 78 S', 'Kentucky Bend Rd')
 lines = [bend]
 for fn in ('roads6b', 'roads6', 'roads8'):
     for f in json.load(open(f'{R}/dl/{fn}.geojson'))['features']:
@@ -34,7 +34,7 @@ for ln in lines:
     for a, b in zip(ln, ln[1:]):
         ka, kb = key(a), key(b); d = math.dist(W(*a), W(*b))
         adj.setdefault(ka, []).append((kb, d)); adj.setdefault(kb, []).append((ka, d))
-src = key(bend[0]); dst = min(adj, key=lambda k: math.dist(k, (-89.186, 36.571)))
+kb = [c for ln in lines[1:] for c in ln]; src = key(max([c for ln in lines for c in ln if abs(c[0] + 89.495) < 0.01], key=lambda c: c[1])); dst = min(adj, key=lambda k: math.dist(k, (-89.186, 36.571)))
 dist = {src: 0}; prev = {}; pq = [(0, src)]
 while pq:
     d, u = heapq.heappop(pq)
@@ -55,3 +55,19 @@ print('ky flags changes', [i for i in range(1, len(inky)) if inky[i] != inky[i -
 out['pts'] = {k: W(*v) for k, v in dict(newmadrid=(-89.5279, 36.5867), tiptonville=(-89.4776, 36.3784), hickman=(-89.1862, 36.5712),
                                          bendc=(-89.522, 36.539), frankfort=(-84.8733, 38.2009)).items()}
 json.dump(out, open(f'{R}/work/geo2.json', 'w')); print('states', len(out['states']), 'river polys', len(out['river']))
+# river centreline (approx.) = the Missouri state boundary, which follows the river's channel here
+mo = max(out['states']['MO'], key=len)
+lo, hi = W(-89.72, 36.30), W(-89.10, 36.66)
+ins = [lo[0] < x < hi[0] and lo[1] < y < hi[1] for x, y in mo]
+runs, cur = [], []
+for p, f in zip(mo + mo, ins + ins):
+    if f: cur.append(p)
+    elif cur: runs.append(cur); cur = []
+run = max(runs, key=len)
+hk = out['pts']['hickman']
+if math.dist(run[0], hk) > math.dist(run[-1], hk): run = run[::-1]          # upstream (Hickman side) first
+out['riverline'] = run
+cr = [i for i in range(1, len(run)) if (run[i - 1][1] - 0) * (run[i][1] - 0) < 0]
+out['crossings'] = [(run[i - 1][0] + (run[i][0] - run[i - 1][0]) * (0 - run[i - 1][1]) / (run[i][1] - run[i - 1][1]), 0.0) for i in cr]
+print('riverline pts', len(run), 'crossings of the line latitude', out['crossings'])
+json.dump(out, open(f'{R}/work/geo2.json', 'w'))
