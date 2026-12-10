@@ -261,13 +261,6 @@ if not AFTER:
 # ---------- root on the shaft wall ----------
 ROOTZ = -1.15
 if not AFTER:
-    ro = lib.gltf('single_root', (-0.05, R * 0.98, ROOTZ), 0, 1.0)
-    bpy.context.view_layer.update()
-    # aim the root so it sticks out of the far wall towards the hole centre, drooping a little
-    ro.rotation_euler = (math.radians(-90 + 12), 0, 0)
-    rm = [c for c in ro.children_recursive if c.type == 'MESH']
-    bpy.context.view_layer.update()
-    for c in rm: print('ROOTDIM', c.dimensions)
     GRIP = {'L': Vector((-0.12, R * 0.55, ROOTZ - 0.05)), 'R': Vector((0.12, R * 0.5, ROOTZ - 0.07))}
     # a thicker, plainly visible root bar under the hands (the scanned root is thin)
     RT = lib.pbr('rootbark', 'bark_brown_02', 2.0, tint=(0.55, 0.42, 0.32))
@@ -351,7 +344,7 @@ if SHOT == 'fall':
         v = m.inputs[1].default_value; m.inputs[1].default_value = 0.0; m.inputs[1].keyframe_insert('default_value', frame=26)
         m.inputs[1].default_value = v; m.inputs[1].keyframe_insert('default_value', frame=50)
     # camera: low at his feet, then rises and tilts to look down the hole
-    campath([(0, (0.95, -0.85, 0.24), (0.05, 0.15, 0.14), 30), (26, (0.85, -0.75, 0.26), (0.05, 0.05, 0.12), 30),
+    campath([(0, (0.95, -0.85, 0.36), (0.05, 0.15, 0.26), 35), (26, (0.85, -0.75, 0.36), (0.05, 0.05, 0.22), 35),
              (60, (0.55, -0.6, 0.95), (0.0, 0.02, -1.2), 24), (92, (0.4, -0.45, 1.15), (0.0, 0.0, -2.0), 22)])
     bump(None, 0.05, TDROP, 22)
     lib.shake(cam, 0.004, 10)

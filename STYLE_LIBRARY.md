@@ -220,3 +220,7 @@ Shock (real 3D event in 1 s) -> Mystery (open loop: "but that wasn't the real da
 shown on the map/3D) -> Escalation (each fact bigger than the last) -> Emotional ending that mirrors the first line.
 Use pattern interrupts ("You'd think X. No.") 2-3 times. Keep it ONE idea, aim 50-65 s.
 NEVER copy their look (clay-style characters), catchphrases, topics or scenes: our look stays photoreal + satellite maps.
+
+## STUDIO STANDARD (Dec 10 2026)
+The permanent production standard is `3D_DOCUMENTARY_STUDIO/DOCUMENTATION/MASTER_3D_DOCUMENTARY_PRODUCTION_STANDARD.md`.
+Change vs the older rule above: story-based MUSIC is now used (original or CC0/PD, 20-25 dB under the voice, ducked). Everything else here still applies.

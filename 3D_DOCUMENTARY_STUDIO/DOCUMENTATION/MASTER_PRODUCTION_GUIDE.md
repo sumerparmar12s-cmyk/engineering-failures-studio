@@ -29,6 +29,7 @@ Blender: `B=.toolchain/blender/blender-4.2.3-linux-x64/blender` · `$B -b --pyth
 | `RENDER_PRESETS/` | see `docstudio/render_presets.py` + §7 | ✅ |
 | `PROJECTS/CENTRALIA/` | pointer to the live project `reels/centralia/` | ✅ |
 | `BACKUPS/` | dated copies made before any library file is overwritten (git history is the second backup) | ✅ |
+| `DOCUMENTATION/MASTER_*.md` | permanent production standard + 5 guides (character animation, object physics, camera & lighting, sound, QC) | ✅ |
 | `DOCUMENTATION/proofs/` | test renders proving each .blend reopens and renders | ✅ |
 
 ## 2. Code library (`PYTHON_SCRIPTS/docstudio/`)
