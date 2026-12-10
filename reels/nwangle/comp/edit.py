@@ -320,6 +320,7 @@ def caption(scr, t, y=1385):
     if 14.45 <= t < 15.7: return                               # the big title says it already
     if 9.6 <= t < 12.1: y = 1560                               # 3D booth fills the middle: caption on the ground below it
     elif 12.1 <= t < 13.75: y = 1450                           # under the video-call card
+    elif 91.65 <= t < 93.0: y = 1470                           # zoom-out: keep clear of the route
     for a, b, txt in CAP:
         if a <= t < b:
             scr.pill(W / 2, y, txt, 1.0, back((t - a) / 0.12), 64, label=False); return
@@ -546,8 +547,8 @@ def frame(f):
             ov.borders(0.5, 3); lake_glow(ov, 0.4); hline(ov, 0, 0, -60000, (255, 60, 40), 0.5 + 0.5 * bl, 10)
             ov.circle(NW, 50000 + 12000 * bl, (255, 60, 40), 0.9, 8)
         img = render_map(cam, dr, lambda im: darken(sepia(im, 0.5), 0.2)); scr = Screen(img)
-        x, y = cam.S(*NW); scr.pill(x, y + 215, 'HOLE IN THE BORDER', 1.0, back((t - 67.26) / 0.15), 44, fill=(230, 40, 30), fg=(255, 255, 255))
-        scr.big(W / 2, 1235, '35 YEARS', 100, 1.0, back((t - 68.16) / 0.2), fill=(255, 90, 70), rot=-8, box=True) if t >= 68.1 else None
+        x, y = cam.S(*NW); scr.pill(x, y + 180, 'HOLE IN THE BORDER', 1.0, back((t - 67.26) / 0.15), 44, fill=(230, 40, 30), fg=(255, 255, 255))
+        scr.big(W / 2, 1200, '35 YEARS', 86, 1.0, back((t - 68.16) / 0.2), fill=(255, 90, 70), rot=-8, box=True) if t >= 68.1 else None
     elif t < 77.0:                                        # L16: 1818 patch - due south to the 49th parallel, then west
         if t < 75.0:
             u = (t - 69.8) / 5.2; cam = Cam((-6000, -22000), 110000 * (1 - 0.12 * eio(u)), 0.55)
@@ -601,7 +602,7 @@ def frame(f):
         scr = Screen(shot('h2', 1 + int((t - 90.4) * FPS), 30))
     elif t < 93.0:                                        # L19: back on the map, the way home
         u = eio((t - 91.65) / 1.35); cam = Cam(lerp2(INL, (-14000, -30000), u), math.exp(lerp(math.log(12000), math.log(100000), u)), 0.55)
-        def dr(ov): canada(ov, 0.2 * u); ov.borders(0.85, 4); angle(ov, 0.35 * u, 1.0); draw_route(ov, 1 - u, 1.0, 1.0)
+        def dr(ov): canada(ov, 0.2 * u); ov.borders(0.85, 4); angle(ov, 0.35 * u, u * u); draw_route(ov, 1 - u, 1.0, 1.0)
         img = render_map(cam, dr); sp = 0.5 * math.sin(math.pi * clamp((t - 91.65) / 1.35)) * abs(math.log(100000 / 12000)) / 32
         img = zoomblur(img.convert('RGB'), sp).convert('RGBA'); scr = Screen(img)
     else:                                                 # L20: home is in America, but the road starts in Canada
