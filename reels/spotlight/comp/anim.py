@@ -370,13 +370,21 @@ def tc_of(p0, v0, rest_z):
 LD = H['lead']; PL = LD['P']
 # floor guard: sample skin/clothes/shoe vertices per bone (rest pose, bone space) so each posed frame can be lifted out of the floor
 import numpy as np
+def _shown(o, names):
+    """vertex filter: True for vertices that survive the mesh's render MASK modifiers (helpers and skin under clothes are hidden)"""
+    mk = [(m.vertex_group, m.invert_vertex_group, m.threshold) for m in o.modifiers if m.type == 'MASK' and m.mode == 'VERTEX_GROUP' and m.show_render]
+    def ok(v):
+        for vg, inv, th in mk:
+            if any(names.get(g.group) == vg and g.weight > th for g in v.groups) == inv: return False
+        return True
+    return ok
 def _floor_samples(h, per=160):
     rig = h['rig']; rnd = random.Random(3); out = {}
     for o in h['meshes']:
         if any(x in o.name for x in ('eyelash', 'eyebrow', 'high-poly')): continue
-        Mo = o.matrix_world; names = {g.index: g.name for g in o.vertex_groups}
+        Mo = o.matrix_world; names = {g.index: g.name for g in o.vertex_groups}; shown = _shown(o, names)
         for v in o.data.vertices:
-            if not v.groups: continue
+            if not v.groups or not shown(v): continue
             gb = [g for g in v.groups if names.get(g.group) in rig.data.bones]
             if not gb: continue
             g = max(gb, key=lambda g: g.weight); bn = names[g.group]
@@ -395,8 +403,9 @@ def _skin_samples(h, prefixes):
     rig = h['rig']; V = []; Wb = {}
     for o in h['meshes']:
         if any(x in o.name for x in ('eyelash', 'eyebrow', 'high-poly', 'eye', 'teeth', 'tongue')): continue
-        Mo = o.matrix_world; names = {g.index: g.name for g in o.vertex_groups}
+        Mo = o.matrix_world; names = {g.index: g.name for g in o.vertex_groups}; shown = _shown(o, names)
         for v in o.data.vertices:
+            if not shown(v): continue
             gs = [(names[g.group], g.weight) for g in v.groups if names.get(g.group) in rig.data.bones and g.weight > 0]
             if not gs or any(bn == 'root' for bn, _ in gs) or not any(bn.startswith(prefixes) for bn, _ in gs): continue
             tot = sum(w for _, w in gs); i = len(V); V.append(list(Mo @ v.co) + [1.0])
