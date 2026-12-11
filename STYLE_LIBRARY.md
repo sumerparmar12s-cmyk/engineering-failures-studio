@@ -241,3 +241,21 @@ Change vs the older rule above: story-based MUSIC is now used (original or CC0/P
 11. Workflow: research (2+ sources) -> script -> 5 s sample of the 3D opening + first map move for OK -> test 3 frames per shot ->
     full render (40 % scale, 30/15 fps OK) -> 0.75 s contact-sheet QA (overlap, logos, map glitches) -> production_plan.md,
     qc.md, CREDITS.md -> H.264 Main 4.1 <= 40 MB -> deliver with title, description, hashtags. Replies in US English.
+
+## LESSONS from the Molasses reel (user, Dec 11 2026) - check these on EVERY 3D reel
+LOOK (user: "ब्लैक नहीं, पूरी कलरफुल रखनी है"):
+- Bright, colourful daylight everywhere: sunny HDRI, saturated painted facades (cream, teal, red, yellow, green shopfronts, awnings,
+  signs), blue sky in frame. No dark, shadow-heavy shots (Molasses had black el shadows, dark pools, a near-black rescue wide).
+- Numeric check per shot: mean luma >= 0.38 and < 8 % of pixels near-black (luma < 0.06); fix with light/HDRI/fill, never a crushed grade.
+- Avoid big overhead structures that throw the street into shadow; dark liquids need bright surroundings and coloured reflections.
+MISTAKES that QA had to fix (do them right first time):
+- Coplanar faces (floors / wall corners) -> black seam lines. Inset floors, never overlap corner boxes.
+- Grazing camera over a glossy liquid -> the surface reads as a bright wall. Keep the camera >= 1 m above and looking down.
+- Characters "in" liquid must be sunk to the right depth (check pelvis z vs surface numerically); no fat tori as menisci.
+- Lights: never let a figure's shadow hide the story detail (move the sun first, check the frame).
+- Props seen in macro: smooth-shade cylinders, no floating geometry rivets, no MOL/wood-looking planes; thin streams >= 8 mm.
+- Paint/ink: bake marks into the surface texture; offset decal planes read as boards, glass or pink.
+- Moving props must exit AWAY from the lens, never into the foreground over the subject.
+- Captions: check every shot still; move the pill off hands/faces (CAP_Y override) before the full render.
+- Resume-safe render scripts skip existing frames: delete old frames before a re-render.
+- Make one test still per shot BEFORE the full batch and check it at full size (look, light, contact, text).
