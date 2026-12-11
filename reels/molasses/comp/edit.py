@@ -20,10 +20,22 @@ def F(name, size):
 YEL = (255, 214, 0); RED = (226, 38, 32)
 
 # ------------------------------------------------------------------ timeline (seconds) - shared with comp/sound.py
-SHOTS = [('front', 0.00, 1.45, 0), ('street', 1.45, 4.00, 10), ('front', 4.00, 5.65, 40), ('map', 5.65, 9.20, 0)]   # (shot, t0, t1, first source frame)
-NFR = {'street': 85, 'front': 89}
-CAP = [(0.00, 1.45, 'THAT BROWN WAVE?'), (1.45, 2.62, "IT'S NOT WATER"), (2.66, 3.58, "IT'S MOLASSES")]
-CAP_Y = {'street': 1410, 'front': 1410}
+SHOTS = [  # (shot, t0, t1, first source frame, source fps)
+    ('front', 0.00, 1.45, 0, 30), ('street', 1.45, 4.00, 10, 30), ('front', 4.00, 5.65, 40, 30), ('map', 5.65, 9.20, 0, 30),
+    ('tank', 9.20, 12.60, 0, 30), ('drip', 12.60, 14.95, 0, 15), ('speed', 14.95, 17.15, 0, 30),
+    ('crush', 17.15, 18.30, 25, 30), ('el', 18.30, 20.00, 25, 30), ('car', 20.00, 21.95, 18, 30),
+    ('aftermath', 21.95, 24.50, 0, 15), ('rescue', 24.50, 30.00, 0, 15), ('rescuewide', 30.00, 33.90, 0, 15),
+    ('leak', 33.90, 36.85, 0, 15), ('paint', 36.85, 41.00, 0, 15), ('stamp', 41.00, 45.60, 0, 15), ('today', 45.60, 52.50, 0, 15)]
+CAP = [(0.00, 1.45, 'THAT BROWN WAVE?'), (1.45, 2.62, "IT'S NOT WATER"), (2.66, 3.58, "IT'S MOLASSES"),
+       (9.26, 10.40, 'A GIANT TANK'), (10.70, 12.40, 'SPLIT WIDE OPEN'),
+       (17.20, 18.25, 'CRUSHED BUILDINGS'), (18.30, 19.95, 'BENT THE RAILWAY'), (20.02, 21.90, 'TIPPED A STREETCAR'),
+       (22.10, 22.60, 'BUT THE WAVE?'), (22.62, 24.40, 'NOT THE WORST PART'),
+       (25.40, 26.40, 'GOT THICK'), (26.40, 27.05, 'LIKE GLUE'), (27.06, 28.10, 'PEOPLE WERE STUCK'), (28.30, 29.95, 'BARELY REACHABLE'),
+       (34.06, 34.95, "HERE'S THE THING"), (35.00, 36.75, 'LEAKING FOR YEARS'),
+       (36.94, 37.95, 'WHAT DID THEY DO?'), (38.06, 39.25, 'PAINTED IT BROWN'), (39.28, 40.90, 'TO HIDE THE LEAKS'),
+       (41.14, 43.50, 'THE RULES CHANGED'), (43.66, 45.50, 'ENGINEERS SIGN OFF'),
+       (45.78, 46.58, 'FOR DECADES'), (47.18, 48.50, 'HOT SUMMER DAYS'), (48.58, 50.40, 'STILL SMELLED SWEET')]
+CAP_Y = {}                     # default 1410 (safe zone above the app UI), per-shot overrides after overlap QA
 
 # ------------------------------------------------------------------ 3D frames
 CACHE = {}
@@ -43,6 +55,16 @@ def frame(name, idx):
     lo = max([h for h in have if h <= idx], default=have[0]); hi = min([h for h in have if h >= idx], default=have[-1])
     if lo == hi or hi - lo > 3: return load(lo if abs(lo - idx) <= abs(hi - idx) else hi)
     return Image.blend(load(lo), load(hi), (idx - lo) / (hi - lo))        # 15 fps renders: in-between frame
+
+def frame_f(name, fi):
+    """fractional source frame (15 fps shots in a 30 fps edit): cross-blend the two neighbours"""
+    d = f'{R}/work/fr/{name}'
+    have = sorted(int(q[2:6]) for q in os.listdir(d) if q.startswith('f_')) if os.path.isdir(d) else []
+    if not have: return Image.new('RGB', (W, H), (25, 20, 18))
+    fi = min(max(fi, have[0]), have[-1]); a = int(math.floor(fi)); u = fi - a
+    if u < 0.05 or a + 1 > have[-1]: return frame(name, a)
+    return Image.blend(frame(name, a), frame(name, a + 1), u)
+
 
 def merc(lon, lat): return math.radians(lon) * 6378137.0, math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * 6378137.0
 class Layer:
@@ -126,8 +148,8 @@ def count(t, a, b, n):
 
 def compose(fi):
     t = fi / FPS
-    shot, t0, t1, src = next((s for s in SHOTS if s[1] <= t < s[2]), SHOTS[-1])
-    lt = t - t0; idx = src + int(round(lt * FPS))
+    shot, t0, t1, src, sfps = next((s for s in SHOTS if s[1] <= t < s[2]), SHOTS[-1])
+    lt = t - t0; idx = src + int(round(lt * sfps)); fidx = src + lt * sfps
     if shot == 'map':
         img, sp, ma_a = map_frame(lt); scr = Screen(img)
         px, py = sp(CEN); pin_a = clamp((lt - 2.2) / 0.25)
@@ -140,14 +162,42 @@ def compose(fi):
         scr.text(W / 2, 470, '12:30 PM', 70, lc, back((t - 8.15) / 0.15), font='Bold', stroke=7)
         img = scr.img
     else:
-        img = frame(shot, min(idx, NFR[shot] - 1)).convert('RGBA'); scr = Screen(img)
+        img = frame_f(shot, fidx).convert('RGBA'); scr = Screen(img)
         if shot in ('front', 'street'):
             ca = win(t, 3.55, 5.6, 0.15, 0.1)
             if ca > 0:
                 scr.text(W / 2, 250, f'{count(t, 3.6, 4.75, 2300000):,}', 120, ca, back((t - 3.55) / 0.2), fill=YEL, stroke=10)
                 scr.text(W / 2, 370, 'GALLONS OF MOLASSES', 50, ca * clamp((t - 4.0) / 0.2), 1.0, font='Bold', stroke=6)
+        if shot == 'drip':                                            # "You'd think molasses is slow. Nope."
+            a = win(t, 12.66, 14.9, 0.15, 0.12)
+            scr.text(W / 2, 300, "YOU'D THINK", 70, a, back((t - 12.66) / 0.18), font='Bold', stroke=7)
+            scr.text(W / 2, 410, 'MOLASSES IS SLOW', 92, a, back((t - 12.76) / 0.18), stroke=9)
+            if t >= 14.42:
+                u = ease((t - 14.42) / 0.12); ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); o = ImageDraw.Draw(ov)
+                x0, x1, y0, y1 = 120, 960, 230, 480
+                o.line([x0, y0, lerp(x0, x1, u), lerp(y0, y1, u)], fill=RED + (int(255 * a),), width=26)
+                o.line([x1, y0, lerp(x1, x0, u), lerp(y0, y1, u)], fill=RED + (int(255 * a),), width=26)
+                scr.img.alpha_composite(ov)
+                scr.pill(W / 2, 640, 'NOPE.', a, back((t - 14.42) / 0.14), 96, fill=RED, fg=(255, 255, 255))
+        if shot == 'speed':
+            a = win(t, 15.35, 17.1, 0.15, 0.1)
+            scr.text(W / 2, 300, '~35 MPH', 150, a, back((t - 15.35) / 0.2), fill=YEL, stroke=11)
+            scr.text(W / 2, 425, 'REPORTED ESTIMATE', 44, a * clamp((t - 15.7) / 0.2), font='Bold', stroke=6)
+        if shot == 'rescuewide':                                       # stakes counter, somber white
+            a = win(t, 30.2, 33.85, 0.2, 0.15)
+            scr.text(W / 2, 290, f'{count(t, 30.22, 30.9, 21)}', 170, a, back((t - 30.2) / 0.2), stroke=11)
+            scr.text(W / 2, 410, 'LIVES LOST', 56, a, 1.0, font='Bold', stroke=6)
+            b2 = win(t, 32.2, 33.85, 0.2, 0.15)
+            scr.text(W / 2, 560, f'~{count(t, 32.2, 32.9, 150)}', 120, b2, back((t - 32.2) / 0.2), fill=YEL, stroke=10)
+            scr.text(W / 2, 665, 'INJURED', 50, b2, 1.0, font='Bold', stroke=6)
+        if shot in ('leak', 'paint'):
+            scr.pill(W / 2, 250, 'BEFORE 1919', win(t, 33.95, 40.9, 0.15, 0.15), 1.0, 44, fill=(240, 240, 235))
+        if shot == 'today':
+            scr.pill(W / 2, 250, 'COMMERCIAL ST TODAY', win(t, 45.7, 50.5, 0.2, 0.3), 1.0, 44, fill=(240, 240, 235))
+            scr.pill(W / 2, 350, 'LOCAL LORE', win(t, 46.6, 50.5, 0.2, 0.3), 1.0, 38, fill=(240, 240, 235))
     scr = Screen(img); caption(scr, t, shot); img = scr.img.convert('RGB')
-    if shot == 'map' and lt < 0.15: img = Image.blend(frame('front', NFR['front'] - 1), img, ease(lt / 0.15))
+    if t > 51.2: img = Image.blend(img, Image.new('RGB', (W, H), (0, 0, 0)), ease((t - 51.2) / 1.1))
+    if shot == 'map' and lt < 0.15: img = Image.blend(frame('front', 88), img, ease(lt / 0.15))
     return img
 if __name__ == '__main__':
     if sys.argv[1] == 'stills':

@@ -311,9 +311,25 @@ elif SHOT == 'car':
     lib.shake(cam, 0.004, 13, 11)
 
 
-POOL_SHOTS = ('aftermath', 'rescue', 'rescuewide')
+POOL_SHOTS = ('aftermath', 'rescue', 'rescuewide', 'today')
 RESCUE = None
-if SHOT in POOL_SHOTS:
+if SHOT == 'today':
+    # S12 (15 fps): the same street now: quiet summer day, the el long gone (demolished 1938), trees, asphalt
+    for o in [wave.o] + [it['o'] for it in wave.items] + [st['o'] for st in wave.strands] + [b['o'] for b in wave.blobs]:
+        o.hide_render = True; o.hide_viewport = True
+    for n in ('el', 'elsec', 'rails'):
+        if n in bpy.data.objects: bpy.data.objects[n].hide_render = True
+    bpy.data.objects['road'].data.materials[0] = lib.pbr('asphalt', 'asphalt_02', 1.5, tint=(0.8, 0.8, 0.78))
+    sun.data.energy = 4.2; sun.data.color = (1.0, 0.95, 0.86); sun.rotation_euler = (math.radians(32), 0, math.radians(-30))
+    random.seed(41)
+    for k in range(9):
+        for xs in (-6.3, 6.3):
+            lib.gltf_inst('tree_small_02', (xs, -2 + k * 9 + random.uniform(-1, 1), 0.15), random.uniform(0, 360), random.uniform(1.6, 2.0))
+    sc.render.fps = 15
+    cam.data.lens = 40
+    lib.key(cam, 'location', [(0, (2.3, -4.5, 1.5)), (104, (2.2, -1.5, 1.55))])
+    lib.key(tgt, 'location', [(0, (0.4, 30, 3.2)), (104, (0.4, 30, 3.6))])
+elif SHOT in POOL_SHOTS:
     # after the wave: the street is a still, glossy sheet of molasses ~0.9 m deep, with debris
     for o in [wave.o] + [it['o'] for it in wave.items] + [st['o'] for st in wave.strands] + [b['o'] for b in wave.blobs]:
         o.hide_render = True; o.hide_viewport = True
