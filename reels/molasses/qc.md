@@ -13,3 +13,4 @@ artifacts, text overlap, VO match, SFX sync. Renders: 40 % / 12 spp Cycles, upsc
 | el | 18.3-20.0 | columns buckle, girders sag ~3.8 m and bow; wave engulfs; barrels roll | - | PASS: bend clearly visible, no gaps between segments |
 | car | 20.0-21.95 | streetcar sits on rails, tips about the far rail from f40, lands on its side, wave covers it | - | PASS: tip reads clearly on "tipped" (20.02) |
 | aftermath | 21.95-24.5 | crane down over the flooded street, floating planks, el and buildings | - | PASS; limit: flat pool reads a little like a glossy floor |
+| leak | 33.9-36.85 | youth holds a tin can under a slow ribbon from the seam; can fills | right hand on can: min skin dist -5.4 mm, 0 verts deeper than 6 mm | FIXED then PASS: leak was hidden in the figure's shadow, sun moved to the right and re-rendered |
