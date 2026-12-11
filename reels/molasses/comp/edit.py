@@ -56,6 +56,9 @@ def frame(name, idx):
     if lo == hi or hi - lo > 3: return load(lo if abs(lo - idx) <= abs(hi - idx) else hi)
     return Image.blend(load(lo), load(hi), (idx - lo) / (hi - lo))        # 15 fps renders: in-between frame
 
+ZOOM = {'crush': (1.14, 1.0, 1.0)}             # crush: crop the dark el-deck corner (top-left)
+
+
 def frame_f(name, fi):
     """fractional source frame (15 fps shots in a 30 fps edit): cross-blend the two neighbours"""
     d = f'{R}/work/fr/{name}'
@@ -162,7 +165,11 @@ def compose(fi):
         scr.text(W / 2, 470, '12:30 PM', 70, lc, back((t - 8.15) / 0.15), font='Bold', stroke=7)
         img = scr.img
     else:
-        img = frame_f(shot, fidx).convert('RGBA'); scr = Screen(img)
+        img = frame_f(shot, fidx)
+        if shot in ZOOM:                                         # punch-in, anchored (ax, ay) in 0..1: hides frame-edge clutter
+            z, ax, ay = ZOOM[shot]; cw, ch = W / z, H / z; x0, y0 = (W - cw) * ax, (H - ch) * ay
+            img = img.resize((W, H), Image.BICUBIC).crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BICUBIC)
+        img = img.convert('RGBA'); scr = Screen(img)
         if shot in ('front', 'street'):
             ca = win(t, 3.55, 5.6, 0.15, 0.1)
             if ca > 0:

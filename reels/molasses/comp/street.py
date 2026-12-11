@@ -198,11 +198,11 @@ elif SHOT == 'crush':
     WOODS = lib.pbr('woodcr', 'weathered_plank_siding', 0.8, paint=(0.3, 0.22, 0.14))
     mb = MB('woodhouse', [WOODS, GLASS, TRIMW])
     x0, x1, y0, y1, H = 7.2, 13.0, 9.0, 20.0, 8.2
-    for (a, b, c, d) in ((x0, x0 + 0.12, y0, y1), (x1 - 0.12, x1, y0, y1), (x0, x1, y0, y0 + 0.12), (x0, x1, y1 - 0.12, y1)):
+    for (a, b, c, d) in ((x0, x0 + 0.12, y0, y1), (x1 - 0.12, x1, y0, y1), (x0 + 0.12, x1 - 0.12, y0, y0 + 0.12), (x0 + 0.12, x1 - 0.12, y1 - 0.12, y1)):   # no overlapping corner faces
         zz = 0.0
         while zz < H - 0.01:                                  # walls built from 0.4 m board courses (they bend as boards)
             mb.box(a, b, c, d, zz, min(H, zz + 0.4), 0); zz += 0.4
-    for fl in (2.8, 5.6): mb.box(x0, x1, y0, y1, fl - 0.12, fl, 0)
+    for fl in (2.8, 5.6): mb.box(x0 + 0.12, x1 - 0.12, y0 + 0.12, y1 - 0.12, fl - 0.12, fl, 0)   # floors inside the walls (no coplanar seams)
     mb.box(x0 - 0.25, x1, y0 - 0.25, y1 + 0.25, H, H + 0.25, 2)              # cornice / roof
     for fz in (1.0, 3.6, 6.4):
         yy = y0 + 1.0
