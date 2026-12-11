@@ -175,3 +175,18 @@ def foot_drift(rig, f0, f1, thr=0.012, verbose=False):
                 run0 = None
         res[s] = round(worst, 3)
     return res
+
+
+def contacts(rig, f0, f1, thr=0.012):
+    """foot-strike frames for sound sync: [(frame, side, world position)]"""
+    sc = bpy.context.scene; out = []
+    for s in ('L', 'R'):
+        pts = []
+        for f in range(f0, f1 + 1):
+            sc.frame_set(f); pts.append((rig.matrix_world @ rig.pose.bones[f'foot.{s}'].tail).copy())
+        zz = [p.z for p in pts]; prev = False
+        for i, p in enumerate(pts):
+            on = p.z < min(zz[max(0, i - 15): i + 16]) + thr
+            if on and not prev: out.append((f0 + i, s, tuple(round(v, 2) for v in p)))
+            prev = on
+    return sorted(out)

@@ -137,10 +137,10 @@ class Wave:
         # loop index of each face corner -> vertex index (for UV writes)
         self.lv = np.zeros(len(me.loops), dtype=np.int32); me.loops.foreach_get('vertex_index', self.lv)
         self.items = []
-        if debris: self._debris()
+        self._debris(items=debris)
         self.update(0)
 
-    def _debris(self):
+    def _debris(self, items=True):
         import lib
         random.seed(11)
         PL = bpy.data.materials.get('planks')
@@ -151,19 +151,20 @@ class Wave:
             return p
         def barrel():
             return wooden_barrel()
-        # riding on top (seen from high angles)
-        for k in range(6):
-            e = barrel() if k % 2 == 0 else lib.gltf_inst('wooden_crate_01', (0, 0, 0), 0, 1.0)
-            self.items.append(dict(o=e, kind='top', x=random.uniform(-5.5, 5.5), d=random.uniform(1.0, 9.0), sink=0.35, ph=random.uniform(0, 6.28), w=random.uniform(-1, 1)))
-        for k in range(5):
-            self.items.append(dict(o=plank(), kind='top', x=random.uniform(-6, 6), d=random.uniform(0.6, 12.0), sink=0.02, ph=random.uniform(0, 6.28), w=random.uniform(-1, 1)))
-        # tumbling down the face of the wave
-        for k, x in enumerate((-4.2, -1.0, 2.6, 5.4)):
-            o = lib.gltf_inst('wooden_crate_01', (0, 0, 0), 0, 0.9) if k % 2 == 0 else plank()
-            self.items.append(dict(o=o, kind='face', x=x, h=random.uniform(1.2, 2.3), ph=random.uniform(0, 6.28), spin=random.uniform(2.0, 3.5)))
-        # barrels shoved ahead of the toe, rolling on their sides
-        for k, x in enumerate((-3.0, 0.8, 4.1)):
-            self.items.append(dict(o=barrel(), kind='toe', x=x, d=-2.2 - 0.3 * k, ph=random.uniform(0, 6.28)))
+        if items:
+            # riding on top (seen from high angles)
+            for k in range(6):
+                e = barrel() if k % 2 == 0 else lib.gltf_inst('wooden_crate_01', (0, 0, 0), 0, 1.0)
+                self.items.append(dict(o=e, kind='top', x=random.uniform(-5.5, 5.5), d=random.uniform(1.0, 9.0), sink=0.35, ph=random.uniform(0, 6.28), w=random.uniform(-1, 1)))
+            for k in range(5):
+                self.items.append(dict(o=plank(), kind='top', x=random.uniform(-6, 6), d=random.uniform(0.6, 12.0), sink=0.02, ph=random.uniform(0, 6.28), w=random.uniform(-1, 1)))
+            # tumbling down the face of the wave
+            for k, x in enumerate((-4.2, -1.0, 2.6, 5.4)):
+                o = lib.gltf_inst('wooden_crate_01', (0, 0, 0), 0, 0.9) if k % 2 == 0 else plank()
+                self.items.append(dict(o=o, kind='face', x=x, h=random.uniform(1.2, 2.3), ph=random.uniform(0, 6.28), spin=random.uniform(2.0, 3.5)))
+            # barrels shoved ahead of the toe, rolling on their sides
+            for k, x in enumerate((-3.0, 0.8, 4.1)):
+                self.items.append(dict(o=barrel(), kind='toe', x=x, d=-2.2 - 0.3 * k, ph=random.uniform(0, 6.28)))
         for it in self.items: it['o'].rotation_mode = 'XYZ'
         # heavy blobs thrown off the crest (ballistic, front-relative), recycled
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0); blob = bpy.context.object; blob.data.materials.append(bpy.data.materials['molasses'])

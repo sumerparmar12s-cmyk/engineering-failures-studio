@@ -210,6 +210,12 @@ def add_people():
     movers['youth'] = m
     for k, mv in movers.items():
         mv.bake(0, 95); print('DRIFT', k, L.foot_drift(mv.rig, 0, 95))
+    import json
+    steps = []
+    for k, mv in movers.items():
+        for f, sd, p in L.contacts(mv.rig, 0, 95): steps.append(dict(who=k, f=f, side=sd, pos=p))
+    json.dump(steps, open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'work', 'steps_street.json'), 'w'))
+    if os.environ.get('STEPSONLY'): sys.exit(0)
     # QA: distance from each person to the toe of the wave
     for f in (0, 30, 60, 82, 95):
         sc.frame_set(f); fr = W.front_path(f) - 2.8
