@@ -204,6 +204,146 @@ if SHOT == 'tank':
     cam.data.lens = 22
     lib.shake(cam, 0.003, 14, 7)
 
+QA = None
+if SHOT in ('leak', 'paint'):
+    import grip, people
+    from mocap import Poser
+    sc.render.fps = 15
+    hold = lib.box('matkeep', 0, 0.01, 0, 0.01, -5, -4.99, MOL)          # keeps MOL alive through MPFB loading
+    WALLY = TC.y - TR                                                       # wall face (at x ~ 0) faces -Y
+    X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+    def sm(u):
+        u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
+    def lean_spine(P, fwd, deg, neck_deg):
+        a = math.radians(deg); d = Z * math.cos(a) + fwd * math.sin(a)
+        for b_ in ('spine05', 'spine04', 'spine03', 'spine02', 'spine01'): P.aim(b_, d)
+        an = math.radians(neck_deg); dn = Z * math.cos(an) + fwd * math.sin(an)
+        for b_ in ('neck01', 'neck02', 'neck03', 'head'): P.aim(b_, dn)
+    def wall_pt(x, z, off=0.0):                     # point on the tank wall surface near the front seam
+        a = -math.pi / 2 + x / TR; r = TR + off
+        return Vector((r * math.cos(a), TC.y + r * math.sin(a), z))
+if SHOT == 'leak':
+    # S9 (15 fps): years before: a slow brown ribbon oozes from a seam; a local holds a tin can under it
+    TINM = lib.flat('tin', (0.55, 0.55, 0.52), rough=0.35, metal=0.9)
+    CR, CH = 0.065, 0.15
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=CR, depth=CH); can = bpy.context.object; can.data.materials.append(TINM)
+    bm_ = bmesh.new(); bm_.from_mesh(can.data); top = [f_ for f_ in bm_.faces if f_.normal.z > 0.9]; bmesh.ops.delete(bm_, geom=top, context='FACES'); bm_.to_mesh(can.data); bm_.free()
+    sd = can.modifiers.new('s', 'SOLIDIFY'); sd.thickness = 0.003
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=CR - 0.004, depth=0.004); fill = bpy.context.object; fill.data.materials.append(MOL); fill.parent = can
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1, depth=1); ribbon = bpy.context.object; ribbon.data.materials.append(MOL)
+    for pp in ribbon.data.polygons: pp.use_smooth = True
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1); lip = bpy.context.object; lip.data.materials.append(MOL)
+    SRC = wall_pt(0.02, 1.32, 0.03)                                          # seam leak point
+    lip.location = SRC; lip.scale = (0.05, 0.03, 0.035)
+    # glossy wet run down the wall below the leak
+    bpy.ops.mesh.primitive_plane_add(size=1); run = bpy.context.object; run.data.materials.append(MOL)
+    run.location = wall_pt(0.02, 0.68, 0.006); run.rotation_euler = (math.pi / 2, 0, 0); run.scale = (0.07, 1.3, 1)
+    loc_ = people.make('youth', name='local', subdiv=1)
+    rig, ms = loc_; P = Poser(rig); body = next(o for o in ms if o.name.endswith('.body'))
+    R180 = Matrix.Rotation(math.pi, 3, 'Z')
+    def can_pos(f):
+        t = f / 15.0
+        return wall_pt(0.02, 0.0, CR + 0.012) + Vector((0, 0, 1.04 + 0.01 * math.sin(t * 1.7)))
+    def pose(f):
+        t = f / 15.0
+        P.reset(); P.root(R180, Vector((-0.12, WALLY - 0.52, P.root_z)))
+        lean_spine(P, Y, 8, 22)
+        c = can_pos(f)
+        can.location = c; can.rotation_euler = (0, 0, 0)
+        # right palm on the can's side facing the man (-Y side of the can), fingers wrapping toward +X
+        off, g = 0.017, 0.45
+        for _ in range(8):                                  # measured: no finger inside the tin, palm skin touching it
+            grip.place_hand(P, 'R', c + Vector((0, -(CR + off), -0.01)), X + 0.05 * Z, Y, Vector((0.9, WALLY - 1.6, 0.6)), grip=g)
+            q = qa_leak(f)
+            if q['n_inside'] > 0 and g > 0.12: g -= 0.06; continue
+            mn = q['hand_can_min']
+            if mn < -0.003: off += -mn; continue
+            if mn > 0.004: off -= mn - 0.001; continue
+            break
+        P.ik_arm('L', Vector((-0.22, WALLY - 0.6, 0.86)), Vector((-0.9, WALLY - 1.3, 0.8)))
+        # ribbon: from the leak lip down into the can mouth (gravity sag forward, thins near the can)
+        topc = c + Vector((0, CR - 0.02, CH / 2)); a = SRC + Vector((0, -0.012, -0.03))
+        L = (a - topc).length; mid = (a + topc) / 2
+        ribbon.location = mid; ribbon.rotation_euler = Vector((0, 0, 1)).rotation_difference(a - topc).to_euler()
+        ribbon.scale = (0.011 + 0.0015 * math.sin(t * 3), 0.008, 1)
+        ribbon.scale.z = L / 2 * 2
+        fill.location = (0, 0, -CH / 2 + 0.01 + 0.06 * min(1, t / 5.0))
+    def qa_leak(f):
+        hv, cpalm = grip._hand_verts(rig, body, 'R', 0.11)
+        c = can.location
+        rad = [((v.x - c.x) ** 2 + (v.y - c.y) ** 2) ** 0.5 - CR for v in hv if abs(v.z - c.z) < CH / 2]
+        return dict(f=f, hand_can_min=round(min(rad), 4) if rad else None, n_inside=sum(1 for r_ in rad if r_ < -0.006))
+    POSE = pose; QA = qa_leak
+    cam.data.lens = 32
+    lib.key(cam, 'location', [(0, (1.35, WALLY - 1.25, 1.3)), (40, (1.2, WALLY - 1.05, 1.25))])
+    lib.key(tgt, 'location', [(0, (0.0, WALLY - 0.25, 1.12)), (40, (0.02, WALLY - 0.25, 1.1))])
+elif SHOT == 'paint':
+    # S10 (15 fps): a painter on the ground brushes brown paint up the wall over the leak streaks (long-handled brush)
+    FRESH = lib.flat('freshpaint', (0.2, 0.1, 0.055), rough=0.32)
+    PR, PL = 0.016, 2.4                                                     # pole radius, length
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=PR, depth=PL); pole = bpy.context.object
+    pole.data.materials.append(lib.flat('polewood', (0.33, 0.22, 0.12), rough=0.6))
+    bpy.ops.mesh.primitive_cube_add(size=1); brush = bpy.context.object; brush.scale = (0.2, 0.05, 0.1); brush.data.materials.append(FRESH)
+    patch_me = bpy.data.meshes.new('patch'); patch = bpy.data.objects.new('patch', patch_me); sc.collection.objects.link(patch); patch_me.materials.append(FRESH)
+    rig, ms = people.make('painter', name='painter', subdiv=1)
+    P = Poser(rig); body = next(o for o in ms if o.name.endswith('.body'))
+    R180 = Matrix.Rotation(math.pi, 3, 'Z')
+    BX = 0.15
+    def hand_pole(s_):
+        bpy.context.view_layer.update()
+        hv, _ = grip._hand_verts(rig, body, s_, 0.11)
+        c = pole.location; d = pole.matrix_world.to_3x3() @ Z
+        dist = [((v - c) - (v - c).dot(d) * d).length - PR for v in hv if abs((v - c).dot(d)) < PL / 2]
+        return (min(dist), sum(1 for x_ in dist if x_ < -0.006)) if dist else (9.0, 0)
+    def brush_z(t):                                                          # up-down strokes, each one a bit higher
+        k = t / 1.3; base = 1.6 + 0.35 * math.floor(k); ph = k - math.floor(k)
+        return base + 1.0 * (0.5 - 0.5 * math.cos(2 * math.pi * ph)), base
+    def pose(f):
+        t = f / 15.0
+        P.reset(); hip = Vector((0.45, WALLY - 1.45, P.root_z)); P.root(R180, hip)
+        bz, base = brush_z(t)
+        tip = wall_pt(BX, bz, 0.027)                                         # brush face touching the wall
+        butt = Vector((0.5, WALLY - 1.3, 0.95))                              # lower end of the pole near the hip
+        d = (tip - butt).normalized(); pole.location = butt + d * PL / 2; pole.rotation_euler = Z.rotation_difference(d).to_euler()
+        brush.location = tip + Vector((0, 0.0, 0)); brush.rotation_euler = (0, 0, 0)
+        lean_spine(P, Y, 6, -10)
+        # hands on the pole: palms against the pole, fingers wrap around it
+        for s_, k in (('R', 0.32), ('L', 0.62)):
+            on = butt + d * k
+            side = (d.cross(Z)).normalized() * (1 if s_ == 'R' else -1)
+            nrm = (-Z + 0.0 * side); nrm = (nrm - nrm.dot(d) * d).normalized()            # palm faces the pole from below
+            fdir = side.cross(d).normalized() if s_ == 'R' else -side.cross(d).normalized()
+            off, g = 0.016, 0.6
+            for _ in range(10):                             # measured: fingers wrap the pole without passing through it
+                err = grip.place_hand(P, s_, on - nrm * (PR + off), fdir, nrm, hip + Vector((0.6 if s_ == 'R' else -0.6, -0.6, -0.4)), grip=g)
+                mn, nin = hand_pole(s_)
+                if os.environ.get('DBG'): print('DBG', f, s_, round(err, 4), round(off, 4), round(g, 2), round(mn, 4), nin)
+                if nin > 0 and g > 0.2: g -= 0.05; continue
+                if mn < -0.003: off += -mn; continue
+                if mn > 0.004: off -= mn - 0.001; continue
+                break
+        # painted patch grows up to the highest stroke so far
+        hmax = max(1.5, max(brush_z(tt / 15.0)[0] for tt in range(0, f + 1))) + 0.05
+        patch_me.clear_geometry(); bmp = bmesh.new(); n = 12; rows = []
+        for z in (0.3, hmax):
+            rows.append([bmp.verts.new(wall_pt(BX - 0.22 + 0.44 * i / n, z, 0.004) - TC * 0 ) for i in range(n + 1)])
+        for i in range(n): bmp.faces.new((rows[0][i], rows[0][i + 1], rows[1][i + 1], rows[1][i]))
+        bmp.to_mesh(patch_me); bmp.free()
+    def qa_paint(f):
+        out = {s_: tuple(round(x_, 4) for x_ in hand_pole(s_)) for s_ in ('R', 'L')}
+        tip = brush.location; out['brush_wall'] = round(((tip.x) ** 2 + (tip.y - TC.y) ** 2) ** 0.5 - TR - 0.025, 4)
+        return dict(f=f, **out)
+    POSE = pose; QA = qa_paint
+    cam.data.lens = 35
+    lib.key(cam, 'location', [(0, (2.6, WALLY - 4.6, 1.5)), (60, (2.3, WALLY - 4.0, 1.7))])
+    lib.key(tgt, 'location', [(0, (0.3, WALLY - 0.4, 2.0)), (60, (0.3, WALLY - 0.4, 2.4))])
+if QA:
+    bpy.app.handlers.frame_change_pre.append(lambda s, d=None: POSE(s.frame_current))
+    if os.environ.get('QAONLY'):
+        worst = []
+        for f in range(0, int(os.environ.get('QAN', '60')), 3):
+            sc.frame_set(f); q = QA(f); print('QA', q, flush=True)
+        sys.exit(0)
 cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = 5.6
 if wave: bpy.app.handlers.frame_change_pre.append(lambda s, d=None: wave.update(s.frame_current))
 

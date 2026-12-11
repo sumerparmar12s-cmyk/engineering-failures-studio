@@ -52,11 +52,35 @@ def place_hand(P, s, palm_target, finger_dir, palm_normal, pole, grip=0.55, iter
     return (Vector(palm_target) - palm(P, s)[0]).length
 
 
+_HANDIDX = {}
+
+
+def _hand_index(mesh, s):
+    """vertex indices skinned (weight > 0.4) to the hand bones of side s: wrist, metacarpals, fingers"""
+    key = (mesh.name, s)
+    if key not in _HANDIDX:
+        gi = {g.index for g in mesh.vertex_groups if g.name.endswith('.' + s) and g.name.split('.')[0].startswith(('wrist', 'metacarpal', 'finger'))}
+        _HANDIDX[key] = [v.index for v in mesh.data.vertices if sum(g.weight for g in v.groups if g.group in gi) > 0.4]
+    return _HANDIDX[key]
+
+
 def _hand_verts(rig, mesh, s, radius=0.13):
-    dg = bpy.context.evaluated_depsgraph_get(); ev = mesh.evaluated_get(dg)
+    """deformed skin vertices of the hand, picked by skin weights (MASK modifiers are switched off for the read so the
+    evaluated vertex order matches the base mesh; viewport subdivision is 0 on MPFB bodies)"""
     b = rig.pose.bones; M = rig.matrix_world
     c = (M @ b[f'wrist.{s}'].head + M @ b[f'finger3-1.{s}'].head) * 0.5
-    return [ev.matrix_world @ v.co for v in ev.data.vertices if (ev.matrix_world @ v.co - c).length < radius], c
+    masks = [m for m in mesh.modifiers if m.type == 'MASK' and m.show_viewport]
+    for m in masks: m.show_viewport = False
+    try:
+        dg = bpy.context.evaluated_depsgraph_get(); dg.update(); ev = mesh.evaluated_get(dg); W = ev.matrix_world
+        idx = _hand_index(mesh, s)
+        if idx and len(ev.data.vertices) == len(mesh.data.vertices):
+            out = [W @ ev.data.vertices[i].co for i in idx]
+        else:
+            out = [W @ v.co for v in ev.data.vertices if (W @ v.co - c).length < radius]
+    finally:
+        for m in masks: m.show_viewport = True
+    return out, c
 
 
 def hand_gap(rig_a, mesh_a, s_a, rig_b, mesh_b, s_b):

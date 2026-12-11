@@ -20,10 +20,10 @@ def F(name, size):
 YEL = (255, 214, 0); RED = (226, 38, 32)
 
 # ------------------------------------------------------------------ timeline (seconds) - shared with comp/sound.py
-SHOTS = [('street', 0.00, 2.75), ('front', 2.75, 5.65), ('map', 5.65, 9.20)]
+SHOTS = [('front', 0.00, 1.45, 0), ('street', 1.45, 4.00, 10), ('front', 4.00, 5.65, 40), ('map', 5.65, 9.20, 0)]   # (shot, t0, t1, first source frame)
 NFR = {'street': 85, 'front': 89}
 CAP = [(0.00, 1.45, 'THAT BROWN WAVE?'), (1.45, 2.62, "IT'S NOT WATER"), (2.66, 3.58, "IT'S MOLASSES")]
-CAP_Y = {'street': 1560, 'front': 1560}
+CAP_Y = {'street': 1410, 'front': 1410}
 
 # ------------------------------------------------------------------ 3D frames
 CACHE = {}
@@ -126,8 +126,8 @@ def count(t, a, b, n):
 
 def compose(fi):
     t = fi / FPS
-    shot, t0, t1 = next((s for s in SHOTS if s[1] <= t < s[2]), SHOTS[-1])
-    lt = t - t0; idx = int(round(lt * FPS))
+    shot, t0, t1, src = next((s for s in SHOTS if s[1] <= t < s[2]), SHOTS[-1])
+    lt = t - t0; idx = src + int(round(lt * FPS))
     if shot == 'map':
         img, sp, ma_a = map_frame(lt); scr = Screen(img)
         px, py = sp(CEN); pin_a = clamp((lt - 2.2) / 0.25)
@@ -141,7 +141,7 @@ def compose(fi):
         img = scr.img
     else:
         img = frame(shot, min(idx, NFR[shot] - 1)).convert('RGBA'); scr = Screen(img)
-        if shot == 'front':
+        if shot in ('front', 'street'):
             ca = win(t, 3.55, 5.6, 0.15, 0.1)
             if ca > 0:
                 scr.text(W / 2, 250, f'{count(t, 3.6, 4.75, 2300000):,}', 120, ca, back((t - 3.55) / 0.2), fill=YEL, stroke=10)

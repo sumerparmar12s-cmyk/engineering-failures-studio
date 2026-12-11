@@ -89,28 +89,34 @@ def murmur(d):
 FPS = 30
 cam_y = lambda f: -4.5 - 4.0 * min(f, 90) / 90                                 # street shot camera dolly (street.py)
 front = lambda f: 34.0 - 9.0 * f / 30.0
-# street ambience (harbor city, 1919): low wind, distant hooves and voices that stop when the wave is noticed
-put(sfx, lib('wind_bed'), 0.0, -26, dur=2.8, fo=0.2); put(sfx, lib('ocean_bed'), 0.0, -30, dur=2.8, fo=0.3)
-put(sfx, hooves(1.2), 0.0, -26, -0.4, fo=0.5); put(sfx, murmur(1.0), 0.0, -30, 0.3, fo=0.6)
-# footsteps from the animation's foot strikes (work/steps_street.json), louder when closer to the camera
+# edit order (comp/edit.py SHOTS): front A 0-1.45 (front f0-43) | street 1.45-4.0 (street f10-86) | front B 4.0-5.65 (front f40-89)
+ST0, SF0 = 1.45, 10                                     # street shot: video start, first source frame
+st_t = lambda f: ST0 + (f - SF0) / FPS
+# cold open on the close-up: the front is already on top of us
+put(sfx, churn(1.5), 0.0, -2, fi=0.01, fo=0.12)
+for t0 in (0.25, 0.7, 1.1): put(sfx, gloop(), t0, -10, rng.uniform(-0.5, 0.5))
+put(sfx, lib('crunch'), 0.45, -16, -0.3)
+# street wide: harbor ambience under the approaching roar; foot strikes from the animation
+put(sfx, lib('wind_bed'), ST0, -26, dur=2.6, fo=0.2); put(sfx, lib('ocean_bed'), ST0, -30, dur=2.6, fo=0.3)
+put(sfx, murmur(0.8), ST0, -32, 0.3, fo=0.5)
 seen = {}
-for s in json.load(open(f'{R}/work/steps_street.json')):
-    f = s['f']; k = (s['who'], s['side'])
-    if f > 84 or (k in seen and f - seen[k] < 10): continue
-    seen[k] = f; dist = max(1.5, ((s['pos'][0] - 2.3) ** 2 + (s['pos'][1] - cam_y(f)) ** 2) ** 0.5)
-    put(sfx, step_cobble(1.0 if s['who'] != 'clerk' else 1.2), f / FPS, -6 - 20 * np.log10(dist), np.clip((s['pos'][0] - 2.3) / 6, -0.8, 0.8))
-# the wave approaching: gain follows 1/distance (front -> camera)
-d = 2.75; base = churn(d); g = np.array([1.0 / max(4.0, front(i / SR * FPS) - cam_y(i / SR * FPS)) for i in range(len(base))])
-put(sfx, base * (g / g.max())[:, None] if base.ndim == 2 else base * g / g.max(), 0.0, -4)
-put(sfx, lib('pressure_rumble'), 0.0, -12, dur=2.8, fi=0.4)
-put(sfx, lib('crunch'), 1.1, -20, 0.3); put(sfx, lib('crunch'), 2.0, -16, -0.2)      # barrels / timber smashed in the wave
-put(sfx, lib('thud'), 0.62, -26, 0.4)                                                 # parcel hits the cobbles ~f18
-# close-up: the front rolls right at us
-put(sfx, churn(2.95), 2.75, -1, fi=0.03, fo=0.1)
-for t0 in (3.05, 3.5, 3.85, 4.4, 4.9, 5.3): put(sfx, gloop(), t0, -9, rng.uniform(-0.5, 0.5))
-put(sfx, lib('thud'), 3.85, -12, 0.2); put(sfx, lib('crunch'), 3.9, -16, 0.25)        # parcel swallowed
-for k in range(12): put(sfx, lib('tick'), 3.6 + k * 0.095, -20)                         # gallon counter
-put(sfx, lib('sub_drop'), 5.45, -10)                                                  # front reaches the camera -> cut
+for s_ in json.load(open(f'{R}/work/steps_street.json')):
+    f = s_['f']; k = (s_['who'], s_['side'])
+    if f < SF0 or f > 86 or (k in seen and f - seen[k] < 10): continue
+    seen[k] = f; dist = max(1.5, ((s_['pos'][0] - 2.3) ** 2 + (s_['pos'][1] - cam_y(f)) ** 2) ** 0.5)
+    put(sfx, step_cobble(1.0 if s_['who'] != 'clerk' else 1.2), st_t(f), -6 - 20 * np.log10(dist), np.clip((s_['pos'][0] - 2.3) / 6, -0.8, 0.8))
+d = 2.6; base = churn(d)
+g = np.array([1.0 / max(4.0, front(SF0 + i / SR * FPS) - cam_y(SF0 + i / SR * FPS)) for i in range(len(base))])
+put(sfx, base * (g / g.max())[:, None] if base.ndim == 2 else base * g / g.max(), ST0, -4, fi=0.05)
+put(sfx, lib('pressure_rumble'), ST0, -12, dur=2.6, fi=0.2)
+put(sfx, lib('crunch'), st_t(33), -20, 0.3); put(sfx, lib('crunch'), st_t(60), -16, -0.2)   # barrels / timber smashed in the wave
+put(sfx, lib('thud'), st_t(20), -26, 0.4)                                                  # parcel hits the cobbles (~f20)
+# close-up again: the front rolls over the parcel and the cap, right at us
+put(sfx, churn(1.75), 4.0, -1, fi=0.03, fo=0.1)
+for t0 in (4.15, 4.55, 4.95, 5.3): put(sfx, gloop(), t0, -9, rng.uniform(-0.5, 0.5))
+put(sfx, lib('crunch'), 4.6, -17, 0.25)
+for k in range(12): put(sfx, lib('tick'), 3.6 + k * 0.095, -20)                          # gallon counter
+put(sfx, lib('sub_drop'), 5.45, -10)                                                     # front reaches the camera -> cut
 # map
 put(sfx, lib('whoosh2'), 5.55, -12); put(sfx, lib('whoosh'), 6.6, -20)
 put(sfx, lib('stamp'), 6.15, -14)                                                     # date card
