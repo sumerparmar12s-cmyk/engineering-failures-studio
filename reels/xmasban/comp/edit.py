@@ -35,7 +35,7 @@ CAP = [(0.30, 1.30, 'MERRY CHRISTMAS!'), (1.37, 1.98, "THAT'LL BE"), (1.98, 2.95
        (41.30, 42.36, 'EVEN AFTER IT ENDED'), (42.40, 43.36, 'BOSTON SCHOOLS'), (43.40, 44.22, 'HELD CLASS'), (44.26, 45.50, 'ON CHRISTMAS DAY'),
        (47.34, 48.34, 'THAT SAME YEAR'), (48.38, 49.05, 'CONGRESS FINALLY'), (49.08, 49.84, 'MADE CHRISTMAS'), (49.86, 51.30, 'A FEDERAL HOLIDAY'),
        (51.42, 52.15, 'SO THIS YEAR'), (52.18, 53.00, 'SAY MERRY CHRISTMAS'), (53.04, 53.84, 'AS LOUD AS YOU WANT'), (53.86, 55.40, "IT'S FREE NOW")]
-CAP_Y = {}                                            # default 1385 (safe zone above the app UI), per-shot overrides after overlap QA
+CAP_Y = {'wreath': 1500}                                            # default 1385 (safe zone above the app UI), per-shot overrides after overlap QA
 NOCAP = ('map', 'rule', 'counter')
 
 # ------------------------------------------------------------------ 3D frames
