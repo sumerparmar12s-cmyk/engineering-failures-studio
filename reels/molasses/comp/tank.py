@@ -231,6 +231,7 @@ if SHOT in ('leak', 'drip'):
     CR, CH = 0.065, 0.15
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=CR, depth=CH); can = bpy.context.object; can.data.materials.append(TINM)
     bm_ = bmesh.new(); bm_.from_mesh(can.data); top = [f_ for f_ in bm_.faces if f_.normal.z > 0.9]; bmesh.ops.delete(bm_, geom=top, context='FACES'); bm_.to_mesh(can.data); bm_.free()
+    for pp in can.data.polygons: pp.use_smooth = abs(pp.normal.z) < 0.5          # round tin, not faceted (macro)
     sd = can.modifiers.new('s', 'SOLIDIFY'); sd.thickness = 0.003
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=CR - 0.004, depth=0.004); fill = bpy.context.object; fill.data.materials.append(MOL); fill.parent = can
     bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=1, depth=1); ribbon = bpy.context.object; ribbon.data.materials.append(MOL); ribbon.modifiers.new('s', 'SUBSURF').levels = 1
@@ -241,6 +242,9 @@ if SHOT in ('leak', 'drip'):
     # glossy wet run down the wall below the leak
     bpy.ops.mesh.primitive_plane_add(size=1); run = bpy.context.object; run.data.materials.append(MOL)
     run.location = wall_pt(0.02, 0.68, 0.006); run.rotation_euler = (math.pi / 2, 0, 0); run.scale = (0.07, 1.3, 1)
+    if SHOT == 'drip':                                       # macro QA: the MOL-textured run read as a wood board and hid the ribbon;
+        run.hide_render = True                               # the separate seam rivets read as floating buttons
+        for r in RIVETS: r['o'].hide_render = True
     loc_ = people.make('youth', name='local', subdiv=1)
     rig, ms = loc_; P = Poser(rig); body = next(o for o in ms if o.name.endswith('.body'))
     R180 = Matrix.Rotation(math.pi, 3, 'Z')
@@ -268,7 +272,8 @@ if SHOT in ('leak', 'drip'):
         topc = c + Vector((0, CR - 0.02, CH / 2)); a = SRC + Vector((0, -0.012, -0.03))
         L = (a - topc).length; mid = (a + topc) / 2
         ribbon.location = mid; ribbon.rotation_euler = Vector((0, 0, 1)).rotation_difference(a - topc).to_euler()
-        ribbon.scale = (0.0055 + 0.0008 * math.sin(t * 3), 0.0045, 1)
+        rr = 0.0085 if SHOT == 'drip' else 0.0055
+        ribbon.scale = (rr + 0.0008 * math.sin(t * 3), rr * 0.82, 1)
         ribbon.scale.z = L / 2 * 2
         fill.location = (0, 0, -CH / 2 + 0.01 + 0.06 * min(1, t / 5.0))
     def qa_leak(f):
