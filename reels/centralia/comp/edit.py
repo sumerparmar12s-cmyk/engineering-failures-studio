@@ -80,7 +80,7 @@ def map_frame(t):
     img = lay.view(cx, cy, mpp).convert('RGBA')
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     sp = lambda p: ((p[0] - cx) / mpp + W / 2, (cy - p[1]) / mpp + H / 2)
-    pa_a = clamp((t - 0.35) / 0.3) * (1 - clamp((t - 0.95) / 0.2))
+    pa_a = clamp((t - 0.62) / 0.1) * (1 - clamp((t - 0.88) / 0.1))      # only while PA fills the frame; gone before the date card
     if pa_a > 0:
         pts = [sp(p) for p in PA]
         d.line(pts + [pts[0]], fill=(255, 255, 255, int(230 * pa_a)), width=5, joint='curve')
@@ -144,12 +144,12 @@ def compose(fi):
         img, sp, pa_a = map_frame(lt); scr = Screen(img)
         px, py = sp(CEN); pin_a = clamp((lt - 1.05) / 0.25)
         scr.pin(px, py, pin_a, lt)
-        if pa_a > 0.05: scr.pill(W / 2, 1385, 'PENNSYLVANIA', pa_a, 1.0, 58)
+        if pa_a > 0.05: scr.pill(W / 2, 830, 'PENNSYLVANIA', pa_a, 1.0, 58)
         scr.pill(W / 2, py + 150, 'CENTRALIA, PA', pin_a, back((lt - 1.1) / 0.15), 58)
         # date card (VO "since 1962" at 14.34-14.66)
-        dc = win(t, 14.25, 16.1, 0.15, 0.15)
-        scr.text(W / 2, 520, 'SINCE', 64, dc, back((t - 14.25) / 0.15), font='Bold', stroke=6)
-        scr.text(W / 2, 640, '1962', 190, dc, back((t - 14.4) / 0.18), fill=YEL, stroke=12)
+        dc = win(t, 14.75, 16.1, 0.15, 0.15)
+        scr.text(W / 2, 520, 'SINCE', 64, dc, back((t - 14.75) / 0.15), font='Bold', stroke=6)
+        scr.text(W / 2, 640, '1962', 190, dc, back((t - 14.8) / 0.18), fill=YEL, stroke=12)
         img = scr.img
     elif shot == 'xcard':
         bg = frame('dive', 20).filter(ImageFilter.GaussianBlur(10)); bg = ImageEnhance.Brightness(bg).enhance(0.42)
