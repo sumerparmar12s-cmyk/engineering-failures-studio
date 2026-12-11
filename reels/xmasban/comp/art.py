@@ -15,10 +15,12 @@ def paper(w, h, seed=1):
             for dy in (0, 1):
                 for dx in (0, 1):
                     if x + dx < w and y + dy < h: px[x + dx, y + dy] = c
-    d = ImageDraw.Draw(im)
+    st = Image.new('L', (w, h), 0); d = ImageDraw.Draw(st)
     for k in range(18):                                           # soft age stains near the edges
         x, y = random.choice([random.randint(0, w), random.choice([0, w])]), random.choice([random.randint(0, h), random.choice([0, h])])
-        r = random.randint(30, 90); d.ellipse((x - r, y - r, x + r, y + r), fill=(222, 202, 160))
+        r = random.randint(30, 90); d.ellipse((x - r, y - r, x + r, y + r), fill=110)
+    st = st.filter(ImageFilter.GaussianBlur(40))
+    im = Image.composite(Image.new('RGB', (w, h), (222, 202, 160)), im, st)
     return im.filter(ImageFilter.GaussianBlur(1.2))
 
 
@@ -41,5 +43,62 @@ def notice():
     im.save(f'{W}/notice.png')
 
 
+def chalkboard():
+    w, h = 1600, 800; im = Image.new('RGB', (w, h), (46, 92, 68)); d = ImageDraw.Draw(im); random.seed(5)
+    for k in range(9000):                                         # chalk dust / smudges
+        x, y = random.randint(0, w - 1), random.randint(0, h - 1); c = random.randint(52, 70); d.point((x, y), fill=(c, c + 40, c + 18))
+    for k in range(14):
+        x, y = random.randint(0, w), random.randint(0, h); d.ellipse((x - 120, y - 30, x + 120, y + 30), fill=(58, 104, 80))
+    im = im.filter(ImageFilter.GaussianBlur(3)); d = ImageDraw.Draw(im); ch = (236, 236, 226)
+    sc = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf', 96) if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf') else f(SERR, 96)
+    d.text((110, 90), 'December 25th', font=sc, fill=ch)
+    d.text((110, 260), 'Arithmetic:', font=f(SERR, 80), fill=ch)
+    d.text((160, 380), '12 x 7 = 84', font=f(SERR, 80), fill=ch)
+    d.text((160, 500), '144 / 12 = 12', font=f(SERR, 80), fill=ch)
+    d.line((110, 210, 1300, 210), fill=ch, width=5)
+    im.save(f'{W}/chalkboard.png')
+
+
+def newspaper():
+    """original 1870-style front page (invented masthead, no real paper's name)"""
+    w, h = 1400, 1900; im = paper(w, h, seed=7); d = ImageDraw.Draw(im); ink = (30, 24, 18)
+    center(d, 70, 'THE EVENING LEDGER', f(SER, 92), ink, w)
+    d.line((60, 200, w - 60, 200), fill=ink, width=5); d.line((60, 212, w - 60, 212), fill=ink, width=2)
+    center(d, 222, 'WASHINGTON  ·  JUNE 29, 1870  ·  PRICE TWO CENTS', f(SERR, 34), ink, w)
+    d.line((60, 272, w - 60, 272), fill=ink, width=2)
+    center(d, 320, 'CHRISTMAS', f(SER, 180), (150, 20, 18), w)
+    center(d, 545, 'A FEDERAL HOLIDAY', f(SER, 104), ink, w)
+    center(d, 700, 'Congress Passes the Act; the President Signs', f(SERR, 50), ink, w)
+    d.line((60, 790, w - 60, 790), fill=ink, width=2)
+    random.seed(3)
+    for col in range(3):                                           # body columns: grey "text" lines (illegible filler)
+        x0 = 70 + col * 430
+        for r in range(40):
+            y = 830 + r * 26; L = random.randint(300, 400) if r % 9 != 8 else random.randint(120, 250)
+            d.line((x0, y, x0 + L, y), fill=(120, 108, 92), width=9)
+        if col < 2: d.line((x0 + 410, 820, x0 + 410, 1880), fill=ink, width=2)
+    im.save(f'{W}/newspaper.png')
+
+
+def bible():
+    """an open old book (generic, no real page text) for the 'not in the Bible' beat"""
+    w, h = 1400, 900; im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((20, 40, w - 20, h - 20), 30, fill=(120, 30, 22, 255))            # red leather cover
+    for side in (0, 1):
+        pg = paper(640, 800, seed=11 + side).convert('RGBA'); im.alpha_composite(pg, (50 + side * 660, 60))
+    d = ImageDraw.Draw(im); random.seed(9)
+    for side in (0, 1):
+        x0 = 100 + side * 660
+        d.text((x0, 100), ['CHAPTER I', 'CHAPTER II'][side], font=f(SER, 38), fill=(150, 20, 18))
+        for r in range(22):
+            y = 180 + r * 30; L = random.randint(430, 540)
+            d.line((x0, y, x0 + L, y), fill=(110, 95, 80), width=8)
+    d.line((w / 2, 60, w / 2, h - 40), fill=(90, 70, 50), width=6)
+    im.save(f'{W}/bible.png')
+
+
 if __name__ == '__main__':
     if not os.path.exists(f'{W}/notice.png'): notice()
+    if not os.path.exists(f'{W}/chalkboard.png'): chalkboard()
+    if not os.path.exists(f'{W}/newspaper.png'): newspaper()
+    if not os.path.exists(f'{W}/bible.png'): bible()
