@@ -31,4 +31,8 @@ Works: getting up, smile, walk back, new cup. Corrected: hand into the cup (fix 
 Still incomplete / limitation: faces are MakeHuman-grade (no facial mocap); expressions are simple but match each beat.
 
 ## Whole-video checks
-(filled in after the final assembly: contact sheet, loudness, ffprobe, size)
+Final file out/Spotlight.mp4 (Dec 11 09:40 UTC) - PASS
+- Contact sheet every 0.75 s: captions in the lower safe zone, thought bubbles / "ALL EYES ON YOU?" / "THE SPOTLIGHT EFFECT" never overlap captions or faces.
+- Sound sync: slip squeak, butt thud and tray crash on their frames; footsteps re-generated from the final bake (work/feet.json).
+- Loudness: -14.0 LUFS integrated, -2.0 dBTP.
+- Encode: H.264 Main 4.1, 1080x1920, 24 fps, AAC, 57.6 s, 34.3 MB (<= 40 MB).
