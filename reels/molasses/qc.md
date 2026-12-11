@@ -9,3 +9,5 @@ artifacts, text overlap, VO match, SFX sync. Renders: 40 % / 12 spp Cycles, upsc
 | map | 5.65-9.2 | zoom US -> MA -> Boston, pin + date card | - | PASS (sample) |
 | tank | 9.2-12.6 | groan, rivets pop bottom-up f28-44, 4 plates curl open f46, wave out at 8 m/s | - | PASS: rupture reads clearly, no gaps/holes in tank |
 | speed | 14.95-17.15 | camera tracks the front at ~35 mph; posts, cobbles and facades streak past (motion blur) | - | PASS; limit: wave top reads as a smooth blob (procedural, not a fluid sim) |
+| crush | 17.15-18.3 | house racks downstream from f31, folds f47, 10 boards thrown | - | FIXED then PASS: dark seam lines (coplanar floor/corner faces) removed in street.py and re-rendered; dark el-deck corner hidden by a 1.14x punch-in (edit.py ZOOM) |
+| el | 18.3-20.0 | columns buckle, girders sag ~3.8 m and bow; wave engulfs; barrels roll | - | PASS: bend clearly visible, no gaps between segments |
