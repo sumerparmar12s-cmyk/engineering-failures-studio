@@ -19,3 +19,16 @@ artifacts, text overlap, VO match, SFX sync. Renders: 40 % / 12 spp Cycles, upsc
 | drip | 12.6-14.95 | macro: slow dark ribbon from the seam lip into the tin (sells "molasses is slow" before the NOPE card) | same hand fit as leak (no fingers inside the tin) | FIXED then PASS: faceted tin, floating seam rivets, wood-grain-looking run plane and a too-thin ribbon fixed; re-rendered |
 | rescuewide | 30.0-33.9 | rising wide of the same rescue (dark, somber) under the el shadow; counters 21 / ~150 sit above the figures | same rig as rescue (held gap 1.2 mm) | PASS (re-rendered with the rescue fixes); counters above the figures, no overlap |
 | stamp | 41.0-45.6 | clerk cups the stamp knob, presses at t1.45-1.95 (thump at 42.45-42.5), lifts it away to the left; red APPROVED / ENGINEER ink on the tank drawing | knob: min -2 mm, 0 verts inside; stamp face gap 0 while pressing; left palm on paper +1.3..+3.4 mm | FIXED then PASS: lifted stamp blocked the seal (now moves away from the lens); overlay seal read pink/glassy, now inked into the paper texture; re-rendered |
+| today | 45.6-52.5 | slow push down sunny Commercial St, trees, no wave; "COMMERCIAL ST TODAY" + "LOCAL LORE" pills | - | PASS |
+
+## Whole-video checks (out/final.mp4)
+- 0.75 s contact sheet of the final reviewed: no black frames, no stray corners (crush punch-in works), every caption a 2-3 word pill.
+- Text overlap: captions at y 1410 (1590 on rescue / leak / paint so they stay off hands and faces); counters and pills sit above subjects; no text on text.
+- VO sync: crushed@17.2 on the crush cut, bent@18.3 on the el, tipped@20.02 on the streetcar, glue@26.4 on the rescue, painted@38.2 on the paint stroke, Engineers@43.7 after the stamp at 42.45.
+- SFX sync: rivet pops f28-44 of the tank, tear on "split" (10.7), braam on NOPE (14.42), timber crack on the crush, steel groan on the el, crash on the tip, drips in the quiet, thump on the stamp press, summer street at the end.
+- Loudness -14.0 LUFS, true peak -1.5 dBTP; music 20-25 dB under the voice and ducked.
+- File: 1080x1920, 30 fps, H.264 Main 4.1 + AAC 192 k, 52.5 s, 35.4 MB.
+
+## Honest limits
+Procedural wave (not a fluid sim) reads a little blobby in the speed shot; the flat molasses pool looks somewhat like a glossy floor;
+no horses or crowds; mid-distance faces; 40 % renders upscaled to 1080x1920; leak captions sit over the figure's legs (whole frame is the figure).
