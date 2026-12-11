@@ -111,26 +111,33 @@ def build_street():
         y = -30.0; i = 0
         while y < 125:
             w = random.uniform(7, 13); h = random.choice((12.5, 14.0, 15.5, 17.0)); fl = 4 if h < 15 else 5
+            if SHOT == 'crush' and side > 0 and y + w > 8.5 and y < 20.5:
+                y += w + 0.02; i += 1; continue
             building(f'b{side}_{i}', side, y, y + w, h, fl, bricks[(i + (side > 0)) % 3], stores[i % 4], i * 11 + side)
             y += w + 0.02; i += 1
     # Atlantic Ave elevated railway over the left half of the street: steel columns, cross girders, plate girders, ties
-    mb = MB('el', [STEEL, IRON])
+    mb = MB('el', [STEEL, IRON]); ms = MB('elsec', [STEEL, IRON])
+    sec = (lambda y: 0.4 < y < 32.6) if SHOT == 'el' else (lambda y: False)
+    def run(x0, x1, z0, z1, mi):                         # long member: static outside the section, 0.75 m segments inside
+        if SHOT != 'el': mb.box(x0, x1, -40, 140, z0, z1, mi); return
+        mb.box(x0, x1, -40, 0.4, z0, z1, mi); mb.box(x0, x1, 32.6, 140, z0, z1, mi)
+        for j in range(44): ms.box(x0, x1, 0.4 + j * 0.75, 0.4 + (j + 1) * 0.75, z0, z1, mi)
     for k in range(-3, 13):
-        y = k * 11.0
+        y = k * 11.0; m = ms if sec(y) else mb
         for x in (-6.4, -0.9):
-            mb.box(x - 0.18, x + 0.18, y - 0.18, y + 0.18, 0.0, 5.6, 0)                    # column
-            mb.box(x - 0.32, x + 0.32, y - 0.32, y + 0.32, 0.0, 0.35, 0)                   # base
-        mb.box(-6.8, -0.5, y - 0.25, y + 0.25, 5.6, 6.4, 0)                                 # cross girder
+            for z in range(7): m.box(x - 0.18, x + 0.18, y - 0.18, y + 0.18, z * 0.8, (z + 1) * 0.8, 0)   # column
+            m.box(x - 0.32, x + 0.32, y - 0.32, y + 0.32, 0.0, 0.35, 0)                   # base
+        m.box(-6.8, -0.5, y - 0.25, y + 0.25, 5.6, 6.4, 0)                                  # cross girder
     for x in (-5.6, -1.7):
-        mb.box(x - 0.15, x + 0.15, -40, 140, 6.4, 7.9, 0)                                   # plate girder web
-        mb.box(x - 0.3, x + 0.3, -40, 140, 7.9, 8.0, 0); mb.box(x - 0.3, x + 0.3, -40, 140, 6.3, 6.4, 0)
+        run(x - 0.15, x + 0.15, 6.4, 7.9, 0)                                                # plate girder web
+        run(x - 0.3, x + 0.3, 7.9, 8.0, 0); run(x - 0.3, x + 0.3, 6.3, 6.4, 0)
         for j in range(-80, 280):
-            yy = j * 0.6; mb.box(x - 0.22, x + 0.22, yy - 0.03, yy + 0.03, 6.4, 7.9, 0)      # stiffeners
+            yy = j * 0.6; (ms if sec(yy) else mb).box(x - 0.22, x + 0.22, yy - 0.03, yy + 0.03, 6.4, 7.9, 0)      # stiffeners
     for j in range(-70, 230):
-        yy = j * 0.75; mb.box(-6.2, -1.1, yy - 0.11, yy + 0.11, 8.0, 8.18, 1)               # ties
+        yy = j * 0.75; (ms if sec(yy) else mb).box(-6.2, -1.1, yy - 0.11, yy + 0.11, 8.0, 8.18, 1)               # ties
     for x in (-4.4, -2.9):
-        mb.box(x - 0.04, x + 0.04, -40, 140, 8.18, 8.33, 1)                                 # rails on the el
-    mb.done()
+        run(x - 0.04, x + 0.04, 8.18, 8.33, 1)                                              # rails on the el
+    mb.done(); global ELSEC; ELSEC = ms.done()
     # lamp posts and props on the sidewalks
     mb = MB('lamps', [IRON, GLASS])
     for k in range(-2, 11):
@@ -170,6 +177,138 @@ elif SHOT == 'front':
     lib.key(cam, 'location', [(0, (3.3, -2.0, 0.28)), (90, (3.2, -3.0, 0.42))])
     lib.key(tgt, 'location', [(0, (2.4, 6, 0.95)), (90, (2.4, 3, 1.3))])
     lib.shake(cam, 0.002, 12, 5)
+
+
+def sm(u):
+    u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
+DEFORM = []                                       # callables(frame) run before the wave update
+if SHOT == 'speed':
+    # S4b: side tracking shot that keeps pace with the front (~35 mph = 15.6 m/s)
+    W.HS = 1.7
+    W.front_path = lambda f: 70.0 - 15.6 * f / 30.0
+    cam.data.lens = 22; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5   # camera blur sells the speed
+    for f in range(0, 76, 3):
+        F = W.front_path(f)
+        cam.location = (6.0, F - 10.0 + 0.4 * math.sin(f * 0.37), 3.0 + 0.03 * math.sin(f * 1.7)); cam.keyframe_insert('location', frame=f)
+        tgt.location = (0.5, F + 3.0, 1.0); tgt.keyframe_insert('location', frame=f)
+elif SHOT == 'crush':
+    # S5a: a two-storey wooden building racks downstream and folds as the front hits it
+    W.HS = 2.0
+    W.front_path = lambda f: 30.0 - 9.5 * f / 30.0           # front reaches the building (y 9-20) around f 30-60
+    WOODS = lib.pbr('woodcr', 'weathered_plank_siding', 0.8, paint=(0.3, 0.22, 0.14))
+    mb = MB('woodhouse', [WOODS, GLASS, TRIMW])
+    x0, x1, y0, y1, H = 7.2, 13.0, 9.0, 20.0, 8.2
+    for (a, b, c, d) in ((x0, x0 + 0.12, y0, y1), (x1 - 0.12, x1, y0, y1), (x0, x1, y0, y0 + 0.12), (x0, x1, y1 - 0.12, y1)):
+        zz = 0.0
+        while zz < H - 0.01:                                  # walls built from 0.4 m board courses (they bend as boards)
+            mb.box(a, b, c, d, zz, min(H, zz + 0.4), 0); zz += 0.4
+    for fl in (2.8, 5.6): mb.box(x0, x1, y0, y1, fl - 0.12, fl, 0)
+    mb.box(x0 - 0.25, x1, y0 - 0.25, y1 + 0.25, H, H + 0.25, 2)              # cornice / roof
+    for fz in (1.0, 3.6, 6.4):
+        yy = y0 + 1.0
+        while yy < y1 - 1.6:
+            mb.box(x0 - 0.04, x0 + 0.02, yy, yy + 1.0, fz, fz + 1.7, 1)       # windows on the street face
+            mb.box(x0 - 0.09, x0, yy - 0.08, yy + 1.08, fz - 0.1, fz, 2); yy += 2.2
+    house = mb.done()
+    mb2 = MB('backblock', [BR2, WALK]); mb2.box(13.0, 24.0, 7.0, 22.0, 0.0, 13.5, 0); mb2.box(7.2, 24.0, 7.0, 22.0, -0.3, 0.02, 1); mb2.done()   # brick block behind the wooden house
+    me = house.data; base = [v.co.copy() for v in me.vertices]
+    def crush(f):
+        b = sm((f - 31) / 24.0); b2 = sm((f - 47) / 18.0)
+        for v, c in zip(me.vertices, base):
+            h = c.z / H; ly = (y1 - c.y) / (y1 - y0)
+            n = noise.noise(Vector((c.x * 0.7, c.y * 0.7, c.z * 0.7)))
+            v.co = (c.x + 1.4 * b * h + 0.25 * b * n,
+                    c.y - 2.6 * b * h ** 1.3 - 0.6 * b2 * h,
+                    c.z * (1 - 0.48 * b2 * (0.6 + 0.4 * ly)) + 0.2 * b * n * h)
+        me.update()
+    DEFORM.append(crush)
+    # loose boards thrown out at impact
+    random.seed(11); BOARDS = []
+    for k in range(10):
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (0.03, 1.4, 0.2); o.data.materials.append(WOODS)
+        p0 = Vector((x0 + 0.05, random.uniform(y0 + 4, y1), random.uniform(1, 7)))
+        BOARDS.append((o, p0, Vector((random.uniform(-3.5, -1), random.uniform(-6, -2), random.uniform(1, 4))), random.uniform(34, 42),
+                       Vector([random.uniform(-6, 6) for _ in range(3)])))
+    def boards(f):
+        for o, p0, v, t0, w in BOARDS:
+            t = max(0.0, (f - t0) / 30.0)
+            o.location = p0 + v * t + Vector((0, 0, -4.9 * t * t)); o.location.z = max(o.location.z, 0.03)
+            o.rotation_euler = (w * t)[:]
+    DEFORM.append(boards)
+    cam.data.lens = 26
+    lib.key(cam, 'location', [(0, (-3.6, 1.0, 1.7)), (75, (-4.2, -0.5, 1.9))])
+    lib.key(tgt, 'location', [(0, (8.0, 15.0, 3.6)), (75, (8.5, 12.5, 3.0))])
+    lib.shake(cam, 0.004, 13, 7)
+elif SHOT == 'el':
+    # S5b: the wave knocks out two el columns; the girders sag and twist between y 0 and 33
+    W.HS = 2.0
+    W.front_path = lambda f: 34.0 - 10.0 * f / 30.0
+    me = ELSEC.data; base = [v.co.copy() for v in me.vertices]
+    if os.environ.get('ELRED'): me.materials[0] = lib.flat('dbgred', (0.8, 0, 0), 0.5); me.materials[1] = me.materials[0]
+    def elbend(f):
+        b = sm((f - 36) / 20.0) * (1 + 0.06 * math.sin(max(0, f - 56) * 0.9) * math.exp(-max(0, f - 56) / 10))
+        if os.environ.get('ELB'): b = float(os.environ['ELB'])
+        for v, c in zip(me.vertices, base):
+            u = math.sin(math.pi * min(1, max(0, c.y / 33.0)))
+            col = c.z < 5.6
+            if col:
+                h = c.z / 5.6; ym = round(c.y / 11.0) * 11.0; uc = math.sin(math.pi * ym / 33.0)
+                v.co = (c.x + 2.0 * b * uc * h, c.y - 2.4 * b * h ** 1.3, c.z - 3.8 * b * uc * h ** 2)
+            else:
+                v.co = (c.x + 2.0 * b * u + 0.2 * b * u * (c.z - 7), c.y - 1.6 * b * u * u, c.z - 3.8 * b * u - 0.25 * b * u * (c.x + 3.6))
+        me.update()
+    DEFORM.append(elbend)
+    cam.data.lens = 20
+    for f in range(0, 79, 3):                         # camera backs away down the street, staying ahead of the front
+        cy = 15.0 - 0.15 * f
+        cam.location = (4.4, cy, 1.3); cam.keyframe_insert('location', frame=f)
+        tgt.location = (-2.6, cy + 8.0, 6.4); tgt.keyframe_insert('location', frame=f)
+    fill = bpy.data.objects.new('elfill', bpy.data.lights.new('elfill', 'AREA')); sc.collection.objects.link(fill)
+    fill.data.energy = 6000; fill.data.size = 14; fill.data.color = (1.0, 0.92, 0.82)
+    fill.location = (5.5, 8.0, 0.4); fill.rotation_euler = (math.radians(-110), 0, math.radians(-60))   # bounce light from the sunlit street
+    lib.shake(cam, 0.004, 13, 9)
+elif SHOT == 'car':
+    # S5c: a 1919 streetcar on the right-lane track is shoved and tipped about its far rail
+    W.HS = 2.0
+    W.front_path = lambda f: 36.0 - 10.0 * f / 30.0
+    GRN = lib.flat('cargreen', (0.05, 0.12, 0.07), 0.45); CRM = lib.flat('carcream', (0.62, 0.55, 0.4), 0.5)
+    RED = lib.flat('carred', (0.35, 0.05, 0.03), 0.5)
+    mb = MB('streetcar', [GRN, CRM, GLASS, IRON, RED])
+    cx, L, Wd = 2.42, 12.0, 2.4; ya, yb = 10.0, 10.0 + L
+    mb.box(cx - Wd / 2, cx + Wd / 2, ya, yb, 0.75, 1.75, 0)                     # lower panels
+    mb.box(cx - Wd / 2 - 0.02, cx + Wd / 2 + 0.02, ya, yb, 1.75, 1.85, 4)        # belt rail
+    mb.box(cx - Wd / 2, cx + Wd / 2, ya, yb, 2.75, 3.05, 1)                      # letterboard
+    yy = ya + 0.3
+    while yy < yb - 0.3:                                                     # window posts + glass
+        mb.box(cx - Wd / 2, cx + Wd / 2, yy, yy + 0.12, 1.85, 2.75, 1)
+        mb.box(cx - Wd / 2 + 0.03, cx + Wd / 2 - 0.03, yy + 0.12, yy + 0.92, 1.85, 2.75, 2); yy += 0.92
+    mb.box(cx - Wd / 2, cx + Wd / 2, yy, yb, 1.85, 2.75, 1)
+    mb.box(cx - Wd / 2 - 0.08, cx + Wd / 2 + 0.08, ya - 0.1, yb + 0.1, 3.05, 3.15, 1)   # roof
+    mb.box(cx - 0.6, cx + 0.6, ya + 0.8, yb - 0.8, 3.15, 3.45, 1)               # clerestory
+    mb.box(cx - 0.07, cx + 0.07, ya + 3, yb - 4, 3.45, 3.55, 3)                 # trolley pole base
+    for (a, b) in ((ya, ya + 2.2), (yb - 2.2, yb)):
+        mb.box(cx - 0.9, cx + 0.9, a + 0.2, b - 0.2, 0.25, 0.75, 3)             # trucks
+    mb.box(cx - Wd / 2 + 0.1, cx + Wd / 2 - 0.1, ya - 0.9, ya, 0.75, 1.0, 3)    # platforms / steps
+    mb.box(cx - Wd / 2 + 0.1, cx + Wd / 2 - 0.1, yb, yb + 0.9, 0.75, 1.0, 3)
+    car = mb.done()
+    for (a, b) in ((ya, ya + 2.2), (yb - 2.2, yb)):
+        for yw in (a + 0.5, b - 0.5):
+            for xw in (1.7, 3.135):
+                bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.42, depth=0.1, location=(xw, yw, 0.42), rotation=(0, math.pi / 2, 0))
+                w_ = bpy.context.object; w_.data.materials.append(IRON); w_.parent = car
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.025, depth=4.5); pole = bpy.context.object
+    pole.data.materials.append(IRON); pole.location = (cx, ya + 5.5, 4.4); pole.rotation_euler = (math.radians(-72), 0, 0); pole.parent = car
+    piv = bpy.data.objects.new('carpiv', None); sc.collection.objects.link(piv); piv.location = (3.35, (ya + yb) / 2, 0.0)
+    car.parent = piv; car.location = (-3.35, -(ya + yb) / 2, 0.0)
+    def tip(f):
+        a = sm((f - 40) / 10.0) * 0.12 + sm((f - 48) / 20.0) * 0.88
+        piv.rotation_euler = (0, math.radians(74) * a, math.radians(-7) * a)
+        piv.location = (3.35 + 1.4 * a, (ya + yb) / 2 - 2.6 * sm((f - 40) / 30.0), 0.05 * math.sin(math.pi * a))
+    DEFORM.append(tip)
+    cam.data.lens = 28
+    lib.key(cam, 'location', [(0, (-0.6, 3.0, 1.35)), (75, (-0.9, 1.0, 1.5))])
+    lib.key(tgt, 'location', [(0, (2.8, 15.0, 2.0)), (75, (3.6, 13.0, 1.6))])
+    lib.shake(cam, 0.004, 13, 11)
 
 def smooth(a, b, f):
     u = max(0.0, min(1.0, (f - a) / (b - a))); return u * u * (3 - 2 * u)
@@ -225,6 +364,7 @@ def add_people():
 
 if SHOT == 'street' and not NOPEOPLE:
     MOVERS = add_people()
+sc.cycles.use_persistent_data = os.environ.get("NOPERSIST") != "1"
 cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = 5.6
 if os.environ.get('QACAM'):                     # QA close-up camera: "x,y,z,tx,ty,tz[,lens]"
     q = [float(v) for v in os.environ['QACAM'].split(',')]
@@ -232,7 +372,10 @@ if os.environ.get('QACAM'):                     # QA close-up camera: "x,y,z,tx,
         if o.animation_data: o.animation_data_clear()
     cam.location = q[:3]; tgt.location = q[3:6]; cam.data.lens = q[6] if len(q) > 6 else 50; cam.data.dof.use_dof = False
 
-bpy.app.handlers.frame_change_pre.append(lambda s, d=None: wave.update(s.frame_current))
+def _upd(s_, d=None):
+    for fn in DEFORM: fn(s_.frame_current)
+    wave.update(s_.frame_current)
+bpy.app.handlers.frame_change_pre.append(_upd)
 
 
 def frames(s):
@@ -240,6 +383,15 @@ def frames(s):
     a, _, b = s.partition('-'); return list(range(int(a), int(b or a) + 1))
 
 
+if os.environ.get("CHK"):
+    o = bpy.data.objects["elsec"]; print("NV", len(o.data.vertices))
+    for ob in bpy.data.objects:
+        if ob.type == "MESH" and ob.data.vertices and min((ob.matrix_world @ v.co - Vector((-0.72, 11.18, 5.6))).length for v in ob.data.vertices) < 0.05: print("HAS", ob.name)
+    i = min(range(len(o.data.vertices)), key=lambda k: (o.data.vertices[k].co - Vector((-0.72, 11.18, 5.6))).length)
+    for f in (0, 60):
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); oe = o.evaluated_get(dg)
+        print("CHKF", f, [round(x,2) for x in o.data.vertices[i].co], [round(x,2) for x in oe.data.vertices[i].co], o.hide_render, o.users_collection[0].name)
+    sys.exit(0)
 os.makedirs(OUT, exist_ok=True)
 for f in frames(FR):
     p = f'{OUT}/f_{f:04d}.jpg'
