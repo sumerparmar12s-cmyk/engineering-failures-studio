@@ -50,6 +50,7 @@ RP.apply('final'); RP.render_range(0, 90, 'work/frames')
 | `materials.py` | the material library (each function = one material; `LIBRARY` lists them) |
 | `anim.py` | camera moves (path, push-in, pull-back reveal, orbit, crane, impact shake, hand-held), effects (smouldering fire, campfire, smoke plume, ground vent, dust puff, fade, falling pieces, vanish) |
 | `mocap.py` | `Poser`: root, aim, two-bone IK for arms/legs, finger grip, keying; CMU BVH retargeting (`Clip`) |
+| `grip.py` | `place_hand` (palm centre on a target with finger direction + palm normal), `palm()`, weight-based `_hand_verts`, `hand_gap` KD-tree skin distance: fit loops for measured contact (tested on Molasses: handshake 1.2 mm, can -5.4 mm, pole, stamp knob) |
 | `human.py` | MakeHuman (MPFB, CC0) character builder |
 | `render_presets.py` | preview / final / final_gpu / still + GPU auto-detect + resume-safe frame loop |
 | `phget.py` | Poly Haven downloader (used by fetch_assets.py) |
@@ -86,7 +87,7 @@ used only in close-ups where they matter.
 | Walk / run / jump / turn | CMU mocap BVH -> `mocap.Clip` -> `Poser.from_clip` on the MPFB 'default' rig, baked to Blender Actions | 🔧 walk tested earlier; library of actions 🗓 |
 | Step, fall, hang, reach, grab-and-pull (2 people) | keyed `Poser` poses with IK (Centralia `yard.py`) | 🔧 being tested in Centralia |
 | Foot contact / sliding | foot IK targets locked to the ground while in contact; QA script measures foot drift per contact | 🗓 |
-| Hands / fingers | `Poser.grip(side, amount)`, IK wrist targets on the object surface; grip presets (hook grip, fist, tool, pinch) | 🔧 |
+| Hands / fingers | `Poser.grip(side, amount)` + `grip.py` measured palm placement and skin-distance fit loops (Molasses reel: handshake, tin can, paint pole, stamp knob, palms on plank/paper) | ✅ |
 | Face | MPFB default rig face bones: blink, eye look-at, jaw, brows -> subtle fear / surprise / pain presets | 🗓 |
 | Cloth / hair | Blender cloth on MPFB clothes for hero close-ups; hair sway as damped secondary motion | 🗓 |
 | Ground collapse / debris | keyed gravity + tumble (`anim.falling_pieces`); Blender rigid-body bake for collisions | ✅ keyed · 🗓 rigid-body preset |

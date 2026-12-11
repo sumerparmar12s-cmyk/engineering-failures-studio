@@ -359,18 +359,21 @@ if SHOT in ('rescue', 'rescuewide'):
     RESCUE = rescue.build(sc, MOL, PLANK, y=6.0)
     # meniscus where the molasses meets the trapped man's waist + his sinking left arm; strands from the lifted right arm
     bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.22, major_segments=48, minor_segments=12); ring = bpy.context.object
-    ring.data.materials.append(MOL); ring.scale = (0.2, 0.25, 0.25)
+    ring.data.materials.append(PMOL); ring.scale = (0.12, 0.17, 0.06)   # low meniscus in the pool's own material (a fat MOL torus read as a rubber ring)
     for pp in ring.data.polygons: pp.use_smooth = True
     bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.3, major_segments=24, minor_segments=8); ring2 = bpy.context.object
-    ring2.data.materials.append(MOL); ring2.scale = (0.07, 0.07, 0.07)
+    ring2.data.materials.append(PMOL); ring2.scale = (0.065, 0.065, 0.035)
     bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=1, depth=1); strand = bpy.context.object; strand.data.materials.append(MOL)
+    ring.hide_render = ring2.hide_render = True   # QA: at this scale the meniscus tori read as black hoops, so they are left out
     man = RESCUE['man']
     def goo(f):
         t = f / 15.0; b = man.pose.bones; M = man.matrix_world
-        pv = M @ b['root'].head; ring.location = (pv.x, pv.y, SURF + 0.02)
+        r0 = M @ b['root'].head; r1 = M @ b['spine01'].head                      # where the torso crosses the surface
+        k = (SURF - r0.z) / max(1e-4, (r1.z - r0.z)); pv = r0.lerp(r1, max(0.0, min(1.0, k))); ring.location = (pv.x, pv.y, SURF + 0.005)
+        if os.environ.get('RDBG'): print('RDBG', f, {n: tuple(round(x, 2) for x in (M @ b[n].head)) for n in ('root', 'pelvis.L', 'spine05', 'spine01', 'neck01', 'wrist.L', 'wrist.R', 'upperleg01.L', 'foot.L')}, 'ring', tuple(round(x,2) for x in pv))
         la = M @ b['lowerarm01.L'].head; lw = M @ b['wrist.L'].head
         k = (SURF - lw.z) / max(1e-4, (la.z - lw.z)); k = max(0.0, min(1.0, k)); pt = lw.lerp(la, k)
-        ring2.location = (pt.x, pt.y, SURF + 0.01)
+        ring2.location = (pt.x, pt.y, SURF + 0.004)
         # strand: from the underside of the right forearm down to the surface; thins and snaps as the arm rises
         fa = (M @ b['lowerarm01.R'].head).lerp(M @ b['wrist.R'].head, 0.55) + Vector((0, 0, -0.035))
         base = Vector((fa.x + 0.05, fa.y, SURF)); L = fa.z - SURF
@@ -387,8 +390,9 @@ if SHOT == 'aftermath':
 elif SHOT == 'rescue':
     # S7 (15 fps): side medium on the plank rescue, pushing in to the hands as they meet
     cam.data.lens = 40
-    lib.key(cam, 'location', [(0, (0.1, 2.2, 1.55)), (36, (0.3, 3.3, 1.6)), (82, (0.35, 3.6, 1.62))])
-    lib.key(tgt, 'location', [(0, (0.0, 6.0, 1.2)), (36, (0.05, 6.0, 1.25)), (82, (0.0, 6.0, 1.3))])
+    # higher, looking down onto the hands: a grazing camera turned the pool into a bright sky-reflection strip
+    lib.key(cam, 'location', [(0, (0.55, 2.6, 2.25)), (36, (0.6, 3.4, 2.1)), (82, (0.6, 3.7, 2.05))])
+    lib.key(tgt, 'location', [(0, (0.15, 6.0, 1.15)), (36, (0.2, 6.0, 1.2)), (82, (0.2, 6.0, 1.25))])
     lib.shake(cam, 0.0015, 10, 4)
 elif SHOT == 'rescuewide':
     # S8 (15 fps): high wide, slowly rising, the rescue small in a flooded street

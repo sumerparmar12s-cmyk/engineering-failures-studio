@@ -45,10 +45,17 @@ lib.box('backwall', -6, 6, 2.2, 2.3, 0, 3.2, lib.flat('plaster', (0.55, 0.5, 0.4
 PAPER = img_mat('paper', f'{R}/work/drawing.png', rough=0.85)
 bpy.ops.mesh.primitive_plane_add(size=1); paper = bpy.context.object; paper.scale = (0.72, 0.51, 1); paper.location = (0.0, 0.08, TOP + 0.0006)
 paper.data.materials.append(PAPER)
+_pt = PAPER.node_tree; _p0 = next(n for n in _pt.nodes if n.type == 'TEX_IMAGE')
+_p1 = _pt.nodes.new('ShaderNodeTexImage'); _p1.image = bpy.data.images.load(f'{R}/work/drawing_sealed.png')
+_pm = _pt.nodes.new('ShaderNodeMix'); _pm.data_type = 'RGBA'; _pm.name = 'reveal_p'; _pm.inputs[0].default_value = 0.0
+_pt.links.new(_p0.outputs['Color'], _pm.inputs[6]); _pt.links.new(_p1.outputs['Color'], _pm.inputs[7]); _pt.links.new(_pm.outputs[2], _pt.nodes['Principled BSDF'].inputs['Base Color'])
 SEALM = img_mat('sealink', f'{R}/work/seal.png', alpha=True, rough=0.6)
+_t = SEALM.node_tree; _g = _t.nodes.new('ShaderNodeGamma'); _g.inputs[1].default_value = 2.2   # deeper ink (it read pink under the bright desk light)
+_tx = next(n for n in _t.nodes if n.type == 'TEX_IMAGE'); _t.links.new(_tx.outputs['Color'], _g.inputs[0]); _hs = _t.nodes.new('ShaderNodeHueSaturation'); _hs.inputs['Value'].default_value = 0.8; _hs.inputs['Saturation'].default_value = 1.2
+_t.links.new(_g.outputs[0], _hs.inputs['Color']); _t.links.new(_hs.outputs[0], _t.nodes['Principled BSDF'].inputs['Base Color'])   # AgX turns a bright red pink
 SEALM.blend_method = 'BLEND' if hasattr(SEALM, 'blend_method') else None
 bpy.ops.mesh.primitive_plane_add(size=1); sealp = bpy.context.object; sealp.scale = (0.055, 0.055, 1)
-SEAL_XY = Vector((0.27, -0.1)); sealp.location = (SEAL_XY.x, SEAL_XY.y, TOP + 0.0012); sealp.data.materials.append(SEALM)
+SEAL_XY = Vector((0.27, -0.1)); sealp.location = (SEAL_XY.x, SEAL_XY.y, TOP + 0.003); sealp.data.materials.append(SEALM)
 # the stamp: turned wooden knob + neck, wooden block, rubber face
 SW = lib.flat('stampwood', (0.28, 0.15, 0.07), 0.45); RUB = lib.flat('rubber', (0.25, 0.04, 0.04), 0.8)
 stamp = bpy.data.objects.new('stamp', None); sc.collection.objects.link(stamp)
@@ -79,7 +86,7 @@ def stamp_h(t):
 
 
 def stamp_xy(t):
-    return SEAL_XY + Vector((0.06, -0.04)) * sm((t - 2.2) / 0.8)
+    return SEAL_XY + Vector((-0.2, -0.06)) * sm((t - 2.1) / 0.9)       # aside to the clerk's left, away from the lens (QA: it blocked the seal)
 
 
 def lean_spine(P, deg):
@@ -122,7 +129,8 @@ def update(f):
         dz = 0.002 - lpalm_paper()
         if abs(dz) < 0.002: break
         lz += dz * 1.2
-    rv = SEALM.node_tree.nodes['reveal']; rv.inputs[1].default_value = 1.0 if t >= 1.95 else 0.0
+    rv = SEALM.node_tree.nodes['reveal']; rv.inputs[1].default_value = 0.0      # seal is inked into the paper texture instead (QA: the overlay plane read pink/glassy)
+    PAPER.node_tree.nodes['reveal_p'].inputs[0].default_value = 1.0 if t >= 1.95 else 0.0
 
 
 def qa(f):

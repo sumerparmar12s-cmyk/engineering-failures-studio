@@ -35,13 +35,19 @@ def drawing(path):
 
 
 def seal(path):
-    S = 1024; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); red = (176, 28, 30, 235)
+    S = 1024; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); red = (196, 18, 22, 255)            # strong ink so it reads over the printed title block
     d.ellipse([30, 30, S - 30, S - 30], outline=red, width=34); d.ellipse([120, 120, S - 120, S - 120], outline=red, width=12)
-    d.text((S / 2, S / 2 - 70), 'APPROVED', fill=red, font=font(150, True), anchor='mm')
-    d.text((S / 2, S / 2 + 90), 'ENGINEER', fill=red, font=font(96, True), anchor='mm')
+    d.text((S / 2, S / 2 - 70), 'APPROVED', fill=red, font=font(160, True), anchor='mm', stroke_width=6, stroke_fill=red)
+    d.text((S / 2, S / 2 + 90), 'ENGINEER', fill=red, font=font(100, True), anchor='mm', stroke_width=3, stroke_fill=red)
     im.save(path)
 
 
 
 if __name__ == '__main__':
     os.makedirs(f'{R}/work', exist_ok=True); drawing(f'{R}/work/drawing.png'); seal(f'{R}/work/seal.png')
+    # the stamped sheet: seal inked into the paper at the stamp spot (desk.py SEAL_XY (0.27,-0.1), paper 0.72 x 0.51 m centred (0, 0.08))
+    pa = Image.open(f'{R}/work/drawing.png').convert('RGBA'); sl = Image.open(f'{R}/work/seal.png').convert('RGBA')
+    dpx = round(0.055 / 0.72 * pa.width); sl = sl.resize((dpx, dpx), Image.LANCZOS)
+    cx = round((0.27 + 0.36) / 0.72 * pa.width); cy = round((1 - (-0.1 + 0.175) / 0.51) * pa.height)
+    a_ = sl.split()[3].point(lambda v: int(v * 0.92)); sl.putalpha(a_)       # slightly uneven ink coverage
+    pa.alpha_composite(sl, (cx - dpx // 2, cy - dpx // 2)); pa.convert('RGB').save(f'{R}/work/drawing_sealed.png')

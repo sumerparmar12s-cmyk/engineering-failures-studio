@@ -78,3 +78,10 @@ Facts: CREDITS.md (Wikipedia, Britannica, Boston.gov, Mass. State House, History
 | 5.45 / 5.55 | sub drop / whoosh | cut to map |
 | 6.15 / 7.85 / 8.15 | stamp / marker / clock | date card / pin / 12:30 PM |
 | music | original synthesis: C minor tension pulse (96 bpm) under S1, discovery pad on the map, then per section | -21 dB under the voice, ducked |
+
+## 7. As built (final edit, comp/edit.py SHOTS)
+Cold open on the wave close-up (front 0-1.45) -> street wide 1.45-4.0 -> close-up 4.0-5.65 -> map 5.65-9.2 -> tank rupture 9.2-12.6 ->
+drip macro 12.6-14.95 (reuses the leak scene; "YOU'D THINK / NOPE." card) -> speed 14.95-17.15 -> crush 17.15-18.3 (1.14x punch-in) ->
+el 18.3-20.0 -> streetcar 20.0-21.95 -> aftermath 21.95-24.5 -> rescue 24.5-30.0 -> rescue wide 30.0-33.9 (counters) -> leak 33.9-36.85 ->
+paint 36.85-41.0 -> stamp 41.0-45.6 -> Commercial St today 45.6-52.5 (summer, trees, fade to black 51.2).
+Renders: Cycles 40 % / 12 spp, 30 fps action shots, 15 fps calm shots (in-between frames blended in the edit). Mix -14.0 LUFS, peak -1.5 dBFS.

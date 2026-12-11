@@ -35,7 +35,7 @@ CAP = [(0.00, 1.45, 'THAT BROWN WAVE?'), (1.45, 2.62, "IT'S NOT WATER"), (2.66, 
        (36.94, 37.95, 'WHAT DID THEY DO?'), (38.06, 39.25, 'PAINTED IT BROWN'), (39.28, 40.90, 'TO HIDE THE LEAKS'),
        (41.14, 43.50, 'THE RULES CHANGED'), (43.66, 45.50, 'ENGINEERS SIGN OFF'),
        (45.78, 46.58, 'FOR DECADES'), (47.18, 48.50, 'HOT SUMMER DAYS'), (48.58, 50.40, 'STILL SMELLED SWEET')]
-CAP_Y = {}                     # default 1410 (safe zone above the app UI), per-shot overrides after overlap QA
+CAP_Y = {'leak': 1590, 'paint': 1590, 'rescue': 1590}                     # default 1410 (safe zone above the app UI), per-shot overrides after overlap QA
 
 # ------------------------------------------------------------------ 3D frames
 CACHE = {}

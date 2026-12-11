@@ -17,6 +17,7 @@ lib.world('kloofendal_48d_partly_cloudy_puresky_2k.hdr', 0.9, rot=200)
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun)
 sun.data.energy = 3.0; sun.data.angle = math.radians(1.5); sun.data.color = (1.0, 0.93, 0.84)
 sun.rotation_euler = (math.radians(63), 0, math.radians(-25))
+if SHOT in ('leak', 'drip', 'paint'): sun.rotation_euler = (math.radians(58), 0, math.radians(float(os.environ.get('SUNZ', 35))))   # light from the right: keeps the leak out of the figure's shadow
 TR, TH, TC = 13.72, 15.24, Vector((0, 18, 0))        # radius, height, centre
 COURSE = TH / 7
 
@@ -230,6 +231,7 @@ if SHOT in ('leak', 'drip'):
     CR, CH = 0.065, 0.15
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=CR, depth=CH); can = bpy.context.object; can.data.materials.append(TINM)
     bm_ = bmesh.new(); bm_.from_mesh(can.data); top = [f_ for f_ in bm_.faces if f_.normal.z > 0.9]; bmesh.ops.delete(bm_, geom=top, context='FACES'); bm_.to_mesh(can.data); bm_.free()
+    for pp in can.data.polygons: pp.use_smooth = abs(pp.normal.z) < 0.5          # round tin, not faceted (macro)
     sd = can.modifiers.new('s', 'SOLIDIFY'); sd.thickness = 0.003
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=CR - 0.004, depth=0.004); fill = bpy.context.object; fill.data.materials.append(MOL); fill.parent = can
     bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=1, depth=1); ribbon = bpy.context.object; ribbon.data.materials.append(MOL); ribbon.modifiers.new('s', 'SUBSURF').levels = 1
@@ -240,6 +242,9 @@ if SHOT in ('leak', 'drip'):
     # glossy wet run down the wall below the leak
     bpy.ops.mesh.primitive_plane_add(size=1); run = bpy.context.object; run.data.materials.append(MOL)
     run.location = wall_pt(0.02, 0.68, 0.006); run.rotation_euler = (math.pi / 2, 0, 0); run.scale = (0.07, 1.3, 1)
+    if SHOT == 'drip':                                       # macro QA: the MOL-textured run read as a wood board and hid the ribbon;
+        run.hide_render = True                               # the separate seam rivets read as floating buttons
+        for r in RIVETS: r['o'].hide_render = True
     loc_ = people.make('youth', name='local', subdiv=1)
     rig, ms = loc_; P = Poser(rig); body = next(o for o in ms if o.name.endswith('.body'))
     R180 = Matrix.Rotation(math.pi, 3, 'Z')
@@ -267,7 +272,8 @@ if SHOT in ('leak', 'drip'):
         topc = c + Vector((0, CR - 0.02, CH / 2)); a = SRC + Vector((0, -0.012, -0.03))
         L = (a - topc).length; mid = (a + topc) / 2
         ribbon.location = mid; ribbon.rotation_euler = Vector((0, 0, 1)).rotation_difference(a - topc).to_euler()
-        ribbon.scale = (0.0055 + 0.0008 * math.sin(t * 3), 0.0045, 1)
+        rr = 0.0085 if SHOT == 'drip' else 0.0055
+        ribbon.scale = (rr + 0.0008 * math.sin(t * 3), rr * 0.82, 1)
         ribbon.scale.z = L / 2 * 2
         fill.location = (0, 0, -CH / 2 + 0.01 + 0.06 * min(1, t / 5.0))
     def qa_leak(f):
@@ -287,15 +293,16 @@ if SHOT in ('leak', 'drip'):
         cam.data.dof.aperture_fstop = 2.8
 elif SHOT == 'paint':
     # S10 (15 fps): a painter on the ground brushes brown paint up the wall over the leak streaks (long-handled brush)
-    FRESH = lib.flat('freshpaint', (0.15, 0.075, 0.04), rough=0.5)
+    FRESH = lib.flat('freshpaint', (0.2, 0.095, 0.052), rough=0.22)            # same brown as the tank, but wet (glossier)
+    STRK = lib.flat('leakstreak', (0.09, 0.04, 0.016), rough=0.18)
     PR, PL = 0.016, 2.4                                                     # pole radius, length
     bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=PR, depth=PL); pole = bpy.context.object
     pole.data.materials.append(lib.flat('polewood', (0.33, 0.22, 0.12), rough=0.6))
     bpy.ops.mesh.primitive_cube_add(size=1); brush = bpy.context.object; brush.scale = (0.2, 0.05, 0.1); brush.data.materials.append(FRESH)
-    patch_me = bpy.data.meshes.new('patch'); patch = bpy.data.objects.new('patch', patch_me); sc.collection.objects.link(patch); patch_me.materials.append(FRESH)
+    patch_me = bpy.data.meshes.new('patch'); patch = bpy.data.objects.new('patch', patch_me); sc.collection.objects.link(patch); patch_me.materials.append(FRESH); patch.visible_shadow = False   # a 12 mm offset sheet cast a board-like shadow line
     for k_, (xo, z0, z1) in enumerate(((0.02, 0.4, 3.9), (0.13, 0.9, 3.2), (0.27, 0.3, 2.6))):   # dark leak streaks being painted over
-        bpy.ops.mesh.primitive_plane_add(size=1); st_ = bpy.context.object; st_.data.materials.append(MOL)
-        st_.location = wall_pt(xo, (z0 + z1) / 2, 0.007); st_.rotation_euler = (math.pi / 2, 0, xo / TR); st_.scale = (0.07 + 0.015 * k_, z1 - z0, 1)
+        bpy.ops.mesh.primitive_plane_add(size=1); st_ = bpy.context.object; st_.data.materials.append(STRK); st_.visible_shadow = False
+        st_.location = wall_pt(xo, (z0 + z1) / 2, 0.003); st_.rotation_euler = (math.pi / 2, 0, xo / TR); st_.scale = (0.07 + 0.015 * k_, z1 - z0, 1)
     rig, ms = people.make('painter', name='painter', subdiv=1)
     P = Poser(rig); body = next(o for o in ms if o.name.endswith('.body'))
     R180 = Matrix.Rotation(math.pi, 3, 'Z')
@@ -341,8 +348,8 @@ elif SHOT == 'paint':
         # painted patch grows up to the highest stroke so far
         hmax = max(1.5, max(brush_z(tt / 15.0)[0] for tt in range(0, f + 1))) + 0.05
         patch_me.clear_geometry(); bmp = bmesh.new(); n = 12; rows = []
-        for z in (0.3, hmax):
-            rows.append([bmp.verts.new(wall_pt(BX - 0.22 + 0.44 * i / n, z, 0.012) - TC * 0 ) for i in range(n + 1)])
+        for z in (0.3, hmax):                                                # ragged brushed edge at the top
+            rows.append([bmp.verts.new(wall_pt(BX - 0.22 + 0.44 * i / n, z + (0.06 * math.sin(i * 2.3) * (z > 0.5)), 0.005)) for i in range(n + 1)])
         for i in range(n): bmp.faces.new((rows[0][i], rows[0][i + 1], rows[1][i + 1], rows[1][i]))
         bmp.to_mesh(patch_me); bmp.free()
     def qa_paint(f):

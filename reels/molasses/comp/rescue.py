@@ -48,10 +48,10 @@ def build(sc, MOL, PLANK, y=6.0):
         # ---- trapped man: stands on the cobbles under 0.9 m of molasses, sways, then is drawn toward the plank ----
         Pm.reset()
         sway = 0.04 * math.sin(t * 2.1) * (1 - pull)
-        Pm.root(Rm, Vector((0.78 - 0.12 * pull, y - 0.05 + sway, Pm.root_z + 0.1 * pull)))
+        Pm.root(Rm, Vector((0.78 - 0.12 * pull, y - 0.05 + sway, Pm.root_z - 0.17 + 0.1 * pull)))   # sunk to the waist (feet hidden in the pool)
         lean_spine(Pm, -X, 12 + 6 * math.sin(t * 1.3) * (1 - pull) - 4 * pull, 4)
         # left hand stays under the surface, pressing on the molasses
-        Pm.ik_arm('L', Vector((0.62 - 0.12 * pull, y - 0.38, SURF - 0.05)), Vector((1.5, y - 1.0, 0.8)))
+        Pm.ik_arm('L', Vector((0.62 - 0.12 * pull, y - 0.36, SURF - 0.24)), Vector((1.5, y - 1.0, 0.8)))
         # right hand: rises out of the molasses, reaches, meets G at T_MEET, then holds G
         u = sm((t - 0.3) / (T_MEET - 0.3))
         start = Vector((0.55, y + 0.25, SURF - 0.04))
