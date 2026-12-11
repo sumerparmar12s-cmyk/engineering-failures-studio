@@ -51,6 +51,7 @@ RP.apply('final'); RP.render_range(0, 90, 'work/frames')
 | `anim.py` | camera moves (path, push-in, pull-back reveal, orbit, crane, impact shake, hand-held), effects (smouldering fire, campfire, smoke plume, ground vent, dust puff, fade, falling pieces, vanish) |
 | `mocap.py` | `Poser`: root, aim, two-bone IK for arms/legs, finger grip, keying; CMU BVH retargeting (`Clip`) |
 | `grip.py` | `place_hand` (palm centre on a target with finger direction + palm normal), `palm()`, weight-based `_hand_verts`, `hand_gap` KD-tree skin distance: fit loops for measured contact (tested on Molasses: handshake 1.2 mm, can -5.4 mm, pole, stamp knob) |
+| `posekit.py` | `hand_on_mug` (measured wrap grip, skin gap -3..+4 mm), `lean`, `head_yaw`, `settle_feet` (after a `locomotion.Mover` stop: feet under the hips, pelvis back to standing height), `mug()` (tested on the Christmas-ban reel: family toast, wassail tankards) |
 | `human.py` | MakeHuman (MPFB, CC0) character builder |
 | `render_presets.py` | preview / final / final_gpu / still + GPU auto-detect + resume-safe frame loop |
 | `phget.py` | Poly Haven downloader (used by fetch_assets.py) |

@@ -164,6 +164,7 @@ Used already (do NOT reuse these styles next):
 - "This is X. And this is Y." (Point Roberts/Alaska)
 - Paradox ("bought one city... got the whole territory") (Alaska)
 - Cold open on the climax ("In 1814, British soldiers ate the President's dinner...") (War of 1812)
+- Price shock + time clash ("Merry Christmas!" / "That'll be five shillings.": a 1659 Puritan constable bursts into a modern Christmas and shoves the tree over) (Christmas ban)
 - Mystery question ("Washington, D.C. is not in any state. Why?") (D.C. reel)
 - Object POV / secret code ("See this sign? I-95. That number isn't random. It's a secret code.") (Highway numbers)
 - Character speaks first / argument ("It's exactly noon." "No! It's 12:31!" "Both were right.") (Day of Two Noons)
