@@ -174,6 +174,7 @@ Used already (do NOT reuse these styles next):
 - Inventory hook: huge problem + tiny tools ("This farmer's three-ton tractor was stuck in the mud... and all he had was a rope and a stick.") (Windlass 3D reel)
 - "What if" personal road-trip question ("What if... to get home, in your own state, you first had to drive into another one?") (Kentucky Bend)
 - Step-by-step "directions" hook ("Want to visit this town in Minnesota? Easy. First... leave the United States.") (Northwest Angle)
+- Shock-first cold open: 1 s real 3D physical event, then the line ("One step... and the ground disappeared beneath him.") (Centralia 3D reel; shock = ground gives way / sinkhole)
 Fresh styles to rotate: wrong-answer quiz ("Most Americans think X. Wrong."), countdown/number ("3 mistakes that..."),
 character speaks first (a country says a funny line before narration), myth-bust ("Your history book lied about..."),
 "What if" alternate history, object POV ("This cannonball..."), visual mystery (show a strange map, ask what happened), price/stat shock.
@@ -224,3 +225,18 @@ NEVER copy their look (clay-style characters), catchphrases, topics or scenes: o
 ## STUDIO STANDARD (Dec 10 2026)
 The permanent production standard is `3D_DOCUMENTARY_STUDIO/DOCUMENTATION/MASTER_3D_DOCUMENTARY_PRODUCTION_STANDARD.md`.
 Change vs the older rule above: story-based MUSIC is now used (original or CC0/PD, 20-25 dB under the voice, ducked). Everything else here still applies.
+
+## REEL RECIPE - "Centralia standard" (user, 2026-12-11: apply to EVERY new reel automatically, never ask again)
+1. Shock in the first second: a real photoreal 3D physical event (different shock type from the last reel; log it in HOOK LOG).
+2. Spoken hook on that shot, new hook style each time (check HOOK LOG).
+3. Mystery re-hook: "But X... wasn't the real danger." / an open question.
+4. Map insert: photoreal 3D opening -> zoom to the real place on a satellite map, state/region label + yellow date card.
+5. Myth-bust card: "You'd think X. No." (red X), 2-3 pattern interrupts total.
+6. Visible stakes counter on screen (money, time, depth, people...).
+7. Escalation beat, re-hook every 8-10 s, ~13 VO lines, 35-40 s total, Kokoro am_michael.
+8. Emotional ending that mirrors line 1.
+9. Captions: yellow pills, black bold, 2-3 words, never over text / subject / map lines (place by overlap QA).
+10. Original story music 20-25 dB under the voice + real SFX; -14..-16 LUFS, TP <= -1 dBTP.
+11. Workflow: research (2+ sources) -> script -> 5 s sample of the 3D opening + first map move for OK -> test 3 frames per shot ->
+    full render (40 % scale, 30/15 fps OK) -> 0.75 s contact-sheet QA (overlap, logos, map glitches) -> production_plan.md,
+    qc.md, CREDITS.md -> H.264 Main 4.1 <= 40 MB -> deliver with title, description, hashtags. Replies in US English.
