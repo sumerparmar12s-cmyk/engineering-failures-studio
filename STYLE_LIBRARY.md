@@ -1,6 +1,6 @@
 # Style library: map-explainer reels (learned from reference videos)
 
-> **LANGUAGE RULE (user, 2026-12-10):** Everything in US English: replies to the user, voiceover, captions, labels. No Hindi anywhere.
+> **LANGUAGE RULE (user, updated 2026-12-11):** The VIDEO is in US English (voiceover, captions, labels; no Hindi in the video). Replies to the user and script explanations are in simple HINDI (user: "मुझे इंग्लिश उतना नहीं आता"). Always give every script with a Hindi translation line by line.
 
 ## FORMAT B: 3D X-ray "how it works" short (user, Dec 9 2026) - when the user asks for this look
 Full notes: reels/_refs/xray_howitworks_notes.md. Photoreal Blender scene, see-through cutaway with glowing coloured
