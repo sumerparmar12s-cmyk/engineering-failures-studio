@@ -47,3 +47,6 @@ Rebuild + patch_cup done, check/depth PASS (only small cushion dips). Full rende
 
 ## Dec 10 22:30 UTC
 Found + fixed: lead floated 0.8 m after the fall (floor guard used root-weighted / masked helper verts). Guards now use only rendered vertices. Rebuilt, check/depth PASS (single-table 25 cm = false positive, top view shows feet 10 cm clear). Full render restarted from frame 1, ETA ~11:30 UTC Dec 11.
+
+## Dec 11 09:40 UTC - DONE
+Final video: reels/spotlight/out/Spotlight.mp4 (57.6 s, 34 MB, -14 LUFS). Delivered.
