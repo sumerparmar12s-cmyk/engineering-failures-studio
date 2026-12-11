@@ -310,6 +310,76 @@ elif SHOT == 'car':
     lib.key(tgt, 'location', [(0, (2.8, 15.0, 2.0)), (75, (3.6, 13.0, 1.6))])
     lib.shake(cam, 0.004, 13, 11)
 
+
+POOL_SHOTS = ('aftermath', 'rescue', 'rescuewide')
+RESCUE = None
+if SHOT in POOL_SHOTS:
+    # after the wave: the street is a still, glossy sheet of molasses ~0.9 m deep, with debris
+    for o in [wave.o] + [it['o'] for it in wave.items] + [st['o'] for st in wave.strands] + [b['o'] for b in wave.blobs]:
+        o.hide_render = True; o.hide_viewport = True
+    SURF = 0.9
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=160, y_subdivisions=600, size=1); pool = bpy.context.object
+    PMOL = MOL.copy(); PMOL.name = 'molasses_pool'; nt = PMOL.node_tree
+    for n in nt.nodes:
+        if n.type == 'MAP_RANGE': n.inputs[3].default_value = 0.22; n.inputs[4].default_value = 0.42     # thick, satin rather than mirror
+        if n.type == 'BUMP': n.inputs['Strength'].default_value = 0.45
+        if n.type == 'MAPPING': n.inputs['Scale'].default_value = (14.0, 3.0, 1.0)
+        if n.type == 'VALTORGB': n.color_ramp.elements[0].color = (0.016, 0.006, 0.002, 1); n.color_ramp.elements[1].color = (0.09, 0.035, 0.01, 1)
+    pool.scale = (14.6, 120.0, 1); pool.location = (0, 40.0, SURF); pool.data.materials.append(PMOL)
+    for pp in pool.data.polygons: pp.use_smooth = True
+    tx = bpy.data.textures.new('poolnz', 'CLOUDS'); tx.noise_scale = 0.45; tx.noise_depth = 3
+    dm = pool.modifiers.new('ripple', 'DISPLACE'); dm.texture = tx; dm.strength = 0.06; dm.mid_level = 0.5
+    random.seed(23)
+    for k in range(14):                                   # half-sunk barrels, floating planks
+        bb = W.wooden_barrel(); bb.location = (random.uniform(-6, 6), random.uniform(-4, 60), SURF - 0.25)
+        bb.rotation_euler = (random.uniform(1.2, 1.9), random.uniform(-0.4, 0.4), random.uniform(0, 6.28))
+    for k in range(22):
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (0.22, random.uniform(1.2, 3.0), 0.05)
+        o.location = (random.uniform(-6.5, 6.5), random.uniform(-4, 60), SURF + 0.01); o.rotation_euler = (random.uniform(-0.1, 0.1), random.uniform(-0.15, 0.15), random.uniform(0, 3.14))
+        o.data.materials.append(PLANK)
+    sc.render.fps = 15
+if SHOT in ('rescue', 'rescuewide'):
+    import rescue
+    RESCUE = rescue.build(sc, MOL, PLANK, y=6.0)
+    # meniscus where the molasses meets the trapped man's waist + his sinking left arm; strands from the lifted right arm
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.22, major_segments=48, minor_segments=12); ring = bpy.context.object
+    ring.data.materials.append(MOL); ring.scale = (0.2, 0.25, 0.25)
+    for pp in ring.data.polygons: pp.use_smooth = True
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.3, major_segments=24, minor_segments=8); ring2 = bpy.context.object
+    ring2.data.materials.append(MOL); ring2.scale = (0.07, 0.07, 0.07)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=1, depth=1); strand = bpy.context.object; strand.data.materials.append(MOL)
+    man = RESCUE['man']
+    def goo(f):
+        t = f / 15.0; b = man.pose.bones; M = man.matrix_world
+        pv = M @ b['root'].head; ring.location = (pv.x, pv.y, SURF + 0.02)
+        la = M @ b['lowerarm01.L'].head; lw = M @ b['wrist.L'].head
+        k = (SURF - lw.z) / max(1e-4, (la.z - lw.z)); k = max(0.0, min(1.0, k)); pt = lw.lerp(la, k)
+        ring2.location = (pt.x, pt.y, SURF + 0.01)
+        # strand: from the underside of the right forearm down to the surface; thins and snaps as the arm rises
+        fa = (M @ b['lowerarm01.R'].head).lerp(M @ b['wrist.R'].head, 0.55) + Vector((0, 0, -0.035))
+        base = Vector((fa.x + 0.05, fa.y, SURF)); L = fa.z - SURF
+        life = max(0.0, 1.0 - max(0.0, t - 1.5) / 0.5)
+        r = 0.012 * life * (1.0 - min(1.0, max(0.0, (L - 0.3) / 0.6)))
+        strand.hide_render = r < 0.002 or L < 0.02
+        strand.location = (base + fa) / 2; strand.scale = (max(r, 1e-4), max(r, 1e-4), max(L, 0.01))
+    DEFORM.append(lambda f: (RESCUE['update'](f), goo(f)))
+if SHOT == 'aftermath':
+    # S6 (15 fps): slow descending crane over the still, flooded street
+    cam.data.lens = 28
+    lib.key(cam, 'location', [(0, (3.2, -6.0, 6.5)), (40, (2.8, -4.5, 4.6))])
+    lib.key(tgt, 'location', [(0, (-0.5, 24.0, 1.5)), (40, (-0.5, 20.0, 1.3))])
+elif SHOT == 'rescue':
+    # S7 (15 fps): side medium on the plank rescue, pushing in to the hands as they meet
+    cam.data.lens = 40
+    lib.key(cam, 'location', [(0, (0.1, 2.2, 1.55)), (36, (0.3, 3.3, 1.6)), (82, (0.35, 3.6, 1.62))])
+    lib.key(tgt, 'location', [(0, (0.0, 6.0, 1.2)), (36, (0.05, 6.0, 1.25)), (82, (0.0, 6.0, 1.3))])
+    lib.shake(cam, 0.0015, 10, 4)
+elif SHOT == 'rescuewide':
+    # S8 (15 fps): high wide, slowly rising, the rescue small in a flooded street
+    cam.data.lens = 30
+    lib.key(cam, 'location', [(0, (2.4, 2.9, 2.3)), (52, (2.9, 2.0, 3.1))])
+    lib.key(tgt, 'location', [(0, (-0.1, 6.1, 1.1)), (52, (-0.1, 6.3, 1.0))])
+
 def smooth(a, b, f):
     u = max(0.0, min(1.0, (f - a) / (b - a))); return u * u * (3 - 2 * u)
 
@@ -374,7 +444,7 @@ if os.environ.get('QACAM'):                     # QA close-up camera: "x,y,z,tx,
 
 def _upd(s_, d=None):
     for fn in DEFORM: fn(s_.frame_current)
-    wave.update(s_.frame_current)
+    if SHOT not in POOL_SHOTS: wave.update(s_.frame_current)
 bpy.app.handlers.frame_change_pre.append(_upd)
 
 
