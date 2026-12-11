@@ -288,9 +288,10 @@ def compose(fi):
         img = frame_f(shot, fidx)
         if shot == 'notice':                                             # after the slam: hold the last frame and push in on the paper
             if lt > 1.4: img = zoom(frame('notice', 42), 1.0 + 0.45 * ease((lt - 1.4) / 3.0), 0.66, 0.58)
+        if shot == 'end': img = zoom(img, 1.28 + 0.06 * ease(lt / 4.2), 0.6, 0.64)   # crop the empty ceiling, slow push
         img = img.convert('RGBA'); scr = Screen(img)
         if shot == 'notice':
-            scr.stamp(W / 2 + 40, 820, 'BANNED', 150, win(t, 3.32, 7.45, 0.06, 0.15), lerp(2.2, 1.0, ease((t - 3.32) / 0.1)), rot=-14)
+            scr.stamp(W / 2 + 20, 600, 'BANNED', 150, win(t, 3.32, 7.45, 0.06, 0.15), lerp(2.2, 1.0, ease((t - 3.32) / 0.1)), rot=-14)
             scr.text(W / 2, 330, '1659', 190, win(t, 4.22, 7.45, 0.12, 0.15), back((t - 4.22) / 0.18), fill=YEL, stroke=12)
         if shot == 'puritans':                                           # "You'd think it was some cruel king. Nope."
             a = win(t, 15.82, 18.2, 0.15, 0.15)
