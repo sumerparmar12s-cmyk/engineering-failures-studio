@@ -11,3 +11,5 @@ artifacts, text overlap, VO match, SFX sync. Renders: 40 % / 12 spp Cycles, upsc
 | speed | 14.95-17.15 | camera tracks the front at ~35 mph; posts, cobbles and facades streak past (motion blur) | - | PASS; limit: wave top reads as a smooth blob (procedural, not a fluid sim) |
 | crush | 17.15-18.3 | house racks downstream from f31, folds f47, 10 boards thrown | - | FIXED then PASS: dark seam lines (coplanar floor/corner faces) removed in street.py and re-rendered; dark el-deck corner hidden by a 1.14x punch-in (edit.py ZOOM) |
 | el | 18.3-20.0 | columns buckle, girders sag ~3.8 m and bow; wave engulfs; barrels roll | - | PASS: bend clearly visible, no gaps between segments |
+| car | 20.0-21.95 | streetcar sits on rails, tips about the far rail from f40, lands on its side, wave covers it | - | PASS: tip reads clearly on "tipped" (20.02) |
+| aftermath | 21.95-24.5 | crane down over the flooded street, floating planks, el and buildings | - | PASS; limit: flat pool reads a little like a glossy floor |
