@@ -123,6 +123,81 @@ put(sfx, lib('stamp'), 6.15, -14)                                               
 put(sfx, lib('marker'), 7.85, -16)                                                    # Boston pin
 put(sfx, lib('clock'), 8.15, -18, dur=0.9, fo=0.3)                                    # 12:30 PM
 
+
+def drip():
+    L = int(0.12 * SR); tt = np.arange(L) / SR; f = 900 * np.exp(-tt * 14) + 300
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 35); return x / np.abs(x).max()
+
+
+def scrape(d):
+    """bristle brush stroke on riveted steel"""
+    t = T(d); x = band(rng.standard_normal(len(t)), 1500, 8000) * np.sin(np.pi * t / d) ** 1.5
+    return x / np.abs(x).max()
+
+
+def chirp():
+    L = int(rng.uniform(0.07, 0.14) * SR); tt = np.arange(L) / SR; f0 = rng.uniform(2800, 4200)
+    f = f0 + rng.uniform(-900, 900) * tt / tt[-1]
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / tt[-1]); return x
+
+
+# tank 9.2-12.6 (tank.py f/30): groan, rivets pop up the seam f28-44, tear at f46, wave out from f52
+TK = 9.2
+put(sfx, lib('groan'), TK + 0.1, -12, -0.2, dur=1.6, fi=0.3, fo=0.3)
+put(sfx, lib('creak'), TK + 0.55, -14, 0.2)
+for k, f in enumerate(range(28, 45, 3)): put(sfx, lib('pop'), TK + f / FPS, -13 + k * 0.8, rng.uniform(-0.4, 0.4))   # rivets
+put(sfx, lib('metal_tear'), TK + 46 / FPS - 0.05, -4)                                    # "split" @10.72
+put(sfx, lib('boom'), TK + 47 / FPS, -8)
+put(sfx, churn(1.9), TK + 52 / FPS, -3, fi=0.1, fo=0.25)
+for t0 in (11.2, 11.6, 12.1): put(sfx, gloop(), t0, -11, rng.uniform(-0.5, 0.5))
+# drip macro 12.6-14.95: slow ribbon -> heavy drops; X-card slam on "Nope" 14.42
+put(sfx, lib('room_bed'), 12.6, -30, dur=2.35, fi=0.1, fo=0.1)
+for t0 in (12.9, 13.55, 14.15): put(sfx, gloop(), t0, -18, 0.1)
+put(sfx, lib('hit'), 13.95, -14)                                                         # red X draws on
+put(sfx, lib('braam'), 14.42, -8, dur=0.55, fo=0.2); put(sfx, lib('sub_drop'), 14.42, -10)
+# speed 14.95-17.15: the front tearing down the street past the camera
+put(sfx, churn(2.25), 14.95, -1, fi=0.02, fo=0.15); put(sfx, lib('train_rumble'), 14.95, -12, dur=2.2, fo=0.3)
+put(sfx, lib('whoosh2'), 16.2, -12, 0.5); put(sfx, lib('crunch'), 15.6, -15, -0.3)
+# crush 17.15-18.3 (src 25 @30): house shears from f31, folds f47; boards fly
+put(sfx, churn(1.15), 17.15, -6, fo=0.1)
+put(sfx, lib('snap'), 17.15 + 6 / FPS, -6, 0.3); put(sfx, lib('crunch'), 17.15 + 8 / FPS, -5, 0.3)   # "crushed" @17.2
+put(sfx, lib('creak'), 17.5, -10, 0.4); put(sfx, lib('crunch'), 17.15 + 22 / FPS, -6, 0.2)
+# el 18.3-20.0 (src 25): steel bends from f36
+put(sfx, churn(1.7), 18.3, -8, fo=0.1)
+put(sfx, lib('groan'), 18.3 + 11 / FPS, -4, -0.2, dur=1.3, fo=0.3); put(sfx, lib('clank'), 18.95, -10, 0.3)
+put(sfx, lib('metal_tear'), 19.3, -12, -0.3, dur=0.6, fo=0.2)
+# car 20.0-21.95 (src 18): tips from f40, slams on its side ~f62
+put(sfx, churn(1.95), 20.0, -9, fo=0.2); put(sfx, lib('creak'), 20.0 + 22 / FPS, -10, 0.3)
+put(sfx, lib('derail_crash'), 20.0 + 33 / FPS, -4, 0.2); put(sfx, lib('bell'), 20.15, -26, 0.4, dur=0.6, fo=0.3)
+# aftermath 21.95-24.5: sudden quiet, slow drips, distant voices
+put(sfx, lib('wind_bed'), 21.95, -28, dur=11.95, fi=0.4, fo=0.6)
+for t0 in np.arange(22.3, 33.6, 0.9) + rng.uniform(-0.2, 0.2, 13): put(sfx, drip(), t0, -30, rng.uniform(-0.6, 0.6))
+put(sfx, murmur(11.0), 22.4, -36, 0.0, fi=1.0, fo=1.0)
+put(sfx, lib('sirens'), 23.0, -34, -0.4, dur=10.5, fi=2.0, fo=2.0)
+# rescue 24.5-30.0 (rescue.py t): strain, arm strand snaps t~1.9, grip t2.8, slow sucking pull from t3.1
+put(sfx, gloop(), 24.5 + 1.0, -16); put(sfx, gloop(), 24.5 + 1.92, -12)                 # strand snaps
+put(sfx, lib('thud'), 24.5 + 2.8, -24)                                                   # hands lock
+pull = band(rng.standard_normal(int(2.6 * SR)), 60, 500) * np.sin(np.linspace(0, np.pi, int(2.6 * SR)))
+put(sfx, pull / np.abs(pull).max(), 24.5 + 3.1, -18)
+for t0 in (27.9, 28.5, 29.2): put(sfx, gloop(), t0, -17, -0.2)
+# rescuewide 30.0-33.9: somber counters
+put(sfx, lib('ding'), 30.3, -22); put(sfx, lib('ding'), 32.0, -24)
+# leak 33.9-36.85: drops into the tin can, faint seep
+put(sfx, lib('room_bed'), 33.9, -32, dur=7.1, fi=0.2, fo=0.3)
+for t0 in np.arange(34.1, 36.8, 0.55): put(sfx, drip(), t0, -22, 0.15)
+# paint 36.85-41.0: brush strokes, each 1.3 s cycle = up + down
+for k in range(4):
+    for h in (0.0, 0.65):
+        if 36.85 + k * 1.3 + h < 40.95: put(sfx, scrape(0.6), 36.85 + k * 1.3 + h, -24, 0.2)
+# stamp 41.0-45.6: paper, press at t1.45-1.95 (thump), lift
+put(sfx, lib('room_bed'), 41.0, -30, dur=4.6, fi=0.1, fo=0.3)
+put(sfx, lib('paper'), 41.1, -22); put(sfx, lib('stamp'), 41.0 + 1.5, -8); put(sfx, lib('thud'), 41.0 + 1.5, -16)
+put(sfx, lib('paper'), 44.2, -24)
+# today 45.6-52.5: warm summer street, birds, distant traffic
+put(sfx, lib('wind_bed'), 45.6, -30, dur=6.9, fi=0.5, fo=1.2)
+traffic = band(rng.standard_normal(int(6.9 * SR)), 80, 700); put(sfx, traffic / np.abs(traffic).max(), 45.6, -32, fi=0.8, fo=1.3)
+for t0 in sorted(rng.uniform(45.9, 51.0, 14)): put(sfx, chirp(), t0, -30, rng.uniform(-0.7, 0.7))
+
 # ---------------- music (original synthesis) ----------------
 def pad(freqs, d, a=1.0, r=1.5, bright=0.3):
     t = T(d); x = np.zeros(len(t))
@@ -140,6 +215,11 @@ def pulse(f, d, bpm=70):
 C2, G2, Eb2, Ab2, Bb2, C3, Eb3 = 65.41, 98.0, 77.78, 103.83, 116.54, 130.81, 155.56
 put(mus, pulse(C2, 5.7, 96), 0.0, -4, fi=0.05); put(mus, pad([C2, G2], 5.7, 0.2, 0.3, 0.25), 0.0, -8)    # immediate tension
 put(mus, pad([Eb2, Bb2, Eb3], 3.6, 0.15, 0.8, 0.3), 5.6, -8)                                            # discovery (map)
+F2, D3, F3, G3, Bb3 = 87.31, 146.83, 174.61, 196.0, 233.08
+put(mus, pulse(C2, 12.8, 120), 9.2, -3, fi=0.3, fo=0.4); put(mus, pad([C2, G2, Eb3], 12.8, 0.4, 0.5, 0.35), 9.2, -8)  # disaster drive
+put(mus, pad([Ab2, Eb3, C3], 11.95, 0.6, 1.2, 0.15), 21.95, -6)                                           # aftermath: somber
+put(mus, pulse(G2, 11.7, 70), 33.9, -10, fi=0.6, fo=0.6); put(mus, pad([F2, C3, Ab2], 11.7, 0.8, 0.8, 0.2), 33.9, -8)   # the cover-up
+put(mus, pad([Eb2, Bb2, G3, Bb3], 6.9, 0.8, 2.2, 0.25), 45.6, -6)                                        # warm, bittersweet end
 
 # ---------------- mix ----------------
 vo = load(f'{R}/vo/vo.mp3'); voice = np.zeros((N, 2)); voice[:min(N, len(vo))] = vo[:N]
