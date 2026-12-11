@@ -66,7 +66,7 @@ def map_frame(t):
         g = json.load(open(f'{R}/../nwangle/dl/states_all.geojson'))
         MA = [merc(*p) for f in g['features'] if f['properties']['STUSAB'] == 'MA' for p in f['geometry']['coordinates'][0]]
     u = clamp(t / 2.3); e = 0.5 - 0.5 * math.cos(math.pi * u)
-    w0, w1 = 4.2e6, 7.0e3
+    w0, w1 = 4.2e6, 1.15e4
     wv = math.exp(lerp(math.log(w0), math.log(w1), e)); mpp = wv / W
     c0 = merc(-96.0, 38.5); k = clamp((math.log(w0) - math.log(wv)) / (math.log(w0) - math.log(4e5)))
     cx = lerp(c0[0], CEN[0], ease(k)); cy = lerp(c0[1], CEN[1], ease(k))
