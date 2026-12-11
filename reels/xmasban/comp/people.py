@@ -37,7 +37,45 @@ SPECS = {
     'constable': dict(gender=1.0, age=0.6, weight=0.5, muscle=0.6, height=0.65, skin='middleage_caucasian_male', race=(0.0, 0.95, 0.05),
                       hair='short04', clothes=['male_elegantsuit01', 'toigo_ankle_boots_male'], hat='capotain', collar=True,
                       paint={'elegantsuit': (0.2, 0.11, 0.06)}, targets=(('chin-prominent-incr', 0.5), ('nose-scale-vert-incr', 0.4))),
+    # 1659 colonists: Puritans wore russet, green, blue, mustard (not all black) - kept bright on purpose
+    'pur_m1': dict(gender=1.0, age=0.5, weight=0.5, muscle=0.55, height=0.55, skin='middleage_caucasian_male', race=(0.0, 0.95, 0.05),
+                   hair='short02', clothes=['male_elegantsuit01', 'toigo_ankle_boots_male'], hat='capotain', collar=True,
+                   paint={'elegantsuit': (0.12, 0.32, 0.14)}, targets=(('chin-width-incr', 0.4),)),
+    'pur_m2': dict(gender=1.0, age=0.35, weight=0.45, muscle=0.6, height=0.5, skin='young_caucasian_male', race=(0.0, 0.9, 0.1),
+                   hair='short03', clothes=['toigo_fisherman_sweater', 'toigo_wool_pants', 'toigo_ankle_boots_male'], hat='capotain', collar=True,
+                   paint={'sweater': (0.55, 0.22, 0.07), 'pants': (0.3, 0.2, 0.1)}),
+    'pur_f1': dict(gender=0.0, age=0.45, weight=0.5, muscle=0.4, height=0.45, skin='young_caucasian_female', race=(0.0, 0.9, 0.1),
+                   hair='ponytail01', clothes=['female_elegantsuit01', 'toigo_flats'], coif=True, collar=True,
+                   paint={'elegantsuit': (0.1, 0.2, 0.55)}),
+    'pur_f2': dict(gender=0.0, age=0.3, weight=0.45, muscle=0.4, height=0.42, skin='young_caucasian_female', race=(0.0, 0.9, 0.1),
+                   hair='ponytail01', clothes=['female_elegantsuit01', 'toigo_flats'], coif=True, collar=True,
+                   paint={'elegantsuit': (0.62, 0.38, 0.06)}),
+    'wass1': dict(gender=1.0, age=0.4, weight=0.6, muscle=0.6, height=0.5, skin='middleage_caucasian_male', race=(0.0, 0.9, 0.1),
+                  hair='short01', clothes=['toigo_fisherman_sweater', 'toigo_wool_pants', 'toigo_ankle_boots_male'], hat='cap', cap_col=(0.6, 0.1, 0.08),
+                  paint={'sweater': (0.15, 0.4, 0.2), 'pants': (0.35, 0.24, 0.12)}, targets=(('head-square', 0.4),)),
+    'wass2': dict(gender=1.0, age=0.3, weight=0.4, muscle=0.5, height=0.55, skin='young_caucasian_male2', race=(0.0, 0.95, 0.05),
+                  hair='short04', clothes=['toigo_fisherman_sweater', 'toigo_wool_pants', 'toigo_ankle_boots_male'], hat='cap', cap_col=(0.12, 0.2, 0.45),
+                  paint={'sweater': (0.7, 0.45, 0.08), 'pants': (0.2, 0.15, 0.1)}),
+    'wass3': dict(gender=1.0, age=0.55, weight=0.7, muscle=0.5, height=0.48, skin='middleage_caucasian_male', race=(0.0, 0.85, 0.15),
+                  hair='short02', clothes=['toigo_fisherman_sweater', 'toigo_wool_pants', 'toigo_ankle_boots_male'], hat='cap', cap_col=(0.3, 0.2, 0.1),
+                  paint={'sweater': (0.6, 0.08, 0.08), 'pants': (0.2, 0.2, 0.25)}, targets=(('chin-prominent-incr', 0.3),)),
 }
+
+
+def _coif(rig, name, body):
+    """white linen coif (1650s woman's cap): covers the back and top of the head, open at the face"""
+    import bmesh
+    linen = bpy.data.materials.new(name + '_coif'); linen.use_nodes = True; b = linen.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.92, 0.9, 0.85, 1); b.inputs['Roughness'].default_value = 0.75
+    cx, cy, zt, hx, hy0, hy1 = _headbox(body); ry = (hy1 - hy0) / 2
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0); o = bpy.context.object
+    o.scale = (hx + 0.018, ry + 0.02, 0.125); o.location = (cx, cy + 0.008, zt - 0.1); bpy.ops.object.transform_apply(scale=True)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    kill = [v for v in bm.verts if v.co.y < -ry * 0.25 or v.co.z < -0.06]          # open face, stops at the neck
+    bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(o.data); bm.free()
+    for pp in o.data.polygons: pp.use_smooth = True
+    sd = o.modifiers.new('s', 'SOLIDIFY'); sd.thickness = 0.004; o.data.materials.append(linen)
+    _parent([o], rig, 'head'); return [o]
 
 
 def _headbox(body):
@@ -181,6 +219,7 @@ def make(kind, name=None, subdiv=0, loc=(0, 0, 0)):
     body = next(o for o in meshes if 'body' in o.name.lower())
     if s.get('hat') == 'capotain': meshes += _capotain(rig, name, body)
     if s.get('collar'): meshes += _collar(rig, name, body)
+    if s.get('coif'): meshes += _coif(rig, name, body)
     return rig, meshes
 
 
@@ -192,7 +231,8 @@ if __name__ == '__main__' and '--' in sys.argv:
     sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun)
     sun.data.energy = 3.5; sun.rotation_euler = (math.radians(60), 0, math.radians(-20))
     lib.box('ground', -10, 10, -10, 10, -0.1, 0, lib.flat('g', (0.35, 0.34, 0.32), 0.9))
-    for i, k in enumerate(['dad', 'mom', 'kid', 'constable']):
+    kinds = lib.args()[1:] or ['dad', 'mom', 'kid', 'constable']
+    for i, k in enumerate(kinds):
         rig, ms = make(k, subdiv=1)
         rig.location = (-1.8 + i * 1.2, 0, 0)
     cam, tgt = lib.camera(50); cam.location = (0, -7.5, 1.3); tgt.location = (0, 0, 0.95)
