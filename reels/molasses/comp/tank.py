@@ -288,15 +288,16 @@ if SHOT in ('leak', 'drip'):
         cam.data.dof.aperture_fstop = 2.8
 elif SHOT == 'paint':
     # S10 (15 fps): a painter on the ground brushes brown paint up the wall over the leak streaks (long-handled brush)
-    FRESH = lib.flat('freshpaint', (0.15, 0.075, 0.04), rough=0.5)
+    FRESH = lib.flat('freshpaint', (0.2, 0.095, 0.052), rough=0.22)            # same brown as the tank, but wet (glossier)
+    STRK = lib.flat('leakstreak', (0.09, 0.04, 0.016), rough=0.18)
     PR, PL = 0.016, 2.4                                                     # pole radius, length
     bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=PR, depth=PL); pole = bpy.context.object
     pole.data.materials.append(lib.flat('polewood', (0.33, 0.22, 0.12), rough=0.6))
     bpy.ops.mesh.primitive_cube_add(size=1); brush = bpy.context.object; brush.scale = (0.2, 0.05, 0.1); brush.data.materials.append(FRESH)
-    patch_me = bpy.data.meshes.new('patch'); patch = bpy.data.objects.new('patch', patch_me); sc.collection.objects.link(patch); patch_me.materials.append(FRESH)
+    patch_me = bpy.data.meshes.new('patch'); patch = bpy.data.objects.new('patch', patch_me); sc.collection.objects.link(patch); patch_me.materials.append(FRESH); patch.visible_shadow = False   # a 12 mm offset sheet cast a board-like shadow line
     for k_, (xo, z0, z1) in enumerate(((0.02, 0.4, 3.9), (0.13, 0.9, 3.2), (0.27, 0.3, 2.6))):   # dark leak streaks being painted over
-        bpy.ops.mesh.primitive_plane_add(size=1); st_ = bpy.context.object; st_.data.materials.append(MOL)
-        st_.location = wall_pt(xo, (z0 + z1) / 2, 0.007); st_.rotation_euler = (math.pi / 2, 0, xo / TR); st_.scale = (0.07 + 0.015 * k_, z1 - z0, 1)
+        bpy.ops.mesh.primitive_plane_add(size=1); st_ = bpy.context.object; st_.data.materials.append(STRK); st_.visible_shadow = False
+        st_.location = wall_pt(xo, (z0 + z1) / 2, 0.003); st_.rotation_euler = (math.pi / 2, 0, xo / TR); st_.scale = (0.07 + 0.015 * k_, z1 - z0, 1)
     rig, ms = people.make('painter', name='painter', subdiv=1)
     P = Poser(rig); body = next(o for o in ms if o.name.endswith('.body'))
     R180 = Matrix.Rotation(math.pi, 3, 'Z')
@@ -342,8 +343,8 @@ elif SHOT == 'paint':
         # painted patch grows up to the highest stroke so far
         hmax = max(1.5, max(brush_z(tt / 15.0)[0] for tt in range(0, f + 1))) + 0.05
         patch_me.clear_geometry(); bmp = bmesh.new(); n = 12; rows = []
-        for z in (0.3, hmax):
-            rows.append([bmp.verts.new(wall_pt(BX - 0.22 + 0.44 * i / n, z, 0.012) - TC * 0 ) for i in range(n + 1)])
+        for z in (0.3, hmax):                                                # ragged brushed edge at the top
+            rows.append([bmp.verts.new(wall_pt(BX - 0.22 + 0.44 * i / n, z + (0.06 * math.sin(i * 2.3) * (z > 0.5)), 0.005)) for i in range(n + 1)])
         for i in range(n): bmp.faces.new((rows[0][i], rows[0][i + 1], rows[1][i + 1], rows[1][i]))
         bmp.to_mesh(patch_me); bmp.free()
     def qa_paint(f):
