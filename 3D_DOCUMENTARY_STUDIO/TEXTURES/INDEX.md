@@ -27,5 +27,6 @@ Files live in the cache path shown (restore with `python3 3D_DOCUMENTARY_STUDIO/
 | rock_face_03 | tex | 2k | `.toolchain/ph/tex/rock_face_03` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rock_face_03 |
 | rock_wall_08 | tex | 2k | `.toolchain/ph/tex/rock_wall_08` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rock_wall_08 |
 | rusty_painted_metal | tex | 2k | `.toolchain/ph/tex/rusty_painted_metal` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rusty_painted_metal |
+| sparse_grass | tex | 2k | `.toolchain/ph/tex/sparse_grass` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/sparse_grass |
 | weathered_plank_siding | tex | 2k | `.toolchain/ph/tex/weathered_plank_siding` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/weathered_plank_siding |
 | wood_planks_dirt | tex | 2k | `.toolchain/ph/tex/wood_planks_dirt` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/wood_planks_dirt |

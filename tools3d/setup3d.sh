@@ -29,6 +29,6 @@ for m in grass_medium_01 old_tyre island_tree_01 rusted_wheel_rim_01 tree_stump_
 $P hdri farmland_overcast 4k >/dev/null; $P hdri farm_field 2k >/dev/null
 echo "== cmu mocap (free, no account)"
 MC="$TC/mocap"; mkdir -p "$MC"
-for c in 02_01 02_02 07_01 07_05 08_01 35_01; do s=${c%%_*}; [ -s "$MC/$c.bvh" ] || curl -sfL -o "$MC/$c.bvh" "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/$(printf %03d $((10#$s)))/$c.bvh" || rm -f "$MC/$c.bvh"; done
+for c in 02_01 02_02 07_01 07_05 08_01 35_01 02_03 09_01 09_02 09_06 16_35 16_36 35_17 35_22 35_26; do s=${c%%_*}; [ -s "$MC/$c.bvh" ] || curl -sfL -o "$MC/$c.bvh" "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/$(printf %03d $((10#$s)))/$c.bvh" || rm -f "$MC/$c.bvh"; done
 ls "$MC" | tr '\n' ' '; echo
 echo "SETUP3D OK"

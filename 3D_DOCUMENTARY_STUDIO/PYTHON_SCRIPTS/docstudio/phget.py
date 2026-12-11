@@ -1,6 +1,6 @@
 """Poly Haven CC0 downloader: phget.py tex NAME [res] | model NAME [res] | hdri NAME [res]"""
 import json, subprocess, sys, os
-PH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.toolchain', 'ph')
+PH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '.toolchain', 'ph')
 def get(url, out):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if not os.path.exists(out): subprocess.run(['curl', '-sfL', '-o', out, url], check=True)

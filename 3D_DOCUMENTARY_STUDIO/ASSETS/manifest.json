@@ -695,6 +695,21 @@
   "res": "2k",
   "source": "https://polyhaven.com/a/rusty_painted_metal"
  },
+ "tex:sparse_grass": {
+  "cache": ".toolchain/ph/tex/sparse_grass",
+  "category": "TEXTURES",
+  "files": [
+   "Diffuse.jpg",
+   "Displacement.png",
+   "Rough.jpg",
+   "nor_gl.jpg"
+  ],
+  "kind": "tex",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "name": "sparse_grass",
+  "res": "2k",
+  "source": "https://polyhaven.com/a/sparse_grass"
+ },
  "tex:weathered_plank_siding": {
   "cache": ".toolchain/ph/tex/weathered_plank_siding",
   "category": "TEXTURES",
