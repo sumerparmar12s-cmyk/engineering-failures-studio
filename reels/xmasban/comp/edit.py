@@ -282,13 +282,13 @@ def compose(fi):
         img = soft_bg('end', 10, 0.35).convert('RGBA'); scr = Screen(img)
         u = ease(lt / 4.1)
         paste_rot(img, art('newspaper'), W / 2, 980 - 80 * u, lerp(0.62, 0.74, u) * back(lt / 0.35), lerp(-14, -4, ease(lt / 0.5)))
-        scr.pill(W / 2, 260, 'JUNE 28, 1870', clamp((lt - 0.3) / 0.15), back((lt - 0.3) / 0.15), 58, fill=(255, 255, 255))
+        scr.pill(W / 2, 150, 'JUNE 28, 1870', clamp((lt - 0.3) / 0.15), back((lt - 0.3) / 0.15), 58, fill=(255, 255, 255))
         img = scr.img
     else:
         img = frame_f(shot, fidx)
         if shot == 'notice':                                             # after the slam: hold the last frame and push in on the paper
             if lt > 1.4: img = zoom(frame('notice', 42), 1.0 + 0.45 * ease((lt - 1.4) / 3.0), 0.66, 0.58)
-        if shot == 'end': img = zoom(img, 1.28 + 0.06 * ease(lt / 4.2), 0.6, 0.64)   # crop the empty ceiling, slow push
+        if shot == 'end': img = zoom(img, 1.18 + 0.06 * ease(lt / 4.2), 0.52, 0.66)   # crop the empty ceiling, slow push
         img = img.convert('RGBA'); scr = Screen(img)
         if shot == 'notice':
             scr.stamp(W / 2 + 20, 600, 'BANNED', 150, win(t, 3.32, 7.45, 0.06, 0.15), lerp(2.2, 1.0, ease((t - 3.32) / 0.1)), rot=-14)
