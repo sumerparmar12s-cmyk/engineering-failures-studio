@@ -17,6 +17,7 @@ lib.world('kloofendal_48d_partly_cloudy_puresky_2k.hdr', 0.9, rot=200)
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun)
 sun.data.energy = 3.0; sun.data.angle = math.radians(1.5); sun.data.color = (1.0, 0.93, 0.84)
 sun.rotation_euler = (math.radians(63), 0, math.radians(-25))
+if SHOT in ('leak', 'drip', 'paint'): sun.rotation_euler = (math.radians(58), 0, math.radians(float(os.environ.get('SUNZ', 35))))   # light from the right: keeps the leak out of the figure's shadow
 TR, TH, TC = 13.72, 15.24, Vector((0, 18, 0))        # radius, height, centre
 COURSE = TH / 7
 
