@@ -18,8 +18,9 @@ All people shown are anonymous reconstructions; no real victims are depicted or 
 - Satellite imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0. https://s2maps.eu
 - State outline: US Census Bureau TIGER/Line (public domain).
 - Textures and models: Poly Haven (CC0): cobblestone_floor_08, brick_wall_02, brown_brick_02, brick_pavement_02, rock_face_03,
-  weathered_plank_siding, dark_planks, rusty_painted_metal, wooden_crate_01; HDRI kloofendal_48d_partly_cloudy_puresky.
+  weathered_plank_siding, dark_planks, rusty_painted_metal, wooden_crate_01, asphalt_02, tree_small_02; HDRI kloofendal_48d_partly_cloudy_puresky.
 - People: MakeHuman / MPFB 2 assets (CC0). Motion: CMU Graphics Lab Motion Capture Database (free to use), retargeted.
-- Molasses wave, barrels, buildings, elevated railway, parcel: procedural, original.
+- Tank engineering drawing and "APPROVED" seal: original artwork made for this reel (comp/desk_art.py), not a copy of any real document.
+- 1919 streetcar, tin can, paint pole, rubber stamp, molasses wave, barrels, buildings, elevated railway, parcel: procedural, original.
 - Voice: Kokoro TTS (Apache-2.0), voice am_michael.
 - Sound effects and music: original synthesis (studio library), no third-party recordings.
