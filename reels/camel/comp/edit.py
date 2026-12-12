@@ -25,7 +25,7 @@ YEL = (255, 214, 0); RED = (226, 38, 32); GRN = (40, 200, 90); CYAN = (70, 220, 
 # ------------------------------------------------------------------ timeline (s) - shared with comp/sound.py
 SHOTS = [('drink', 0.00, 2.50, lambda t: t * 30),
          ('hump', 2.50, 4.00, lambda t: (t - 2.5) * 30),
-         ('buckets', 4.00, 7.75, lambda t: (t - 4.0) * 30),
+         ('trough', 4.00, 7.75, lambda t: (t - 4.0) * 30),
          ('xray', 7.75, 12.00, lambda t: (t - 7.75) * 30),
          ('vend', 12.00, 14.60, lambda t: (t - 12.0) * 30),
          ('fire', 14.60, 18.00, lambda t: (t - 14.6) * 30)]
@@ -37,7 +37,7 @@ CAP = [(0.00, 0.76, 'IF A CAMEL'), (0.78, 1.70, 'DRANK *30 *GALLONS'), (1.72, 2.
        (10.82, 11.95, 'SAVED FOR LATER.'),
        (12.12, 12.88, 'SO IF A CAMEL'), (12.90, 14.05, 'DRINKS ONLY *SODA...'), (14.12, 14.86, "IT'S BASICALLY A"),
        (14.88, 15.70, '*VENDING *MACHINE'), (15.72, 16.70, 'WITH *LEGS.')]
-CAP_Y = {}
+CAP_Y = {'drink': 1060, 'hump': 1300, 'trough': 1380, 'xray': 1480, 'vend': 1480, 'fire': 1420}
 
 
 def caption(scr, t, shot):
@@ -108,7 +108,7 @@ TAGPOS = {'water': (W / 2, 420), 'fat': (W / 2, 420), 'lb': (W / 2, 540)}
 # ------------------------------------------------------------------ 3D frames
 CACHE = {}
 def frame(name, idx):
-    d = f'{R}/work/fr/{name}'; have = sorted(int(q[:4]) for q in os.listdir(d) if q.endswith('.jpg')) if os.path.isdir(d) else []
+    d = f'{R}/work/rfr/{name}'; have = sorted(int(q[:4]) for q in os.listdir(d) if q.endswith('.jpg')) if os.path.isdir(d) else []
     if not have: return Image.new('RGB', (W, H), (150, 190, 230))
     idx = min(max(int(idx), have[0]), have[-1])
     if idx not in have: idx = min(have, key=lambda h: abs(h - idx))
@@ -169,7 +169,7 @@ def compose(fi):
     img = ImageEnhance.Color(img).enhance(1.08)
     if name == 'drink': img = zoom(img, 1.0 + 0.05 * ease(t / 2.5), 0.5, 0.45)
     img = img.convert('RGBA'); scr = Screen(img)
-    if name == 'buckets': counter(scr, t)
+    if name == 'trough': counter(scr, t)
     if name == 'xray':
         tag(scr, *TAGPOS['water'], 'WATER', 8.62, 9.2, fill=(90, 190, 255), size=70, cross=True, t=t)
         tag(scr, *TAGPOS['fat'], 'FAT', 9.36, 11.95, fill=YEL, size=84, t=t)

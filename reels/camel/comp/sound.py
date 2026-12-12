@@ -139,9 +139,12 @@ for tt in (0.9, 1.5, 2.1): put(sfx, gulp(), tt, -6)
 # 2.5 hump jiggle + fizz
 put(sfx, boing(0.9), 2.5, -5)
 put(sfx, fizz(1.6), 2.5, -7, fo=0.3)
-# 4.0 buckets: pail clanks every 11 frames + slurps, clock ticks
-tt = 4.05
-while tt < 7.7: put(sfx, clank_pail(), tt, -15, pan=rng.uniform(-0.4, 0.4), rate=rng.uniform(1.1, 1.4), dur=0.3, fo=0.1); put(sfx, gulp(), tt + 0.12, -12); tt += 11 / 30
+# 4.0 trough: lapping water + gulps every 14 frames, clock ticks (time-lapse)
+t_ = T(3.75); lap = band(rng.standard_normal(len(t_)), 250, 2500) * (0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 2.1 * t_)))
+put(sfx, lap / np.abs(lap).max(), 4.0, -16, fi=0.2, fo=0.3)
+tt = 4.1
+while tt < 7.7: put(sfx, gulp(), tt, -8); tt += 14 / 30
+put(sfx, lib('splash'), 4.02, -14, dur=0.8, fo=0.3)
 tt = 4.1
 while tt < 7.6: put(sfx, lib('tick'), tt, -14); tt += 0.25
 put(sfx, lib('ding'), 7.35, -8)
@@ -161,9 +164,11 @@ put(sfx, lib('thud'), 14.1, -8)
 # 14.6 fire: cans every 4 frames from frame 8
 for k in range(10):
     tt = 14.6 + (8 + 4 * k) / 30; put(sfx, thunk(), tt, -5, pan=0.2); put(sfx, lib('whoosh2'), tt + 0.02, -14, rate=1.6, dur=0.25)
-put(sfx, squeak(), 14.6 + 14 / 30, -6, pan=0.4)
-put(sfx, lib('hit'), 14.6 + 16 / 30, -8, pan=0.4)
-for k in range(6): put(sfx, lib('clank'), 15.0 + k * 0.17, -16, pan=0.5, rate=1.6, dur=0.2)
+put(sfx, lib('clank'), 14.6 + 18 / 30, -3, pan=0.4)                  # first can hits the trash can, lid flies
+put(sfx, lib('hit'), 14.6 + 18 / 30, -6, pan=0.4)
+put(sfx, lib('clank'), 14.6 + 32 / 30, -6, pan=0.45, rate=0.8)        # trash can tips over
+put(sfx, lib('thud'), 14.6 + 35 / 30, -6, pan=0.45)
+for k in range(6): put(sfx, lib('clank'), 15.2 + k * 0.17, -16, pan=0.5, rate=1.6, dur=0.2)
 put(sfx, burp(0.8), 14.6 + 78 / 30, 0)
 
 # music: bouncy tune under the story, drops out for the burp
