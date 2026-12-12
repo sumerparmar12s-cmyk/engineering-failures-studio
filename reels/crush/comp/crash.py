@@ -659,7 +659,7 @@ if SHOT == 'warn':
     BOIL = Vector((8.0 - 0.65, -0.75, 2.8))                      # 1001 faces -X: boiler centre at root.x - 0.65
     old = person('eng_old'); cr = person('crush')
     po = Vector((5.0, -3.2, 0)); fo = (Vector((BOIL.x, BOIL.y, 0)) - po).normalized(); yo = vecyaw(fo)
-    pc = Vector((4.2, -4.6, 0)); fc = (po - pc).normalized(); fc.z = 0; fc.normalize(); yc = vecyaw(fc)
+    pc = Vector((6.1, -4.1, 0)); fc = (po - pc).normalized(); fc.z = 0; fc.normalize(); yc = vecyaw(fc)
     def pose_warn(f):
         rig, ms, body, P = old
         stand(P, po, yo + 25 * sm((f - 70) / 10)); fwd = yawvec(yo); arms_down(P, fwd)
@@ -681,7 +681,7 @@ if SHOT == 'warn':
             P.ik_arm('R', sh + fw * 0.35 + right * (0.25 + 0.15 * math.sin(f * 1.4)) - Z * 0.15, sh - Z * 0.4 + right * 0.4); P.aim('wrist.R', right + fw * 0.3); P.grip('R', 0.1)
         head_yaw(P, 10 * math.sin(f * 0.1))
     BAKE.append((old[3], pose_warn)); EXTRA_KEY.append(cr[3])
-    cam_keys([(0, Vector((2.0, -10.0, 1.75))), (95, Vector((2.6, -8.8, 1.7)))], [(0, Vector((5.6, -2.5, 1.7))), (95, Vector((5.6, -2.8, 1.65)))], lens=32)
+    cam_keys([(0, Vector((2.4, -11.2, 1.7))), (95, Vector((2.9, -10.0, 1.65)))], [(0, Vector((5.7, -2.6, 1.75))), (95, Vector((5.7, -2.9, 1.65)))], lens=30)
 
 if SHOT == 'jump':
     # 999 starts to roll (+X), the engineer stands on the step at the cab's rear corner and jumps at f22
