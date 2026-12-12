@@ -309,7 +309,7 @@ def compose(fi):
         if shot == 'beach':
             scr.pill(W / 2, 260, f'{count(t, 13.06, 13.9, 0, 45)} FEET', win(t, 13.06, 16.2, 0.1, 0.15), back((t - 13.06) / 0.15), 72)
             scr.pill(W / 2, 410, f'{count(t, 14.62, 15.2, 0, 8)} TONS', win(t, 14.62, 16.2, 0.1, 0.15), back((t - 14.62) / 0.15), 72)
-            stink(scr, t, W / 2, 1150, win(t, 15.4, 16.2, 0.15, 0.1))
+            stink(scr, t, 470, 860, win(t, 15.4, 16.2, 0.15, 0.1))
         if shot == 'truck':
             scr.pill(W / 2, 260, 'OREGON HIGHWAY DIVISION', win(t, 18.28, 19.45, 0.12, 0.1), back((t - 18.28) / 0.15), 54, fill=(255, 140, 20))
         if shot == 'crates':
