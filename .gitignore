@@ -107,3 +107,4 @@ reels/*/sheet*.png
 reels/*/caps.png
 *.blend1
 reels/*/vo/vo_raw.wav
+reels/camel/assets/camel_src.glb

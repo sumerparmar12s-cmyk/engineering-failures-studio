@@ -32,8 +32,8 @@ Reply in short, simple US English (no Hindi). Commit and push after every milest
 To continue an unfinished reel in a new chat, the person says: "Continue reels/<name>" -> read its NEXT.md and carry on.
 
 ## 5. "Make a short reel about <topic>" / "15-18 second reel"
-Follow `SHORT_REEL_STANDARD.md` exactly: 15-18 s (max 20 s), WHALE STANDARD 3D destruction hook, twist ending, no approval stops,
-deliver out/final.mp4 with title/description/hashtags. Reply in simple Hindi. If no topic is given, pick a fresh one yourself.
+Follow `SHORT_REEL_STANDARD.md` exactly: 15-18 s (max 20 s), WHALE STANDARD 3D destruction hook, twist ending;
+SEND THE SCRIPT FIRST and wait for OK, then build with no more stops and deliver out/final.mp4 with title/description/hashtags. Reply in simple Hindi. If no topic is given, pick a fresh one yourself.
 
 ## PERMANENT STUDIO STANDARD (all 3D videos and reels)
 Before planning or building ANY 3D documentary video or reel, read and follow, without asking the person to repeat them:

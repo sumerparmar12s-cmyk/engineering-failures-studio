@@ -1,0 +1,26 @@
+[
+ {
+  "id": "L1",
+  "text": "If a camel drank thirty gallons of soda, would its hump start to fizz?",
+  "start": 0.15,
+  "end": 3.716
+ },
+ {
+  "id": "L2",
+  "text": "You see, a thirsty camel can drink thirty gallons in just thirteen minutes.",
+  "start": 4.016,
+  "end": 7.524
+ },
+ {
+  "id": "L3",
+  "text": "But the hump doesn't hold water. It's fat. Up to eighty pounds, saved for later.",
+  "start": 7.774,
+  "end": 11.826
+ },
+ {
+  "id": "L4",
+  "text": "So if a camel drinks only soda... it's basically a vending machine with legs.",
+  "start": 12.126,
+  "end": 16.293
+ }
+]
