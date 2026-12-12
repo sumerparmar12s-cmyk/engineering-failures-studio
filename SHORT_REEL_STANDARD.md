@@ -16,7 +16,8 @@ code (`reels/whale/comp`, `reels/crush/comp`: people.py, rail.py, crash.py, edit
 
 ## Language and audience
 - Video: US English (VO, captions, labels). Audience US/UK/CA/NZ.
-- Replies to the user: simple Hindi. Give the script with a Hindi translation under each line.
+- Replies to the user: simple Hindi in DEVANAGARI script (not Roman Hinglish, user Dec 12 2026). Script: give the Hindi version FIRST, the English video line under it.
+- (old) Replies to the user: simple Hindi. Give the script with a Hindi translation under each line.
 - Everything copyright-free (own 3D, CC0/PD/CC-BY with credits). No logos, watermarks or creator names. Original music.
 
 ## Picking a topic (if the user gives none, offer 5 and pick the best yourself)
