@@ -155,7 +155,7 @@ def chunk(name, size=0.6, seed=0, flesh=None, skin=None):
         v.co = Vector((c.x * sx, c.y * sy, c.z * sz * 0.75)) * d * size / 2
     smooth(o)
     o.data.materials.append(skin); o.data.materials.append(flesh)
-    for p in o.data.polygons: p.material_index = 0 if p.normal.z > 0.35 else 1
+    for p in o.data.polygons: p.material_index = 0 if p.normal.z > -0.15 else 1
     o.rotation_mode = 'XYZ'; return o
 
 
@@ -167,17 +167,17 @@ def whale_mats():
     nz = t.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.2; nz.inputs['Detail'].default_value = 6
     t.links.new(tc.outputs['Object'], wv.inputs['Vector']); t.links.new(tc.outputs['Object'], nz.inputs['Vector'])
     sep = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(tc.outputs['Object'], sep.inputs[0])
-    belly = t.nodes.new('ShaderNodeMapRange'); belly.inputs[1].default_value = -0.35; belly.inputs[2].default_value = -1.0; t.links.new(sep.outputs[2], belly.inputs[0])
-    ramp = t.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (0.16, 0.15, 0.15, 1); ramp.color_ramp.elements[1].color = (0.33, 0.3, 0.28, 1)
+    belly = t.nodes.new('ShaderNodeMapRange'); belly.inputs[1].default_value = -1.0; belly.inputs[2].default_value = -0.35; belly.inputs[3].default_value = 0.85; belly.inputs[4].default_value = 0.0; t.links.new(sep.outputs[2], belly.inputs[0])
+    ramp = t.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (0.085, 0.08, 0.08, 1); ramp.color_ramp.elements[1].color = (0.2, 0.18, 0.17, 1)
     t.links.new(nz.outputs['Fac'], ramp.inputs[0])
-    mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (0.62, 0.6, 0.57, 1)
-    t.links.new(belly.outputs[0], mx.inputs['Factor']); t.links.new(ramp.outputs[0], mx.inputs[6]); t.links.new(mx.outputs[2], b.inputs['Base Color'])
+    mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (0.42, 0.4, 0.38, 1)
+    t.links.new(ramp.outputs[0], b.inputs['Base Color'])   # (object-z belly mask rendered pale everywhere in 4.2 -> dropped)
     bp = t.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.02
     t.links.new(wv.outputs['Fac'], bp.inputs['Height']); t.links.new(bp.outputs[0], b.inputs['Normal'])
     b.inputs['Roughness'].default_value = 0.42; b.inputs['Coat Weight'].default_value = 0.25; b.inputs['Coat Roughness'].default_value = 0.2
     fl = bpy.data.materials.new('blubber'); fl.use_nodes = True; ft = fl.node_tree; fb = ft.nodes['Principled BSDF']
     fn = ft.nodes.new('ShaderNodeTexNoise'); fn.inputs['Scale'].default_value = 6; fr = ft.nodes.new('ShaderNodeValToRGB')
-    fr.color_ramp.elements[0].color = (0.85, 0.62, 0.55, 1); fr.color_ramp.elements[1].color = (0.95, 0.86, 0.74, 1)
+    fr.color_ramp.elements[0].color = (0.72, 0.38, 0.33, 1); fr.color_ramp.elements[1].color = (0.88, 0.64, 0.54, 1)
     ft.links.new(fn.outputs['Fac'], fr.inputs[0]); ft.links.new(fr.outputs[0], fb.inputs['Base Color'])
     fb.inputs['Roughness'].default_value = 0.3; fb.inputs['Subsurface Weight'].default_value = 0.2; fb.inputs['Subsurface Radius'].default_value = (0.3, 0.15, 0.1)
     return m, fl
@@ -192,7 +192,7 @@ def whale(name, loc=(0, 0, 0), yaw=0.0, L=13.7, wound=False, skin=None, flesh=No
     def prof(u):                                                       # u 0 head -> 1 tail: (half-height, half-width, squareness)
         if u < 0.33: h, w, sq = 1.45, 1.15, 3.2 - 1.0 * (u / 0.33)          # box-like head
         elif u < 0.7: a = (u - 0.33) / 0.37; h, w, sq = 1.45 - 0.25 * a, 1.15 - 0.05 * a, 2.2 - 0.2 * a
-        else: a = (u - 0.7) / 0.3; h, w, sq = 1.2 * (1 - a) ** 1.3 + 0.12, 1.1 * (1 - a) ** 1.2 + 0.1, 2.0
+        else: a = min(1.0, (u - 0.7) / 0.3); h, w, sq = 1.2 * (1 - a) ** 0.9 + 0.3, 1.1 * (1 - a) ** 1.6 + 0.14, 2.0
         if u < 0.02: s = math.sqrt(u / 0.02); h *= 0.6 + 0.4 * s; w *= 0.6 + 0.4 * s
         return h, w, sq
     rings = []
@@ -216,12 +216,13 @@ def whale(name, loc=(0, 0, 0), yaw=0.0, L=13.7, wound=False, skin=None, flesh=No
     disp_t = bpy.data.textures.new(name + 'dt', 'CLOUDS'); disp_t.noise_scale = 1.6
     dsp = o.modifiers.new('wr', 'DISPLACE'); dsp.texture = disp_t; dsp.strength = 0.08
     # flukes (vertical now, the whale is on its side), flipper, eye, mouth line
-    bpy.ops.mesh.primitive_cube_add(size=1); fk = bpy.context.object; fk.name = name + '_fluke'
-    fk.scale = (1.1, 0.12, 3.6); fk.location = (L / 2 + 0.35, 0, 1.15); bpy.ops.object.transform_apply(scale=True)
-    for v in fk.data.vertices:
-        t_ = (v.co.z - 1.15) / 1.8; v.co.x += 0.45 * abs(t_) ** 1.5 - 0.1
-    bv = fk.modifiers.new('b', 'BEVEL'); bv.width = 0.05; bv.segments = 3; sub2 = fk.modifiers.new('s', 'SUBSURF'); sub2.levels = 2
-    fk.data.materials.append(skin); smooth(fk); fk.parent = root
+    fm = bpy.data.meshes.new(name + '_fluke'); fk = bpy.data.objects.new(name + '_fluke', fm); link(fk)
+    outl = [(0.0, 0.10), (0.35, 0.5), (0.75, 1.1), (1.15, 1.75), (1.45, 1.95), (1.5, 1.6), (1.25, 0.9), (1.05, 0.25), (1.15, 0.0)]
+    pts = outl + [(x, -y) for x, y in reversed(outl[:-1])]
+    bmf = bmesh.new(); vs = [bmf.verts.new((x, y, 0)) for x, y in pts]; bmf.faces.new(vs); bmf.to_mesh(fm); bmf.free()
+    fk.modifiers.new('so', 'SOLIDIFY').thickness = 0.16; fk.modifiers['so'].offset = 0
+    sub2 = fk.modifiers.new('s', 'SUBSURF'); sub2.levels = 2; sub2.render_levels = 2
+    fk.data.materials.append(skin); smooth(fk); fk.parent = o; fk.location = (L / 2 - 0.15, 0, 0); fk.rotation_euler = (0, 0.25, 0)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1); fp = bpy.context.object; fp.name = name + '_flip'
     fp.scale = (0.75, 0.12, 0.35); fp.location = (-L / 2 + 4.6, -0.35, 2.05); fp.rotation_euler = (0.5, 0.2, -0.3)
     fp.data.materials.append(skin); smooth(fp); fp.parent = root
@@ -249,7 +250,7 @@ def crate(name, loc, rot=0.0, parent=None, M=None):
 
 def crate_mats():
     import os
-    wood = lib.pbr('cratewood', 'wood_planks', 3.0, paint=(0.72, 0.55, 0.33), bump=0.6)
+    wood = lib.pbr('cratewood', 'wood_planks', 3.0, paint=(0.42, 0.25, 0.11), bump=0.6)
     lab = bpy.data.materials.new('crate_label'); lab.use_nodes = True; t = lab.node_tree; b = t.nodes['Principled BSDF']
     p = '/home/user/engineering-failures-studio/reels/whale/work/explosives.png'
     if os.path.exists(p):
