@@ -1,3 +1,8 @@
+# Whale reel: DONE
+
+The final video is out/final.mp4 (55.5 s, -14.1 LUFS, 35 MB), delivered. QC is in qc.md.
+To change a shot, edit comp/beach.py, re-render only that shot (bash comp/render_all.sh lines), then run edit.py video and the mux command in comp/.
+
 # NEXT — The Exploding Whale (reels/whale)
 
 The user asked me to build the whole video and send it (Dec 12 2026). Replies go to the user in Hindi; the video is in US English.

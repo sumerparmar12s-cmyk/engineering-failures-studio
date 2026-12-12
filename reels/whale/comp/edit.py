@@ -37,7 +37,7 @@ CAP = [(0.00, 0.62, "THIS MAN'S"), (0.64, 1.30, 'BRAND-NEW CAR'), (1.32, 2.00, '
        (45.12, 45.98, 'EVEN THE SEAGULLS'), (46.04, 46.95, 'FLEW AWAY'),
        (47.08, 48.12, 'THAT CRUSHED CAR?'), (48.18, 48.90, 'IT BELONGED TO'), (48.96, 50.70, 'A LOCAL EXPLOSIVES EXPERT'),
        (50.86, 51.18, 'HE BOUGHT IT'), (51.20, 51.95, 'JUST DAYS BEFORE'), (52.00, 53.82, 'AT A SALE PROMISING'), (53.90, 55.20, 'A WHALE OF A DEAL')]
-CAP_Y = {}                                                          # default 1385 (safe zone above the app UI), per-shot overrides after overlap QA
+CAP_Y = {'end': 1460}                                                          # default 1385 (safe zone above the app UI), per-shot overrides after overlap QA
 NOCAP = ('map', 'think', 'crates')
 
 # ------------------------------------------------------------------ 3D frames
@@ -327,7 +327,7 @@ def compose(fi):
             scr.text(640, 1060, '20 CASES', 84, b, back((t - 31.35) / 0.18), fill=(255, 255, 255), stroke=8)
             scr.paste(mark(False), 990, 1060, b, back((t - 31.88) / 0.15))
         if shot == 'rain':
-            scr.pill(W / 2, 260, 'UP TO 800 FT AWAY', win(t, 40.26, 41.95, 0.1, 0.1), back((t - 40.26) / 0.15), 64, fill=RED, fg=(255, 255, 255))
+            pass  # caption already says it
         if shot == 'end':
             scr.pill(W / 2, 250, 'OWNER: LOCAL EXPLOSIVES EXPERT', win(t, 48.96, 51.4, 0.12, 0.15), back((t - 48.96) / 0.15), 44, fill=(255, 255, 255))
             if t > 51.5:
