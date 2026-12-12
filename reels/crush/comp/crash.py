@@ -644,7 +644,7 @@ if SHOT == 'crushman':
             P.ik_arm('L', tg, sh - Z * 0.4 - right * 0.4); P.aim('wrist.L', (d + Z * 0.15).normalized()); P.grip('L', 0.05)
         head_yaw(P, -20 * sm((f - 10) / 10) + 25 * sm((f - 30) / 10))
     BAKE.append((P, pose_cm))
-    cam_keys([(0, Vector((-6.2, -12.0, 1.7))), (51, Vector((-6.8, -10.2, 1.65)))], [(0, Vector((-9.4, -1.5, 1.8))), (51, Vector((-9.2, -2.0, 1.65)))], lens=32)
+    cam_keys([(0, Vector((-6.9, -8.6, 1.62))), (51, Vector((-7.3, -7.7, 1.6)))], [(0, Vector((-9.6, -2.2, 1.75))), (51, Vector((-9.3, -2.6, 1.6)))], lens=30)
 
 if SHOT == 'plan':
     for f in range(NF): pose_train(TA, f, 0, x_rest=-FRONT - 0.6); pose_train(TB_, f, 0, x_rest=FRONT + 0.6)
