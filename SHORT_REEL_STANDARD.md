@@ -66,3 +66,7 @@ Rules:
 - Multi-account: never post the exact same file to several accounts (platforms flag duplicates). If the user wants one topic
   on two accounts, make a second cut with a different hook line, a different first shot, different music and captions.
 - Commit and push after every milestone.
+
+## FORMAT D (user, Dec 12 2026): absurd "what if" comedy shorts
+When the user asks for the funny / अटपटी type: follow STYLE_LIBRARY.md "FORMAT D" (full 3D animation, what-if -> real fact -> absurd
+"So if..." punchline). All rules above still apply (15-18 s, script first with Hindi, strong frame 1, true facts, copyright-free, Hindi replies).

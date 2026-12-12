@@ -273,3 +273,14 @@ The user approved the Exploding Whale opening as the model. Every new video open
    crushed car had sold it under a "Whale of a Deal" ad).
 5. Keep everything else from the REEL RECIPE (Centralia storytelling, myth-bust card, stakes counter, re-hooks, bright look).
    The destruction type and the hook line style must still change every video (check HOOK LOG).
+
+## FORMAT D: absurd "what if" 3D comedy short (user, Dec 12 2026; notes: reels/_refs/absurd_whatif_notes.md)
+User: "पूरा एनिमेशन होना चाहिए", funny, अटपटी (absurd, nothing to do with the real world), high visual quality, smooth motion, SFX.
+- 15-18 s, 100 % 3D animation (no maps, no flat cards; info graphics are 3D objects in the scene).
+- Script shape: (1) deadpan silly what-if question about an animal/object, (2) "You see, ..." 1-2 REAL facts with a number
+  (2+ sources), (3) "So if ..." the same logic pushed to an absurd conclusion, (4) wild visual punchline in the last 2-3 s.
+  Deadpan narrator (Kokoro am_michael, calm). ~40-48 words. Original topic + original joke every time (never the reference's cow/milk/gun).
+- Frame 1 still has to stop the scroll: a big, funny, moving close-up already in action (no calm setup).
+- Look: bright stylized "toy-real" 3D, pastel sky, saturated greens, soft sun, glossy props; slow eased camera moves, new shot every 1.5-3 s.
+- Captions here: white bold + black outline, 1-3 words, ~70 % height (reference style) - or the yellow pills if the user asks.
+- SFX on every action, light original music, punchline sting. Still: script first, user OK, then build without stops.
