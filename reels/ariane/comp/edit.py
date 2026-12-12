@@ -32,7 +32,7 @@ SHOTS = [('boom', 0.00, 4.85, lambda t: t * 30),
          ('twist', 14.50, 16.95, lambda t: 48 + (t - 14.5) * 30 * 0.75),
          ('loop', 16.95, 17.50, lambda t: (t - 16.95) * 30)]
 SRC = {'rewind': 'boom', 'card': 'climb', 'twist': 'swerve', 'loop': 'boom'}
-CAP = [(0.00, 0.90, '37 SECONDS'), (0.92, 2.10, 'ENGINES LIT'), (2.12, 2.42, 'THIS ROCKET'), (2.44, 3.30, 'BLEW UP.'),
+CAP = [(-0.3, 0.90, '37 SECONDS'), (0.92, 2.10, 'ENGINES LIT'), (2.12, 2.42, 'THIS ROCKET'), (2.44, 3.30, 'BLEW UP.'),
        (3.36, 3.90, 'THE KILLER?'), (3.92, 4.80, 'ONE NUMBER.'),
        (4.90, 5.12, 'REWIND.'), (5.14, 6.30, 'ITS FIRST FLIGHT'),
        (6.38, 6.70, 'ITS COMPUTER'), (6.72, 7.44, 'STORED A SPEED'), (7.46, 7.92, 'IN A BOX'), (7.94, 8.95, 'TOO SMALL.'),
@@ -40,8 +40,8 @@ CAP = [(0.00, 0.90, '37 SECONDS'), (0.92, 2.10, 'ENGINES LIT'), (2.12, 2.42, 'TH
        (12.96, 13.36, 'IT SWERVED'), (13.38, 14.45, 'AND TORE APART.'),
        (14.56, 15.26, 'AND THAT NUMBER?'), (15.28, 16.06, "WASN'T EVEN NEEDED"), (16.08, 16.92, 'AFTER LIFTOFF.')]
 CAP_Y = {'climb': 1480, 'launch': 1480, 'boom': 1420}
-CAP_X = {'boom': 760}
-NOCAP = ('card', 'loop')
+CAP_X = {'boom': 760, 'climb': 740}
+NOCAP = ('card', 'loop', 'rewind')
 
 # ------------------------------------------------------------------ 3D frames
 CACHE = {}
@@ -156,7 +156,7 @@ def soft_bg(name, idx, light=0.25):
 
 def count_value(t):
     u = ease((t - 7.9) / 1.6); v = int(u ** 0.7 * 32767)
-    return f'{v:05d}'[:2] + ',' + f'{v:05d}'[2:] if v >= 1000 else f'{v}'
+    return f'{v:,}'
 
 
 def compose(fi):
@@ -167,6 +167,7 @@ def compose(fi):
         img = soft_bg('climb', 55)
     else:
         img = frame_f(srcname, sf) if name not in ('rewind',) else frame(srcname, round(sf))
+    if srcname == 'boom' and name != 'rewind': img = ImageEnhance.Color(ImageEnhance.Contrast(img).enhance(1.12)).enhance(1.18)
     if name == 'boom' and t > 3.3: img = zoom(img, 1 + 0.06 * ease((t - 3.3) / 1.5), 0.5, 0.45)
     if name == 'twist': img = zoom(img, 1 + 0.05 * ease((t - 14.5) / 2.4), 0.5, 0.45)
     if name == 'rewind':        # tape-rewind look: RGB split + scan lines + cool tint
@@ -179,8 +180,7 @@ def compose(fi):
     img = img.convert('RGBA'); scr = Screen(img)
 
     if name == 'boom' and t >= 3.86:          # the culprit: a number in a box, glitching
-        scr.img.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(70 * ease((t - 3.86) / 0.2)))))
-        gauge(scr, t, 560, '32,767' if (int(t * 12) % 3) else '?????', 'err' if t > 4.1 else 'over', win(t, 3.86, 4.95, 0.1, 0.1), back((t - 3.86) / 0.18))
+        gauge(scr, t, 330, '32,767' if (int(t * 12) % 3) else '?????', 'err' if t > 4.1 else 'over', win(t, 3.86, 4.95, 0.1, 0.1), back((t - 3.86) / 0.18))
     if name == 'rewind':
         scr.text(W / 2, 560, '<< REWIND', 96, 1.0, 1.0, fill=(255, 255, 255), font='Black', stroke=9)
     if name == 'launch':
@@ -191,8 +191,8 @@ def compose(fi):
         if t >= 7.6:
             st = 'ok' if t < 9.55 else 'err'
             val = count_value(t) if t < 9.55 else 'ERROR'
-            gauge(scr, t, 420, val, st, ease((t - 7.6) / 0.15), back((t - 7.6) / 0.2))
-            if t >= 9.55: scr.text(W / 2, 640, "DOESN'T FIT", 70, 1.0, back((t - 9.55) / 0.15), fill=RED, stroke=9)
+            gauge(scr, t, 330, val, st, ease((t - 7.6) / 0.15), back((t - 7.6) / 0.2) * 0.86)
+            if t >= 9.55: scr.text(W / 2 + 150, 1180, "DOESN'T FIT", 70, 1.0, back((t - 9.55) / 0.15), fill=RED, stroke=9)
     if name == 'card':
         scr.text(W / 2, 520, "YOU'D THINK", 96, ease((t - 10.05) / 0.12), back((t - 10.05) / 0.2), fill=(255, 255, 255), stroke=10)
         scr.text(W / 2, 650, 'THE BACKUP', 96, ease((t - 10.35) / 0.12), back((t - 10.35) / 0.2), fill=YEL, stroke=10)
@@ -213,7 +213,7 @@ def compose(fi):
     caption(scr, t, name); img = scr.img.convert('RGB')
     for ta, tb in ((4.85, 0.08), (5.35, 0.1), (6.35, 0.08), (10.0, 0.1), (12.9, 0.08)):
         if ta <= t < ta + tb: img = Image.blend(img, Image.new('RGB', (W, H), (255, 255, 255)), 0.4 * (1 - (t - ta) / tb))
-    for tb_ in (0.0, 13.53, 16.95):            # explosions: white-hot flash
+    for tb_ in (13.53, 16.95):            # explosions: white-hot flash
         if tb_ <= t < tb_ + 0.18: img = Image.blend(img, Image.new('RGB', (W, H), (255, 246, 225)), 0.55 * (1 - (t - tb_) / 0.18))
     if t > 17.33: img = Image.blend(img, Image.new('RGB', (W, H), (255, 246, 225)), 0.6 * ease((t - 17.33) / 0.17))
     return img

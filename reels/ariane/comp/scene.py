@@ -407,7 +407,7 @@ def shot_climb():
         for f in (0, NF - 1): c.location.z = 260 - z0 - 120 * f / FPS; c.keyframe_insert('location', frame=f)
         linear_keys(c)
     cam, tgt = lib.camera(28)
-    cam_path(cam, tgt, [(0, Vector((-38, -66, 34)), Vector((0, 0, 20))), (NF - 1, Vector((-50, -56, 30)), Vector((0, 0, 22)))])
+    cam_path(cam, tgt, [(0, Vector((-38, -66, 34)), Vector((13, -8, 34))), (NF - 1, Vector((-50, -56, 30)), Vector((11, -12, 36)))])
     lib.shake(cam, 0.003, 8, 6)
     return cam
 
