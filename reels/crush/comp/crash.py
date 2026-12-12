@@ -29,6 +29,12 @@ FR = A[1] if len(A) > 1 else '0'; OUT = A[2] if len(A) > 2 else '/tmp/crush'
 PCT = int(A[3]) if len(A) > 3 else 40; SPP = int(A[4]) if len(A) > 4 else 16
 FPS = 30 if SHOT in ('smash', 'boom') else 15
 NF = dict(smash=114, crowd=73, crushman=52, plan=72, town=106, warn=96, wave=36, jump=39, charge=56, boom=55, rain=78, photo=65, end=139)[SHOT]
+POST = []                       # functions run after the bake (on the baked pose)
+
+
+def geo_center(objs):
+    pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
+    return sum(pts, Vector()) / len(pts)
 sc = lib.setup(pct=PCT, spp=SPP); sc.render.fps = FPS
 sc.render.use_motion_blur = SHOT in ('smash', 'boom', 'charge', 'rain', 'jump'); sc.render.motion_blur_shutter = 0.3
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
@@ -612,7 +618,7 @@ if SHOT == 'end':
         bpy.context.view_layer.update()
         if not HATREF:
             for o in hat: HATREF[o.name] = o.matrix_world.copy()
-            cen = sum((m.translation for m in HATREF.values()), Vector()) / len(HATREF); HATREF['_c'] = cen
+            cen = geo_center(hat); HATREF['_c'] = cen
             unparent_keep(hat)
         cen = HATREF['_c']
         Rm = (Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Rotation(math.radians(80), 4, 'X') @ Matrix.Rotation(math.radians(-yaw), 4, 'Z'))
@@ -777,7 +783,7 @@ if SHOT == 'wave':
         if not HR:
             for o in hat: HR[o.name] = o.matrix_world.copy()
             HR['_hd'] = P.rig.pose.bones['head'].matrix.copy()
-            cen = sum((HR[o.name].translation for o in hat), Vector()) / len(hat); HR['_c'] = cen
+            cen = geo_center(hat); HR['_c'] = cen
             unparent_keep(hat)
         cen = HR['_c']; brim = cen + right * 0.16 - Z * 0.03                  # grip point: right side of the brim
         u1 = sm((f - 4) / 6)                                                   # hand up to the brim
@@ -790,21 +796,31 @@ if SHOT == 'wave':
         else:
             tg = brim.lerp(top + right * wav, u2)
         P.ik_arm('R', tg - right * 0.03, sh + right * 0.5 - fwd * 0.3 - Z * 0.1); P.aim('wrist.R', (Z * (0.3 + u2) + right * 0.4 * (1 - u2) - fwd * 0.1).normalized()); P.grip('R', 0.65)
-        bpy.context.view_layer.update()
-        if u2 > 0:
-            pc, fd, nn = grip.palm(P, 'R')
-            off = pc - brim
-            tilt = Matrix.Translation(pc) @ Matrix.Rotation(math.radians(-70 * u2), 4, fwd) @ Matrix.Translation(-pc)
-            for o in hat:
-                o.matrix_world = tilt @ Matrix.Translation(off) @ HR[o.name]
-        else:
-            for o in hat:
-                o.matrix_world = HR[o.name]
-        for o in hat: o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
-        if u1 >= 1:
-            pc, _, _ = grip.palm(P, 'R'); QA['hat_grip_mm'] = round(((pc - (brim + (pc - brim if u2 > 0 else Vector()))).length) * 1000, 1)
+        HR.setdefault('_u', {})[f] = (u1, u2, brim.copy())
         head_yaw(P, 8 * math.sin(f * 0.3))
     BAKE.append((P, pose_w))
+    def hat_post():
+        # second pass on the BAKED pose: the hat rides on the head until the hand reaches the brim, then on the palm
+        def headM():
+            return P.rig.matrix_world @ P.rig.pose.bones['head'].matrix
+        sc.frame_set(0); bpy.context.view_layer.update(); H0i = headM().inverted()
+        for f in range(NF):
+            sc.frame_set(f); bpy.context.view_layer.update()
+            u1, u2, brim = HR['_u'][f]
+            pc, _, _ = grip.palm(P, 'R')
+            onhead = headM() @ H0i
+            if os.environ.get('DBGPY') and f in (10, 26): print('POSTPC', f, tuple(round(v, 2) for v in pc), tuple(round(v, 2) for v in (onhead @ brim)), tuple(round(v,2) for v in P.rig.matrix_world.translation), flush=True)
+            if u1 < 1:
+                M = onhead
+            else:
+                b0 = onhead @ brim                                   # where the brim would be on the head
+                tilt = Matrix.Translation(pc) @ Matrix.Rotation(math.radians(-70 * u2), 4, fwd) @ Matrix.Translation(-pc)
+                M = tilt @ Matrix.Translation(pc - b0) @ onhead
+                QA['hat_grip_mm'] = max(QA.get('hat_grip_mm', 0), round((pc - b0).length * 1000, 1)) if u2 <= 0 else QA.get('hat_grip_mm', 0)
+            for o in hat:
+                o.matrix_world = M @ HR[o.name]
+                o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
+    POST.append(hat_post)
     cam_keys([(0, ST + Vector((-1.7, 3.6, 2.7))), (35, ST + Vector((-1.5, 3.2, 2.75)))], [(0, ST + Vector((0.5, -5.0, 2.3))), (35, ST + Vector((0.5, -5.0, 2.4)))], lens=26)
 
 if SHOT == 'town':
@@ -857,6 +873,7 @@ def bake_all():
 
 bpy.context.view_layer.update()
 bake_all()
+for fn in POST: fn()
 if os.environ.get('QAONLY'):
     print('QA_FINAL', dict(QA), flush=True); sys.exit(0)
 if os.environ.get('DBGPY'): exec(open(os.environ['DBGPY']).read()); sys.exit(0)
