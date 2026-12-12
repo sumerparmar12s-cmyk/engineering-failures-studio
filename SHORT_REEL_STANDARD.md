@@ -71,3 +71,14 @@ Rules:
 ## FORMAT D (user, Dec 12 2026): absurd "what if" comedy shorts
 When the user asks for the funny / अटपटी type: follow STYLE_LIBRARY.md "FORMAT D" (full 3D animation, what-if -> real fact -> absurd
 "So if..." punchline). All rules above still apply (15-18 s, script first with Hindi, strong frame 1, true facts, copyright-free, Hindi replies).
+
+## PERMANENT USER RULES (Dec 12 2026)
+- REALISTIC LOOK, every reel: photoreal animals/props/places (USA setting: US farmhouses, red barns, real grass/dirt, real sky HDRI).
+  Use free 3D models when needed (Poly Haven CC0, Objaverse/Sketchfab CC-BY with credit in CREDITS.md). No toy/cartoon look.
+- REAL MOTION: humans and animals must move the way they do in real life (weight, timing, natural idle: breathing, blinking,
+  ears, tail). Pro-animator quality. Prefer shots whose motion we can do well (standing, head/neck action) over weak walk cycles.
+- Humans only if they look like real people (real faces); otherwise leave humans out.
+- Real brand names are OK when the user asks (e.g. a "Coke" bottle) - plain text, no official logo artwork.
+- CHANNEL WATERMARK IN THE WORLD: put the channel name **FactSphere** inside the 3D scene in every video, as a natural object
+  (barn sign, T-shirt print, mug, crate stencil, truck door, shop sign, label), visible in at least 2 shots, readable but natural.
+  This protects the video from re-uploads. Keep it in the scene, not as a flat overlay.
