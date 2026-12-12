@@ -7,6 +7,13 @@ Read before starting: `STYLE_LIBRARY.md` (WHALE STANDARD, HOOK LOG, Molasses les
 `realistic-3d-reel` skill. Re-use the studio library (`3D_DOCUMENTARY_STUDIO/`, MASTER_PRODUCTION_GUIDE.md) and earlier reels'
 code (`reels/whale/comp`, `reels/crush/comp`: people.py, rail.py, crash.py, edit.py, sound.py, vo.py) instead of building from zero.
 
+## SCRIPT FIRST (user, Dec 12 2026 - permanent, overrides "no approval stops" for the script only)
+- EVERY reel: before any VO/3D work, send the user the topic, the hook style, the destruction type, the full script
+  (Hindi translation under each line), the shot list and the fact sources. Wait for the user's OK, then build without more stops.
+- Visual hook must be very strong: the first frame/thumbnail alone must make people tap (feed recommendation).
+- Different topic every time; pick topics people find fun to talk about, so they like and comment. Engagement = the twist
+  ending sparks a reaction + a short comment question in the description/pinned comment (no "like and follow" bait in the video).
+
 ## Language and audience
 - Video: US English (VO, captions, labels). Audience US/UK/CA/NZ.
 - Replies to the user: simple Hindi. Give the script with a Hindi translation under each line.
@@ -44,7 +51,7 @@ Rules:
 - 1080x1920, H.264 Main 4.1, <= 15 MB is enough for 18 s.
 
 ## Speed (the point of short reels)
-- No approval stops. Research -> script + VO -> one test still per shot -> fix -> full render -> edit -> QA -> deliver.
+- Only one stop: the script (see SCRIPT FIRST). After the OK: research -> script + VO -> one test still per shot -> fix -> full render -> edit -> QA -> deliver.
 - Render 40 % scale; 30 fps for destruction shots, 15 fps for calm shots; 8-10 spp + denoise. Aim < 3 h compute in total.
 - Re-use props, people, terrain and edit/sound code from earlier reels. Keep one Blender script per reel (`comp/scene.py`).
 
