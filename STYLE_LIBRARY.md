@@ -178,6 +178,7 @@ Used already (do NOT reuse these styles next):
 - Step-by-step "directions" hook ("Want to visit this town in Minnesota? Easy. First... leave the United States.") (Northwest Angle)
 - Shock-first cold open: 1 s real 3D physical event, then the line ("One step... and the ground disappeared beneath him.") (Centralia 3D reel; shock = ground gives way / sinkhole)
 - Assumption-breaker over the shock: a brown liquid wave fills a 1919 street, then "That brown wave? Yeah... it's not water." (Great Molasses Flood 3D reel; shock = liquid wave / flood surge)
+- Countdown + tiny culprit over a mid-air breakup: "Thirty-seven seconds after its engines lit, this rocket blew up. The killer? One number." (Ariane 5 short reel; destruction = rocket tearing apart in the sky)
 Fresh styles to rotate: wrong-answer quiz ("Most Americans think X. Wrong."), countdown/number ("3 mistakes that..."),
 character speaks first (a country says a funny line before narration), myth-bust ("Your history book lied about..."),
 "What if" alternate history, object POV ("This cannonball..."), visual mystery (show a strange map, ask what happened), price/stat shock.

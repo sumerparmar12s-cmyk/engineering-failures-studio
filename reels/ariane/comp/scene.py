@@ -9,7 +9,7 @@ import lib, anim
 A = lib.args(); SHOT = A[0]; OUT = A[1]; MODE = A[2] if len(A) > 2 else 'frames'
 PCT = int(A[3]) if len(A) > 3 else 40; SPP = int(A[4]) if len(A) > 4 else 10
 FPS = 15 if SHOT == 'climb' else 30
-NF = {'boom': 90, 'launch': 34, 'climb': 58, 'swerve': 80}[SHOT]
+NF = {'boom': 146, 'launch': 34, 'climb': 58, 'swerve': 80}[SHOT]
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 rnd = random.Random(7)
 
