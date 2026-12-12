@@ -1,23 +1,34 @@
-# Camel soda reel: production plan
-Format D (STYLE_LIBRARY): what-if -> "You see" facts -> "So if..." absurd -> wild visual punchline. 18.0 s, 1080x1920, 30 fps.
+# Camel soda reel: production plan (REALISTIC version)
+Format D (absurd what-if) in a photoreal look (user rule Dec 12): real camel, real US farm, real props. 18.0 s, 1080x1920, 30 fps.
 
 ## Design sheet
-- Toy-real pastel look: Cycles, Standard view, Medium Contrast, gradient pink->blue sky, saturated green grass, 4 pastel houses, wood fence, round bushes.
-- Camel: skin-modifier body + auto armature (comp/camel.py), rigid head mesh on skull bone, big glossy eyes with blinking lids, small ears, nostrils, lower jaw + dark mouth that opens; hump sphere bone-parented (jiggles, x-ray glass, vending door).
-- Props: PET "FIZZ" bottle (crumples via displace + squeeze), red/white striped straw, blue pails on a conveyor, glass x-ray hump with water drop + fat cubes, navy vending cabinet with 10 cans, buttons, "$1.50" LED, coin, meerkat.
+- Camel: CC-BY "Camel 1" sculpt (MOHMAX1), 2.3 m, auto-weighted 33-bone rig (spine, hump, 4 neck, head, jaw, ears, tail, legs),
+  mouth slit + cavity + tongue, heavy eyelids (shape-key blink), short particle fur (Principled Hair, melanin) with a length map,
+  skin shader with rest-position masks (darker muzzle and eye rings).
+- World: Poly Haven "Evening Meadow" HDRI (trees + sky), CC0 grass ground texture + 7000 grass/dandelion clumps,
+  classic red gambrel barn with white X doors and a weathered **FACTSPHERE FARM · EST. 2024** sign (channel name in the scene, visible in 5 of 6 shots),
+  weathered ranch fence.
+- Props: giant "Coke" PET bottle (cola volume, crumple, level drop) + striped straw, galvanized trough with rippling water,
+  x-ray hump window (water drop pops, yellow fat metaballs grow), hump vending insert (FactSphere door panel, 10 Coke cans, LED $1.50,
+  lit buttons), silver coin, rusty CC0 trash can (lid flies, tips over), 10 Coke cans with ballistic flight + bounces.
 
 ## Animation timeline (edit time)
 | t | shot | action |
 |---|---|---|
-| 0.0-2.5 | drink | camel sucks straw, bottle crumples and drains, bubbles, blink |
-| 2.5-4.0 | hump | hump jiggles like jelly, bubbles fizz out |
-| 4.0-7.75 | buckets | 16 pails slide by, each drained (period 11 f); HUD counter 1->30 gal + stopwatch 0->13 min |
-| 7.75-12.0 | xray | hump turns to glass, water drop pops (crossed WATER tag), fat cubes fill (FAT, UP TO 80 LB), camel turns to camera |
-| 12.0-14.6 | vend | hump door swings open: shelves of cans, buttons, $1.50; coin flips into ear (CLINK!), ear twitch, blink |
-| 14.6-18.0 | fire | cans machine-gun out of the mouth, meerkat knocked over, push-in, deadpan BURRRP |
+| 0.0-2.5 | drink | head down at the straw, sucking jaw rhythm, bottle crumples and drains, bubbles, ear flicks, blink |
+| 2.5-4.0 | hump | hump jiggles (damped), fizz bubbles burst out of the fur, camel turns its head back to look |
+| 4.0-7.75 | trough | real drinking pose (neck down to the trough), gulp rhythm 14 f, water level drops, time-lapse sun/clouds; HUD 1->30 gal + stopwatch 13 min |
+| 7.75-12.0 | xray | hump turns to x-ray, water drop appears and pops (WATER crossed), fat grows and fills (FAT, UP TO 80 LB), camel turns to camera, blink |
+| 12.0-14.6 | vend | hump door swings open (vending insert), coin flips into the ear, ear twitch, blink |
+| 14.6-18.0 | fire | cans fire from the mouth at the trash can (lid flies, can tips), push-in, deadpan BURP with eyes shut, ears back |
+Idle everywhere: breathing (spine scale), tail swish, ear flicks, blinks, gentle handheld camera noise, motion blur, DOF.
 
 ## Camera / light
-Sun 3.6 + gradient sky 0.8. Lenses 26-42 mm, slow push-ins on every shot, close push to the face for the burp.
+HDRI + warm sun (2.6, 2.5 deg). Lenses 22-42 mm, eased dolly/push on each shot, f/5.6 DOF on the subject. AgX Medium High Contrast.
 
-## SFX / music cue sheet
-See comp/sound.py: slurp, crunch, gulps, boing, fizz, pail clanks + gulps, clock ticks, ding, whoosh, pops, stamp, creak, coin, thud, can thunks + whooshes, squeak, hit, clanks, burp. Music: original pizzicato in C, 112 bpm, ducked under VO, out before the burp.
+## Render
+CPU Cycles 50 % / 20 spp (drink, hump, trough) + Kaggle T4 GPU 100 % / 40 spp OptiX (xray, vend, fire).
+
+## SFX / music
+comp/sound.py: slurp, crunch, gulps, boing, fizz, lapping water + gulps, ticks, ding, whoosh, pops, stamp, creak, coin, thud,
+can thunks + whooshes, trash can clank/tip, burp. Original pizzicato tune ducked under VO, out before the burp.
