@@ -613,6 +613,7 @@ if SHOT == 'end':
         if not HATREF:
             for o in hat: HATREF[o.name] = o.matrix_world.copy()
             cen = sum((m.translation for m in HATREF.values()), Vector()) / len(HATREF); HATREF['_c'] = cen
+            unparent_keep(hat)
         cen = HATREF['_c']
         Rm = (Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Rotation(math.radians(80), 4, 'X') @ Matrix.Rotation(math.radians(-yaw), 4, 'Z'))
         for o in hat:
@@ -777,6 +778,7 @@ if SHOT == 'wave':
             for o in hat: HR[o.name] = o.matrix_world.copy()
             HR['_hd'] = P.rig.pose.bones['head'].matrix.copy()
             cen = sum((HR[o.name].translation for o in hat), Vector()) / len(hat); HR['_c'] = cen
+            unparent_keep(hat)
         cen = HR['_c']; brim = cen + right * 0.16 - Z * 0.03                  # grip point: right side of the brim
         u1 = sm((f - 4) / 6)                                                   # hand up to the brim
         u2 = sm((f - 12) / 7)                                                  # hat lifted overhead
@@ -803,7 +805,7 @@ if SHOT == 'wave':
             pc, _, _ = grip.palm(P, 'R'); QA['hat_grip_mm'] = round(((pc - (brim + (pc - brim if u2 > 0 else Vector()))).length) * 1000, 1)
         head_yaw(P, 8 * math.sin(f * 0.3))
     BAKE.append((P, pose_w))
-    cam_keys([(0, ST + Vector((2.4, -4.8, 0.9))), (35, ST + Vector((2.1, -4.2, 0.85)))], [(0, ST + Vector((0.0, 0.0, 2.6))), (35, ST + Vector((0.0, 0.0, 2.8)))], lens=30)
+    cam_keys([(0, ST + Vector((-3.4, 2.0, 2.2))), (35, ST + Vector((-3.0, 1.6, 2.3)))], [(0, ST + Vector((0.8, -6.0, 2.0))), (35, ST + Vector((0.8, -6.0, 2.1)))], lens=28)
 
 if SHOT == 'town':
     TY = -128.0; TZ = H(0, TY)
@@ -833,6 +835,11 @@ if SHOT == 'town':
 
 
 # ---------------- bake character poses ----------------
+def unparent_keep(objs):
+    for o in objs:
+        mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
+
+
 def bake_all():
     if not BAKE: return
     rigs = {id(p): p for p, fn in BAKE if p is not None}
