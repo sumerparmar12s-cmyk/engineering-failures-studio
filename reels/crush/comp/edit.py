@@ -120,7 +120,7 @@ def map_frame(t):
     cx = lerp(c0[0], CEN[0], ease(k)); cy = lerp(c0[1], CEN[1], ease(k))
     cov = [l for l in LAY if l.covers(cx, cy, mpp)] or [LAY[-1]]
     lay = min(cov, key=lambda l: l.res)
-    img = lay.view(cx, cy, mpp).convert('RGBA')
+    img = lay.view(cx, cy, mpp).convert('RGB').point(lambda v: min(255, int(255 * (v / 255) ** 0.72))).convert('RGBA')   # lift the dark satellite tones
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     sp = lambda p: ((p[0] - cx) / mpp + W / 2, (cy - p[1]) / mpp + H / 2)
     or_a = clamp((t - 0.25) / 0.15) * (1 - clamp((t - 1.25) / 0.2))
@@ -249,11 +249,12 @@ def compose(fi):
         img = soft_bg('warn', 0, 0.3).convert('RGBA'); scr = Screen(img)
         a1 = win(t, 26.3, 29.45, 0.15, 0.08)
         scr.text(W / 2, 360, "YOU'D THINK", 90, a1, back((t - 26.3) / 0.18), font='Bold', stroke=8)
-        scr.text(W / 2, 500, 'SOMEBODY CHECKED', 96, a1, back((t - 26.6) / 0.18), stroke=9)
-        scr.text(W / 2, 630, 'THE BOILERS', 120, a1, back((t - 27.5) / 0.18), fill=YEL, stroke=10)
+        scr.text(W / 2, 490, 'SOMEBODY', 104, a1, back((t - 26.6) / 0.18), stroke=9)
+        scr.text(W / 2, 610, 'CHECKED', 104, a1, back((t - 26.8) / 0.18), stroke=9)
+        scr.text(W / 2, 745, 'THE BOILERS', 100, a1, back((t - 27.5) / 0.18), fill=YEL, stroke=10)
         if t >= 28.98:
-            scr.cross(80, 420, 1000, 700, ease((t - 28.98) / 0.14), a1, 26)
-            scr.pill(W / 2, 880, 'NOPE.', a1, back((t - 29.0) / 0.14), 120, fill=RED, fg=(255, 255, 255))
+            scr.cross(110, 430, 970, 810, ease((t - 28.98) / 0.14), a1, 26)
+            scr.pill(W / 2, 980, 'NOPE.', a1, back((t - 29.0) / 0.14), 120, fill=RED, fg=(255, 255, 255))
         img = scr.img
     else:
         img = frame_f(shot, fidx)
