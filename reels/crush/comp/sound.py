@@ -182,7 +182,7 @@ def cheer(d):
 
 
 # ---------------- SFX cue sheet (shot times = comp/edit.py SHOTS) ----------------
-IMP1 = 8 / 30.0; IMP2 = 41.34 + 10 / 30.0
+IMP1 = 3 / 30.0; IMP2 = 41.34 + 10 / 30.0
 # SMASH 0-3.8: whistles + rumble, impact, boilers burst, iron rain, ticket at 2.46
 put(sfx, lib('train_rumble'), 0.0, -10, dur=IMP1 + 0.05, fo=0.03); put(sfx, whistle(0.3, 560), 0.0, -12, -0.4); put(sfx, whistle(0.3, 470), 0.02, -12, 0.4)
 put(sfx, lib('derail_crash'), IMP1, 0); put(sfx, lib('crunch'), IMP1, -3); put(sfx, lib('metal_tear'), IMP1, -5, dur=1.4, fo=0.5); put(sfx, lib('sub_drop'), IMP1, -2)

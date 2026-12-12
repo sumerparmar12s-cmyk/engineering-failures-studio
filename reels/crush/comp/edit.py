@@ -310,7 +310,7 @@ def compose(fi):
     for (ta, tb) in ((8.68, 0.12), (11.0, 0.12), (19.22, 0.1), (26.26, 0.1), (32.62, 0.08), (37.6, 0.1), (43.18, 0.1), (52.72, 0.12)):
         if ta <= t < ta + tb:
             img = Image.blend(img, Image.new('RGB', (W, H), (255, 255, 255)), 0.35 * (1 - (t - ta) / tb))
-    for tb_ in (0.27, 41.67):                                             # the impacts: white flash
+    for tb_ in (0.10, 41.67):                                             # the impacts: white flash
         if tb_ <= t < tb_ + 0.2:
             img = Image.blend(img, Image.new('RGB', (W, H), (255, 250, 235)), 0.6 * (1 - (t - tb_) / 0.2))
     if t > 61.4: img = Image.blend(img, Image.new('RGB', (W, H), (0, 0, 0)), ease((t - 61.4) / 0.55))

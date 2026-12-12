@@ -446,7 +446,7 @@ if SHOT in ('smash', 'boom', 'rain', 'photo', 'end', 'charge'):
     TA = make_train('a', GREEN, RED, '999', +1); TB_ = make_train('b', RED, GREEN, '1001', -1)
 
 if SHOT == 'smash':
-    FI = 8
+    FI = 3
     for D in (TA, TB_): train_keys(D, FI, TB=0.1)
     blast_fx(FI)
     CAMP = Vector((4.6, -10.5, 1.35))
