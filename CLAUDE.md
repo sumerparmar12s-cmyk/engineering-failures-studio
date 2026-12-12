@@ -31,6 +31,10 @@ Use the **realistic-3d-reel** skill in `.claude/skills/`. First run `bash tools3
 Reply in short, simple US English (no Hindi). Commit and push after every milestone; keep `reels/<name>/NEXT.md` current.
 To continue an unfinished reel in a new chat, the person says: "Continue reels/<name>" -> read its NEXT.md and carry on.
 
+## 5. "Make a short reel about <topic>" / "15-18 second reel"
+Follow `SHORT_REEL_STANDARD.md` exactly: 15-18 s (max 20 s), WHALE STANDARD 3D destruction hook, twist ending, no approval stops,
+deliver out/final.mp4 with title/description/hashtags. Reply in simple Hindi. If no topic is given, pick a fresh one yourself.
+
 ## PERMANENT STUDIO STANDARD (all 3D videos and reels)
 Before planning or building ANY 3D documentary video or reel, read and follow, without asking the person to repeat them:
 `3D_DOCUMENTARY_STUDIO/DOCUMENTATION/MASTER_3D_DOCUMENTARY_PRODUCTION_STANDARD.md` and the five MASTER guides next to it
