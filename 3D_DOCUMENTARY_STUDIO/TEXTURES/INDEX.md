@@ -4,14 +4,21 @@ Files live in the cache path shown (restore with `python3 3D_DOCUMENTARY_STUDIO/
 
 | name | kind | res | cache path | licence | source |
 |---|---|---|---|---|---|
+| aerial_beach_01 | tex | 2k | `.toolchain/ph/tex/aerial_beach_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/aerial_beach_01 |
 | asphalt_02 | tex | 2k | `.toolchain/ph/tex/asphalt_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/asphalt_02 |
 | asphalt_04 | tex | 2k | `.toolchain/ph/tex/asphalt_04` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/asphalt_04 |
 | asphalt_06 | tex | 2k | `.toolchain/ph/tex/asphalt_06` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/asphalt_06 |
 | bark_brown_02 | tex | 2k | `.toolchain/ph/tex/bark_brown_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/bark_brown_02 |
+| beige_wall_001 | tex | 2k | `.toolchain/ph/tex/beige_wall_001` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/beige_wall_001 |
+| brick_pavement_02 | tex | 2k | `.toolchain/ph/tex/brick_pavement_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/brick_pavement_02 |
+| brick_wall_02 | tex | 2k | `.toolchain/ph/tex/brick_wall_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/brick_wall_02 |
+| brown_brick_02 | tex | 2k | `.toolchain/ph/tex/brown_brick_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/brown_brick_02 |
 | brown_mud_02 | tex | 2k | `.toolchain/ph/tex/brown_mud_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/brown_mud_02 |
 | brown_mud_leaves_01 | tex | 2k | `.toolchain/ph/tex/brown_mud_leaves_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/brown_mud_leaves_01 |
 | burned_ground_01 | tex | 2k | `.toolchain/ph/tex/burned_ground_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/burned_ground_01 |
 | cliff_side | tex | 2k | `.toolchain/ph/tex/cliff_side` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/cliff_side |
+| coast_sand_01 | tex | 2k | `.toolchain/ph/tex/coast_sand_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/coast_sand_01 |
+| cobblestone_floor_08 | tex | 2k | `.toolchain/ph/tex/cobblestone_floor_08` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/cobblestone_floor_08 |
 | dark_planks | tex | 2k | `.toolchain/ph/tex/dark_planks` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/dark_planks |
 | dark_rock | tex | 2k | `.toolchain/ph/tex/dark_rock` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/dark_rock |
 | excavated_soil_wall | tex | 2k | `.toolchain/ph/tex/excavated_soil_wall` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/excavated_soil_wall |
@@ -22,11 +29,17 @@ Files live in the cache path shown (restore with `python3 3D_DOCUMENTARY_STUDIO/
 | gravel | tex | 2k | `.toolchain/ph/tex/gravel` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/gravel |
 | gravel_road | tex | 2k | `.toolchain/ph/tex/gravel_road` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/gravel_road |
 | green_metal_rust | tex | 2k | `.toolchain/ph/tex/green_metal_rust` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/green_metal_rust |
+| herringbone_parquet | tex | 2k | `.toolchain/ph/tex/herringbone_parquet` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/herringbone_parquet |
 | leafy_grass | tex | 2k | `.toolchain/ph/tex/leafy_grass` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/leafy_grass |
 | metal_plate | tex | 2k | `.toolchain/ph/tex/metal_plate` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/metal_plate |
+| painted_plaster_wall | tex | 2k | `.toolchain/ph/tex/painted_plaster_wall` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/painted_plaster_wall |
 | rock_face_03 | tex | 2k | `.toolchain/ph/tex/rock_face_03` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rock_face_03 |
 | rock_wall_08 | tex | 2k | `.toolchain/ph/tex/rock_wall_08` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rock_wall_08 |
+| roof_tiles_14 | tex | 2k | `.toolchain/ph/tex/roof_tiles_14` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/roof_tiles_14 |
 | rusty_painted_metal | tex | 2k | `.toolchain/ph/tex/rusty_painted_metal` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rusty_painted_metal |
+| snow_02 | tex | 2k | `.toolchain/ph/tex/snow_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/snow_02 |
 | sparse_grass | tex | 2k | `.toolchain/ph/tex/sparse_grass` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/sparse_grass |
 | weathered_plank_siding | tex | 2k | `.toolchain/ph/tex/weathered_plank_siding` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/weathered_plank_siding |
+| wood_planks | tex | 2k | `.toolchain/ph/tex/wood_planks` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/wood_planks |
 | wood_planks_dirt | tex | 2k | `.toolchain/ph/tex/wood_planks_dirt` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/wood_planks_dirt |
+| wood_table_001 | tex | 2k | `.toolchain/ph/tex/wood_table_001` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/wood_table_001 |

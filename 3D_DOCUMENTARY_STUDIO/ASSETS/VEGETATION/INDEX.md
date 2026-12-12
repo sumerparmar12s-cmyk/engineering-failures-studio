@@ -17,6 +17,7 @@ Files live in the cache path shown (restore with `python3 3D_DOCUMENTARY_STUDIO/
 | pine_roots | model | 1k | `.toolchain/ph/models/pine_roots` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/pine_roots |
 | pine_sapling_medium | model | 1k | `.toolchain/ph/models/pine_sapling_medium` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/pine_sapling_medium |
 | pine_tree_01 | model | 1k | `.toolchain/ph/models/pine_tree_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/pine_tree_01 |
+| potted_plant_02 | model | 1k | `.toolchain/ph/models/potted_plant_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/potted_plant_02 |
 | rock_moss_set_01 | model | 1k | `.toolchain/ph/models/rock_moss_set_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rock_moss_set_01 |
 | root_cluster_01 | model | 1k | `.toolchain/ph/models/root_cluster_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/root_cluster_01 |
 | shrub_01 | model | 1k | `.toolchain/ph/models/shrub_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/shrub_01 |

@@ -4,6 +4,10 @@ Files live in the cache path shown (restore with `python3 3D_DOCUMENTARY_STUDIO/
 
 | name | kind | res | cache path | licence | source |
 |---|---|---|---|---|---|
+| ArmChair_01 | model | 1k | `.toolchain/ph/models/ArmChair_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/ArmChair_01 |
+| Chandelier_01 | model | 1k | `.toolchain/ph/models/Chandelier_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/Chandelier_01 |
+| Sofa_01 | model | 1k | `.toolchain/ph/models/Sofa_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/Sofa_01 |
+| WoodenTable_01 | model | 1k | `.toolchain/ph/models/WoodenTable_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/WoodenTable_01 |
 | barrel_03 | model | 1k | `.toolchain/ph/models/barrel_03` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/barrel_03 |
 | cardboard_box_01 | model | 1k | `.toolchain/ph/models/cardboard_box_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/cardboard_box_01 |
 | metal_trash_can | model | 1k | `.toolchain/ph/models/metal_trash_can` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/metal_trash_can |
@@ -11,3 +15,5 @@ Files live in the cache path shown (restore with `python3 3D_DOCUMENTARY_STUDIO/
 | rusted_wheel_rim_01 | model | 1k | `.toolchain/ph/models/rusted_wheel_rim_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rusted_wheel_rim_01 |
 | trashbag | model | 1k | `.toolchain/ph/models/trashbag` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/trashbag |
 | wooden_crate_01 | model | 1k | `.toolchain/ph/models/wooden_crate_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/wooden_crate_01 |
+| wooden_stool_01 | model | 1k | `.toolchain/ph/models/wooden_stool_01` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/wooden_stool_01 |
+| wooden_table_02 | model | 1k | `.toolchain/ph/models/wooden_table_02` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/wooden_table_02 |

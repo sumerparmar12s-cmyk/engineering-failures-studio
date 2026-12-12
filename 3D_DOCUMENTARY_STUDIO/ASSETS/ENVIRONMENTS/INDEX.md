@@ -11,3 +11,6 @@ Files live in the cache path shown (restore with `python3 3D_DOCUMENTARY_STUDIO/
 | lonely_road_afternoon_puresky | hdri | 2k | `.toolchain/ph/hdri/lonely_road_afternoon_puresky_2k.hdr` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/lonely_road_afternoon_puresky |
 | mud_road | hdri | 2k | `.toolchain/ph/hdri/mud_road_2k.hdr` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/mud_road |
 | rock_09 | model | 1k | `.toolchain/ph/models/rock_09` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/rock_09 |
+| snowy_field | hdri | 2k | `.toolchain/ph/hdri/snowy_field_2k.hdr` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/snowy_field |
+| snowy_park_01 | hdri | 2k | `.toolchain/ph/hdri/snowy_park_01_2k.hdr` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/snowy_park_01 |
+| winter_sky | hdri | 2k | `.toolchain/ph/hdri/winter_sky_2k.hdr` | CC0 1.0 (Poly Haven) | https://polyhaven.com/a/winter_sky |
