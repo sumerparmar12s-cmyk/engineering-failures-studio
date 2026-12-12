@@ -94,8 +94,8 @@ lib.box('rail', -36, 36, -61.2, -61.1, 0.75, 0.85, POST)
 # ---------------- whale ----------------
 SKIN, FLESH = props.whale_mats()
 CSKIN = props.mat('chunkskin', (0.17, 0.16, 0.16), 0.45, coat=0.3)
-cn = CSKIN.node_tree; cwv = cn.nodes.new('ShaderNodeTexWave'); cwv.inputs['Scale'].default_value = 14; cwv.inputs['Distortion'].default_value = 8
-cbp = cn.nodes.new('ShaderNodeBump'); cbp.inputs['Strength'].default_value = 0.4; cn.links.new(cwv.outputs['Fac'], cbp.inputs['Height']); cn.links.new(cbp.outputs[0], cn.nodes['Principled BSDF'].inputs['Normal'])
+cn = CSKIN.node_tree; cwv = cn.nodes.new('ShaderNodeTexWave'); cwv.inputs['Scale'].default_value = 5; cwv.inputs['Distortion'].default_value = 18; cwv.inputs['Detail'].default_value = 4
+cbp = cn.nodes.new('ShaderNodeBump'); cbp.inputs['Strength'].default_value = 0.12; cbp.inputs['Distance'].default_value = 0.01; cn.links.new(cwv.outputs['Fac'], cbp.inputs['Height']); cn.links.new(cbp.outputs[0], cn.nodes['Principled BSDF'].inputs['Normal'])
 WH = props.whale('whale', (0, 0, 0), 0.0, wound=(SHOT == 'after'), skin=SKIN, flesh=FLESH)
 WHW = None
 if SHOT == 'blast':
@@ -375,7 +375,7 @@ if SHOT in ('lot', 'end'):
             head_yaw(P, 14 * math.sin(f * 0.35) * sm(f / 10))
             lean(P, fwd, 4, 8)
         BAKE.append((P, pose_end))
-        cam_keys([(0, H + Vector((-2.6, 3.2, 1.45))), (67, H + Vector((-1.9, 2.6, 1.4)))], [(0, H + Vector((-0.6, -1.6, 1.3))), (67, H + Vector((-0.6, -1.6, 1.4)))], lens=30)
+        cam_keys([(0, H + Vector((-4.4, 6.6, 2.7))), (67, H + Vector((-3.6, 5.4, 2.5)))], [(0, H + Vector((-0.5, -1.2, 1.15))), (67, H + Vector((-0.6, -1.4, 1.3)))], lens=34)
 
 CROWD = []
 if SHOT in ('beach', 'truck'):
@@ -470,7 +470,7 @@ if SHOT == 'crates':
         v = 0.0 if f >= stop or rem < 0.03 else min(1.15, max(0.3, rem * 1.4)); trav[0] += v / FPS; return v
     mv = Mover(rig1, gaits()); mv.plan(path, spd1, extra=ex1, start_phase=0.2); mv.bake(0, NF - 1, fps=FPS)
     QA['hw1_drift'] = foot_drift(rig1, 0, NF - 1)
-    pos2 = Vector((1.9, -3.0, 0)); fwd2 = (Vector((1.3, -1.64, 0)) - pos2).normalized(); yaw2 = vecyaw(fwd2)
+    pos2 = Vector((1.62, -2.2, 0)); fwd2 = (Vector((1.3, -1.64, 0)) - pos2).normalized(); yaw2 = vecyaw(fwd2)
     st2 = {}
     def pose2(f):
         stand(P2, pos2, yaw2); arms_down(P2, fwd2); lean(P2, fwd2, 10, 10)
@@ -487,25 +487,25 @@ if SHOT == 'crates':
         st2['o'] = off; QA['hw2_palm_mm'] = round(mn * 1000, 1) if gs else None
         head_yaw(P2, -25 + 10 * math.sin(f * 0.2))
     BAKE.append((P2, pose2))
-    cam_keys([(0, Vector((-3.6, -9.0, 1.6))), (41, Vector((-3.1, -8.3, 1.55)))], [(0, Vector((0.0, -2.4, 1.0))), (41, Vector((0.3, -2.2, 1.0)))], lens=28)
+    cam_keys([(0, Vector((-3.6, -9.0, 1.6))), (41, Vector((-3.1, -8.3, 1.55)))], [(0, Vector((-1.2, -2.9, 1.0))), (41, Vector((-0.3, -2.4, 1.0)))], lens=26)
 
 if SHOT == 'warn':
-    hw = person('hw1'); hwf = Vector((-0.69, -0.72, 0)); stand(hw[3], Vector((1.6, -3.2, 0)), vecyaw(hwf)); arms_down(hw[3], hwf); hw[3].key(0)
+    hw = person('hw1'); hwf = Vector((-0.96, -0.27, 0)); stand(hw[3], Vector((1.6, -3.2, 0)), vecyaw(hwf)); arms_down(hw[3], hwf); hw[3].key(0)
     crowd = []
-    for kind, p, yaw in (('cr_m1', (-5.0, -6.2), 128), ('cr_f2', (-5.9, -6.9), 132), ('cr_m2', (-4.6, -4.6), 120), ('cr_f1', (0.1, -8.0), 200)):
+    for kind, p, yaw in (('cr_m1', (2.7, -4.4), 258), ('cr_f2', (3.3, -3.5), 250)):
         r = person(kind); crowd.append((r, Vector((*p, 0)), yaw))
     def pose_crowd_w(f):
         for (rig, ms, body, P), pos, yaw in crowd:
             stand(P, pos, yaw); fwd = Vector((math.sin(math.radians(yaw)), -math.cos(math.radians(yaw)), 0))
-            arms_down(P, fwd, swing=0.02 * math.sin(f * 0.2 + pos.x)); head_yaw(P, 15 * sm((f - 18) / 10) * (1 if pos.x < -3 else -1))
+            arms_down(P, fwd, swing=0.02 * math.sin(f * 0.2 + pos.x)); head_yaw(P, 10 * sm((f - 18) / 10))
     BAKE.append((None, pose_crowd_w))
     rig, ms, body, P = person('veteran')
-    path = [(-2.7, -8.9), (-2.2, -7.4)]; stop = 18
+    path = [(-3.9, -4.7), (-2.4, -4.3)]; stop = 18
     trav = [0.0]
     def spdv(f):
-        rem = 1.58 - trav[0]; v = 0.0 if f >= stop or rem < 0.03 else min(1.1, max(0.3, rem * 1.5)); trav[0] += v / FPS; return v
+        rem = 1.55 - trav[0]; v = 0.0 if f >= stop or rem < 0.03 else min(1.1, max(0.3, rem * 1.5)); trav[0] += v / FPS; return v
     def exv(mv, f):
-        P = mv.P; fwd = Vector((0.2, 1.0, 0)).normalized()
+        P = mv.P; fwd = Vector((1.0, 0.27, 0)).normalized()
         if f >= stop: settle_feet(P, sm((f - stop) / 5), fwd)
         w = sm((f - 20) / 6)
         if w > 0:
@@ -519,7 +519,7 @@ if SHOT == 'warn':
         head_yaw(P, 22 * math.sin((f - 24) * 0.75) * sm((f - 24) / 4))
     mv = Mover(rig, gaits()); mv.plan(path, spdv, extra=exv); mv.bake(0, NF - 1, fps=FPS)
     QA['vet_drift'] = foot_drift(rig, stop + 6, NF - 1)
-    cam_keys([(0, Vector((-4.7, -10.9, 1.75))), (45, Vector((-4.3, -10.2, 1.7)))], [(0, Vector((-0.9, -3.6, 1.2))), (45, Vector((-0.7, -3.4, 1.2)))], lens=30)
+    cam_keys([(0, Vector((-5.0, -9.5, 1.7))), (45, Vector((-4.6, -8.8, 1.65)))], [(0, Vector((-0.4, -3.2, 1.2))), (45, Vector((-0.5, -3.3, 1.25)))], lens=26)
 
 if SHOT == 'plunger':
     PP = Vector((-6.0, -34.0, 0)); PL = props.plunger('plunger', PP, 0.0)
@@ -533,20 +533,20 @@ if SHOT == 'plunger':
     for i, z in ((0, 0.62), (6, 0.62), (12, 0.34), (47, 0.34)):
         PL['rod'].location.z = z; PL['rod'].keyframe_insert('location', frame=i)
     rig, ms, body, P = person('hw1')
-    pos = PP + Vector((0, 0.5, 0)); fwd = -Y.copy(); yaw = vecyaw(fwd)
+    pos = PP + Vector((0, 0.42, 0)); fwd = -Y.copy(); yaw = vecyaw(fwd)
     ANK = {}
     st = {}
     def pose_pl(f):
         bpy.context.view_layer.update()
         hz = PP.z + PL['rod'].location.z
-        dip = 0.06 + (0.62 - PL['rod'].location.z) * 0.55
+        dip = 0.14 + (0.62 - PL['rod'].location.z) * 0.75
         stand(P, pos, yaw)
         if not ANK: ANK.update({s: P.head(f'foot.{s}') for s in ('L', 'R')})
         stand(P, pos + fwd * 0.05, yaw, dz=-dip)
         right = fwd.cross(Z)
         for s, sg in (('L', -1), ('R', 1)):
             P.ik_leg(s, ANK[s], ANK[s] + fwd * 0.6 + Z * 0.4)
-        lean(P, fwd, 38 + 10 * (0.62 - PL['rod'].location.z) / 0.28, 30)
+        lean(P, fwd, 44 + 14 * (0.62 - PL['rod'].location.z) / 0.28, 34)
         for s, sg in (('L', 1), ('R', -1)):           # character faces -Y: his left hand is at world +x... grips each handle end
             c = Vector((PP.x + sg * 0.12, PP.y, hz)); off = st.get(s, 0.03)
             for _ in range(8):
@@ -561,8 +561,8 @@ if SHOT == 'plunger':
                 break
             st[s] = off; QA[f'plunger_{s}_mm'] = round(mn * 1000, 1) if gs else None
     BAKE.append((P, pose_pl))
-    cam_keys([(0, PP + Vector((0.55, -0.95, 0.42))), (47, PP + Vector((0.5, -0.85, 0.4)))], [(0, PP + Vector((0.0, 0.05, 0.5))), (47, PP + Vector((0.0, 0.05, 0.42)))], lens=55)
-    foc = bpy.data.objects.new('foc', None); sc.collection.objects.link(foc); foc.location = PP + Vector((0, 0, 0.5)); dof(foc, 2.8)
+    cam_keys([(0, PP + Vector((0.75, -1.55, 0.32))), (47, PP + Vector((0.62, -1.3, 0.3)))], [(0, PP + Vector((0.0, 0.2, 0.62))), (47, PP + Vector((0.0, 0.2, 0.55)))], lens=35)
+    foc = bpy.data.objects.new('foc', None); sc.collection.objects.link(foc); foc.location = PP + Vector((0, 0.1, 0.5)); dof(foc, 4.0)
 
 if SHOT == 'blast':
     # crowd on the dune crest watching the whale (backs to camera), flinch at the blast
@@ -615,7 +615,7 @@ if SHOT == 'blast':
             o.location = p; o.scale = (1, 1, 1) if f >= 2 else (0.001,) * 3
             o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
     gr.hide_render = True
-    cam_keys([(0, Vector((-3.2, -51.5, 6.9))), (61, Vector((-3.0, -50.5, 6.7)))], [(0, Vector((0, 0, 5.5))), (14, Vector((0, 0, 9))), (61, Vector((0, -8, 7)))], lens=30)
+    cam_keys([(0, Vector((-3.2, -51.5, 6.9))), (61, Vector((-3.0, -50.5, 6.7)))], [(0, Vector((0, 0, 4.0))), (14, Vector((0, 0, 8))), (61, Vector((0, -8, 7)))], lens=42)
     anim.impact(cam, 3, dur=14, amp=0.02)
 
 if SHOT == 'rain':
@@ -645,7 +645,7 @@ if SHOT == 'rain':
 
 if SHOT == 'after':
     # crater ring of dark wet sand around the wound, chunks everywhere, smoke wisps, gulls fly off
-    CR = props.mat('crater', (0.42, 0.34, 0.24), 0.8)
+    CR = props.mat('crater', (0.3, 0.23, 0.16), 0.85)
     bpy.ops.mesh.primitive_circle_add(vertices=48, radius=4.5, fill_type='NGON', location=(0.6, -2.4, 0.006)); cr = bpy.context.object
     for v in cr.data.vertices: v.co *= 1 + 0.25 * noise.noise(v.co * 0.7)
     cr.data.materials.append(CR)

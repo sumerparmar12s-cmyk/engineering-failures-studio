@@ -155,7 +155,8 @@ def chunk(name, size=0.6, seed=0, flesh=None, skin=None):
         v.co = Vector((c.x * sx, c.y * sy, c.z * sz * 0.75)) * d * size / 2
     smooth(o)
     o.data.materials.append(skin); o.data.materials.append(flesh)
-    for p in o.data.polygons: p.material_index = 0 if p.normal.z > -0.15 else 1
+    cap = Vector((random.uniform(-0.4, 0.4), random.uniform(-0.4, 0.4), 1)).normalized()     # a grey skin cap, the rest is pink blubber
+    for p in o.data.polygons: p.material_index = 0 if p.normal.dot(cap) > 0.45 else 1
     o.rotation_mode = 'XYZ'; return o
 
 
@@ -172,7 +173,7 @@ def whale_mats():
     t.links.new(nz.outputs['Fac'], ramp.inputs[0])
     mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (0.42, 0.4, 0.38, 1)
     t.links.new(ramp.outputs[0], b.inputs['Base Color'])   # (object-z belly mask rendered pale everywhere in 4.2 -> dropped)
-    bp = t.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.02
+    bp = t.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.2; bp.inputs['Distance'].default_value = 0.02
     t.links.new(wv.outputs['Fac'], bp.inputs['Height']); t.links.new(bp.outputs[0], b.inputs['Normal'])
     b.inputs['Roughness'].default_value = 0.42; b.inputs['Coat Weight'].default_value = 0.25; b.inputs['Coat Roughness'].default_value = 0.2
     fl = bpy.data.materials.new('blubber'); fl.use_nodes = True; ft = fl.node_tree; fb = ft.nodes['Principled BSDF']
@@ -232,8 +233,8 @@ def whale(name, loc=(0, 0, 0), yaw=0.0, L=13.7, wound=False, skin=None, flesh=No
     mouth = lib.box(name + '_mouth', -L / 2 + 0.5, -L / 2 + 3.6, -1.5, -1.38, 0.55, 0.6, mat(name + '_mo', (0.06, 0.05, 0.05), 0.6)); mouth.parent = root
     parts = [o, fk, fp]
     if wound:
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1); cu = bpy.context.object; cu.name = name + '_cut'
-        for v in cu.data.vertices: v.co *= 1 + 0.3 * noise.noise(v.co * 1.4)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=1); cu = bpy.context.object; cu.name = name + '_cut'
+        for v in cu.data.vertices: v.co *= 1 + 0.3 * noise.noise(v.co * 1.4) + 0.14 * noise.noise(v.co * 4.5) + 0.05 * noise.noise(v.co * 11)
         cu.parent = root; cu.scale = (2.4, 1.6, 1.7); cu.location = (0.6, -1.2, 1.3); cu.data.materials.append(flesh); cu.hide_render = True; cu.display_type = 'WIRE'
         bo = o.modifiers.new('wound', 'BOOLEAN'); bo.object = cu; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'; bo.material_mode = 'TRANSFER'
         o.data.materials.append(flesh)
