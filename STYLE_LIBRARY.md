@@ -261,3 +261,14 @@ MISTAKES that QA had to fix (do them right first time):
 - Captions: check every shot still; move the pill off hands/faces (CAP_Y override) before the full render.
 - Resume-safe render scripts skip existing frames: delete old frames before a re-render.
 - Make one test still per shot BEFORE the full batch and check it at full size (look, light, contact, text).
+
+## RULE (user, Dec 12 2026): "WHALE STANDARD" opening — apply to EVERY new video, never ask again
+The user approved the Exploding Whale opening as the model. Every new video opens the same way:
+1. Frame 1 = photoreal 3D destruction / smashing ("तोड़ फोड़") in full swing: something big gets crushed, smashed or blown apart
+   with debris, impact SFX and a camera shake. No title card and no calm setup first.
+2. The spoken line names an absurd or impossible culprit for that destruction (whale -> "crushed... by a whale.").
+3. Then a quick rewind or "a few days earlier" jump, and the story builds back up to that exact moment.
+4. The climax replays the hook shot with full context. The ending pays off the hook object with a twist (whale: the owner of the
+   crushed car had sold it under a "Whale of a Deal" ad).
+5. Keep everything else from the REEL RECIPE (Centralia storytelling, myth-bust card, stakes counter, re-hooks, bright look).
+   The destruction type and the hook line style must still change every video (check HOOK LOG).
