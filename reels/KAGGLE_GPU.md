@@ -11,4 +11,4 @@ and Kaggle runs only a limited number of GPU sessions at once. Rules for every c
 |---|---|---|---|---|
 | spotlight | spotlight-render-t (test 3 frames), then spotlight-render-a/b/... | 2026-12-09 15:35 | ~0.2 test, full ~4-6 | resumed Dec 10 00:45: CPU-only test spotlight-render-c (no GPU) |
 | windlass | windlass-render-T (test 3 frames), later windlass-render-A | 2026-12-09 13:50 | ~0.2 test, full TBD | test QUEUED since 13:42 (account max 2 GPU sessions) |
-| camel | camel-reel-render (blends in dataset camel-reel-blends) | 2026-12-12 13:15 | ~1.5-2 | running: fire, vend, xray shots |
+| camel | camel-reel-render (blends in dataset camel-reel-blends) | 2026-12-12 13:15 | 0 | stuck QUEUED 3h+, rendered on CPU instead |
