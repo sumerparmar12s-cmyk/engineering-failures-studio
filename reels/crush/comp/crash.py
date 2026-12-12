@@ -734,7 +734,7 @@ if SHOT == 'jump':
         if f >= JL + 2:
             QA['land_ankle_dz_mm'] = round(min(P.head(f'foot.{s}').z for s in ('L', 'R')) * 1000 - ANK['L'].z * 1000, 1)
     BAKE.append((P, pose_j))
-    cam_keys([(0, Vector((-15.0, -7.6, 1.35))), (38, Vector((-12.6, -7.2, 1.25)))], [(0, Vector((-12.8, -1.4, 2.0))), (38, Vector((-11.0, -2.4, 1.2)))], lens=30)
+    cam_keys([(0, Vector((-15.0, -7.8, 1.35))), (22, Vector((-13.0, -7.8, 1.35))), (38, Vector((-10.4, -8.4, 1.2)))], [(0, Vector((-12.8, -1.4, 2.0))), (22, Vector((-11.2, -1.8, 1.9))), (38, Vector((-8.9, -2.7, 0.9)))], lens=28)
 
 if SHOT == 'crowd':
     grass_patch(-20, 20, -60, -40, 300, seed=16)
