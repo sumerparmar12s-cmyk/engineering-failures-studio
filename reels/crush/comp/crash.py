@@ -805,7 +805,7 @@ if SHOT == 'wave':
             pc, _, _ = grip.palm(P, 'R'); QA['hat_grip_mm'] = round(((pc - (brim + (pc - brim if u2 > 0 else Vector()))).length) * 1000, 1)
         head_yaw(P, 8 * math.sin(f * 0.3))
     BAKE.append((P, pose_w))
-    cam_keys([(0, ST + Vector((-3.4, 2.0, 2.2))), (35, ST + Vector((-3.0, 1.6, 2.3)))], [(0, ST + Vector((0.8, -6.0, 2.0))), (35, ST + Vector((0.8, -6.0, 2.1)))], lens=28)
+    cam_keys([(0, ST + Vector((-1.7, 3.6, 2.7))), (35, ST + Vector((-1.5, 3.2, 2.75)))], [(0, ST + Vector((0.5, -5.0, 2.3))), (35, ST + Vector((0.5, -5.0, 2.4)))], lens=26)
 
 if SHOT == 'town':
     TY = -128.0; TZ = H(0, TY)
