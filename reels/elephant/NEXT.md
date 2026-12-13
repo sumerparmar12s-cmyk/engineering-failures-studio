@@ -1,5 +1,5 @@
 # NEXT - elephant reel
-Status: full render running (comp/render_all.sh -> work/fr/<shot>, log work/render.log). VO + word timing + sound mix done.
+Status: boom shot re-rendering with fixed orange fire (FIRE_REUSE=1 DBG=work/dbg_fire.py, log work/boom3.log; cache backup work/fluid_boom_keep). Other shots done. Earlier: full render (comp/render_all.sh -> work/fr/<shot>, log work/render.log). VO + word timing + sound mix done.
 To finish: when work/render.log says ALL_RENDERED ->
 1. python3 comp/edit.py stills 1 5 8 10.5 13 15.5 17.5  (check)
 2. python3 comp/edit.py video work/video.mp4
