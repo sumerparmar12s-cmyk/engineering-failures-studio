@@ -42,5 +42,21 @@
   "license": "CC BY 4.0",
   "sketchfab_uid": "306bbbfa962a4a7ab22b701f6458f96c",
   "objaverse_path": "glbs/000-010/306bbbfa962a4a7ab22b701f6458f96c.glb"
+ },
+ "soho_bed": {
+  "title": "Soho bed - 3D Model",
+  "author": "bertosalotti",
+  "license": "CC BY 4.0",
+  "sketchfab_uid": "97e361e8beda4112ac5b1b5bcd388cdf",
+  "objaverse_path": "glbs/000-043/97e361e8beda4112ac5b1b5bcd388cdf.glb",
+  "notes": "modern upholstered double bed (navy fabric); fit to 2.22 m; used in reels/tickle/comp/scene.py"
+ },
+ "vintage_fan": {
+  "title": "Vintage fan",
+  "author": "Noahouou",
+  "license": "CC BY 4.0",
+  "sketchfab_uid": "e037fa6d608241d2bc50c324d81b88d6",
+  "objaverse_path": "glbs/000-029/e037fa6d608241d2bc50c324d81b88d6.glb",
+  "notes": "desk fan, chrome cage = pCylinder55 x2, hub pCylinder43, blades polySurface1-4, stand pCylinder58; reels/tickle build_machine()"
  }
 }

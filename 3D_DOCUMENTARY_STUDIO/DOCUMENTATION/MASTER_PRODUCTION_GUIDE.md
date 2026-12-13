@@ -99,6 +99,7 @@ used only in close-ups where they matter.
 | Fire / explosion (Mantaflow) | `docstudio/fx_fire.py`: gas domain + fire/smoke shader, burner/whoosh/blast/wreck flows, debris burst, fire lights, intact->burnt vehicle swap, `bake()` (elephant reel) | ✅ |
 | Vehicles | CC-BY classic Chevy pickup new/used/ruined (`prep_model.py -- chevy_new|chevy_ruined`, `fix_chevy.py`), gas pump, grill, gas can: `ASSETS/cc_models.json` | ✅ |
 | US gas station set | `escene.station()`: canopy with FactSphere fascia, LED panels, pump islands, price sign, store | ✅ |
+| Human realism (MPFB) | `docstudio/humanfx.py`: strand hair (calibrated length, over hair-mesh base), stubble, skin pores, knit fabric, chest print logo on tee (FactSphere), face bones (smile/squint/jaw), armature-space `aim()` posing. Duvet drape over a moving body: `reels/tickle/comp/scene.py` `drape()` ray-cast height field | ✅ |
 | Camera | `anim.py`: path with ease in/out, push-in, pull-back reveal, orbit, crane, impact shake, hand-held | ✅ |
 Approved actions will be saved as Blender Actions (NLA-ready) in `ANIMATION_PRESETS/actions.blend` with demo renders in
 `ANIMATION_PRESETS/demos/`, only after the QA checks (foot sliding, joint limits, deformation, collisions).
