@@ -86,3 +86,19 @@ When the user asks for the funny / अटपटी type: follow STYLE_LIBRARY.md
 ### TEXT RULE (user, Dec 13 2026) — overrides older caption/HUD rules
 - Only ONE caption line at the bottom (the spoken words), small size, plain WHITE text with a thin BLACK outline.
 - No yellow/coloured words, no pills, no HUD counters, no tags/labels, no pop words (BURRP/CLINK), no titles on screen.
+
+### HOW THE ELEPHANT/CAMEL REELS WIN (user, Dec 13 2026: "उस चैट को देखो") — follow for every new short reel
+1. SCRIPT = the funny FORMAT D shape, 4 lines, ~18-22 s (user's model: "If a cow ate strawberries, would it give pink milk?"):
+   absurd "If <animal> ate/drank <X>, would ...?" shown literally in frame 1 -> ONE real science fact ("Truth is, ...") ->
+   "And whatever goes in ... comes back out" bridge -> "So... what if it <ate something dangerous>?" -> PUNCH WITH NO VOICE:
+   a pure visual payoff (fire, explosion, someone knocked over), music cuts to silence, only SFX. Not a children's story, not a
+   history lecture; the ending must be odd/अटपटा and visual. Offer the punch in the script and wait for OK.
+2. HERO = a real rigged CC-BY animal/object (Objaverse/Sketchfab) with real skin texture, driven bone by bone
+   (docstudio/elephant.py pattern: trunk/head/ears/tail poses + idle layer with ear fans, tail swish, breathing; NLA walk cycle).
+   Hand-made boxes/procedural hulls are only for things no free model exists for.
+3. PROPS = real US-recognizable CC models (Chevy pickup, gas pump, grill, gas can) normalised to real size with
+   docstudio/prep_model.py; record every model in ASSETS/cc_models.json (+ fetch_cc_models.py) so later reels reuse them.
+4. REAL FX = Mantaflow gas sim for fire/smoke (docstudio/fx_fire.py), liquid jets/drips as particles; swap to the ruined twin at the blast.
+5. FRAMING = close: the hero fills the frame (18-30 mm, DOF f/4-8, handheld noise, impact kicks). No far/wide shots where the subject is small.
+   Light: HDRI + sun + soft area fill from the camera side so faces/skin read.
+6. TEST FIRST: render one frame of every shot, fix what looks fake (spray "like a stick", stains too big), only then the full render.
