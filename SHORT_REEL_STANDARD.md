@@ -102,3 +102,17 @@ When the user asks for the funny / अटपटी type: follow STYLE_LIBRARY.md
 5. FRAMING = close: the hero fills the frame (18-30 mm, DOF f/4-8, handheld noise, impact kicks). No far/wide shots where the subject is small.
    Light: HDRI + sun + soft area fill from the camera side so faces/skin read.
 6. TEST FIRST: render one frame of every shot, fix what looks fake (spray "like a stick", stains too big), only then the full render.
+
+## FORMAT E (user, Dec 13 2026): "Over-engineered DIY hack" comedy — the user's favourite script style, save and reuse
+Model: a reference reel (brother builds a fan-powered slipper machine because his sister ignores him).
+- Line 1: an everyday relatable annoyance in 2nd person: "If your roommate sleeps through every alarm..." (show it).
+- Lines 2-6: a fast deadpan recipe of cheap household parts, ~1 s per line, imperative verbs only ("Grab... Pop off... Stand... Tape..."),
+  no science, each line = one part flying in and snapping on (snap SFX), camera reframes per step and pulls out as the rig grows.
+- Escalate: "Make two. One on each side..." (overkill = the joke).
+- "...and flip the switch." -> SILENT PUNCH: show the victim doing the bad habit one last time, the operator stands deadpan with the
+  switch (cable visible from switch to machine), the machine hits in a rhythm (left-right-left), one 0.5 s crash zoom on the face, back wide.
+- Last line answers line 1 ("Now he's up before the alarm.") and the LAST FRAME = the FIRST FRAME's framing with the problem solved -> loop.
+- Harmless payoff (tickle, splash, confetti), never hitting a person.
+- SCRIPT: shown to the user in HINDI (each line Hindi, English VO under it); the video itself in casual US English for a US audience.
+- Look: photoreal real-life US locations (real bedroom/garage/kitchen), real-looking ORIGINAL people (never celebrity look-alikes or
+  famous copyrighted characters), FactSphere on a T-shirt / poster / mug in the scene.
