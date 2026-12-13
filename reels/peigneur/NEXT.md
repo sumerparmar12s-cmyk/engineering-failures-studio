@@ -1,5 +1,5 @@
 # Lake Peigneur reel — NEXT
-Status (Dec 13 2026): script OK'd, VO + word timings done, all shots tested, full render running:
+Status (Dec 13 2026): DELIVERED. out/final.mp4 (22 s, -14.4 LUFS) sent to the user; see qc.md. Rebuild steps below.
 `bash comp/render_all.sh` (resume-safe) -> work/fr/<shot>, log work/render_all.log (ALL_RENDERED at the end).
 Models: dl/*.glb (gitignored) from the Objaverse mirror: 1bbadbe4ab0a (tug), d27add425163 (derrick), feb56a05db35 (cypress);
 url = https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-021/1bbadbe4ab0a4b2599cd3f450942e6fe.glb etc (see CREDITS.md uids).
