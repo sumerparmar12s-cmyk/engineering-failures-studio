@@ -22,6 +22,7 @@ CAP = [(0.00, 0.86, 'If your roommate sleeps'), (0.86, 2.30, 'through every alar
        (13.08, 13.80, 'Make two.'), (13.82, 15.00, 'One on each side of the bed...'), (15.30, 16.45, '...and flip the switch.'),
        (19.84, 21.95, "Now he's up before the alarm.")]
 CAP_Y = 1600
+LIFT = {'s3': (0.85, 1.0), 's2': (0.92, 1.0), 's8b': (0.78, 1.12)}   # (gamma, gain) per shot
 
 
 def caption(img, t):
@@ -67,6 +68,9 @@ def compose(fi):
     if name == 's8a': img = zoom(img, 1.0 + 0.04 * (t - t0) / (t1 - t0), 0.5, 0.5)
     if name == 's1': img = zoom(img, 1.0 + 0.02 * t / 2.45)
     if name == 's9': img = zoom(img, 1.0 + 0.02 * (1 - clamp((t - t0) / (DUR - t0))))     # ends on the opening frame (loop)
+    if name in LIFT:                                   # QC: luma mean >= 0.38 and < 8 % of pixels below 0.06
+        g, gain = LIFT[name]; lut = [int(255 * min(1.0, gain * (v / 255) ** g)) for v in range(256)]
+        img = img.point(lut * 3)
     img = ImageEnhance.Color(img).enhance(1.05)
     for ta in CUTS:
         if ta <= t < ta + 0.05 and ta in (16.6, 18.55): img = Image.blend(img, Image.new('RGB', (W, H), (255, 255, 255)), 0.25 * (1 - (t - ta) / 0.05))

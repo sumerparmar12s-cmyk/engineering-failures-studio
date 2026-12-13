@@ -176,6 +176,7 @@ Used already (do NOT reuse these styles next):
 - Inventory hook: huge problem + tiny tools ("This farmer's three-ton tractor was stuck in the mud... and all he had was a rope and a stick.") (Windlass 3D reel)
 - "What if" personal road-trip question ("What if... to get home, in your own state, you first had to drive into another one?") (Kentucky Bend)
 - Imperative "Watch this lake. In three hours, it's gone." over a photoreal whirlpool swallowing a barge (Lake Peigneur; destruction = lake drain vortex)
+- Second-person problem "If your roommate sleeps through every alarm..." over a photoreal US bedroom, alarm ringing, he turns away (Tickle machine; Format E over-engineered DIY hack, no destruction; payoff = feather-duster machines)
 - Step-by-step "directions" hook ("Want to visit this town in Minnesota? Easy. First... leave the United States.") (Northwest Angle)
 - Shock-first cold open: 1 s real 3D physical event, then the line ("One step... and the ground disappeared beneath him.") (Centralia 3D reel; shock = ground gives way / sinkhole)
 - Assumption-breaker over the shock: a brown liquid wave fills a 1919 street, then "That brown wave? Yeah... it's not water." (Great Molasses Flood 3D reel; shock = liquid wave / flood surge)
