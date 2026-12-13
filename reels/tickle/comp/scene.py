@@ -466,9 +466,13 @@ def build_machine(tag, base, yaw, assemble=True, t_shift=0.0, phase=0.0):
         if t <= T_SPIN: return 0.0
         tt = t - T_SPIN; ramp = 0.35
         a = (tt * tt / (2 * ramp)) if tt < ramp else (ramp / 2 + (tt - ramp))
-        if t > T_FINAL: return spin_ang(T_FINAL - 1e-4)
+        if t > T_FINAL:                         # coast down to a rest angle with the sticks diagonal (clear of the sleeper)
+            a_end = spin_ang(T_FINAL - 1e-4); q = math.radians(90)
+            tgt_a = a_end + ((math.radians(45) - (a_end + phase)) % q)
+            u = min(1.0, (t - T_FINAL) / 0.45); u = 1 - (1 - u) ** 2
+            return a_end + (tgt_a - a_end) * u
         return a * w_hub
-    for f in range(F(T_SPIN) - 1, F(T_FINAL) + 2):
+    for f in range(F(T_SPIN) - 1, F(T_FINAL + 0.5) + 2):
         a = spin_ang(f / FPS)
         hub.rotation_euler = (0, 0, a + phase); hub.keyframe_insert('rotation_euler', frame=f)
         pin.rotation_euler = (math.radians(90), 0, -a * ratio); pin.keyframe_insert('rotation_euler', frame=f)
