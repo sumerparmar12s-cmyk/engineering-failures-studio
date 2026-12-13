@@ -108,3 +108,7 @@ reels/*/caps.png
 *.blend1
 reels/*/vo/vo_raw.wav
 reels/camel/assets/camel_src.glb
+reels/elephant/assets/src/
+reels/elephant/assets/*.blend
+reels/elephant/work/
+reels/elephant/audio/_tmp.wav
