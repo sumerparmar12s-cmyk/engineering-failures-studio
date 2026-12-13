@@ -94,6 +94,11 @@ used only in close-ups where they matter.
 | Ground collapse / debris | keyed gravity + tumble (`anim.falling_pieces`); Blender rigid-body bake for collisions | ✅ keyed · 🗓 rigid-body preset |
 | Fire / smoke / dust | procedural animated volumes (no bake), firelight flicker | ✅ |
 | Wind / rain / water | 🗓 (grass wind via displacement, rain particles, water material ✅) | 🗓 |
+| Animals: realistic rigged elephant | `docstudio/elephant.py` (CC-BY Asian elephant, Objaverse): trunk (spray/drink/curl-to-mouth/over-back poses), head, ears, tail, procedural idle, source walk cycle (NLA). Restore: `fetch_cc_models.py elephant` + `prep_model.py -- elephant` (elephant reel) | ✅ |
+| Liquid jets (trunk / hose spray) | `reels/elephant/comp/escene.py` `spray()`: particle jet bone-attached + aimed (gravity-compensated), splash, coffee stain shader on car paint; caches baked with pre-roll | ✅ |
+| Fire / explosion (Mantaflow) | `docstudio/fx_fire.py`: gas domain + fire/smoke shader, burner/whoosh/blast/wreck flows, debris burst, fire lights, intact->burnt vehicle swap, `bake()` (elephant reel) | ✅ |
+| Vehicles | CC-BY classic Chevy pickup new/used/ruined (`prep_model.py -- chevy_new|chevy_ruined`, `fix_chevy.py`), gas pump, grill, gas can: `ASSETS/cc_models.json` | ✅ |
+| US gas station set | `escene.station()`: canopy with FactSphere fascia, LED panels, pump islands, price sign, store | ✅ |
 | Camera | `anim.py`: path with ease in/out, push-in, pull-back reveal, orbit, crane, impact shake, hand-held | ✅ |
 Approved actions will be saved as Blender Actions (NLA-ready) in `ANIMATION_PRESETS/actions.blend` with demo renders in
 `ANIMATION_PRESETS/demos/`, only after the QA checks (foot sliding, joint limits, deformation, collisions).
