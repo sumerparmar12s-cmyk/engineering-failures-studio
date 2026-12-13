@@ -58,5 +58,45 @@
   "sketchfab_uid": "e037fa6d608241d2bc50c324d81b88d6",
   "objaverse_path": "glbs/000-029/e037fa6d608241d2bc50c324d81b88d6.glb",
   "notes": "desk fan, chrome cage = pCylinder55 x2, hub pCylinder43, blades polySurface1-4, stand pCylinder58; reels/tickle build_machine()"
+ },
+ "ceiling_fan": {
+  "title": "Simple Ceiling Fan",
+  "author": "Blender3D",
+  "license": "CC BY 4.0",
+  "sketchfab_uid": "226e34b1a7b3470cb0ba095af68af90c",
+  "objaverse_path": "glbs/000-026/226e34b1a7b3470cb0ba095af68af90c.glb",
+  "notes": "white 5-blade ceiling fan; delete the stray Icosphere; reels/school"
+ },
+ "toaster": {
+  "title": "Toaster",
+  "author": "topfrank2013",
+  "license": "CC BY 4.0",
+  "sketchfab_uid": "68a31a8eb07d4b84aeb3b13484d4c9e8",
+  "objaverse_path": "glbs/000-012/68a31a8eb07d4b84aeb3b13484d4c9e8.glb",
+  "notes": "2-slot toaster, no brand; recolour the white body; reels/school"
+ },
+ "backpack": {
+  "title": "Backpack",
+  "author": "irovetskiy",
+  "license": "CC BY 4.0",
+  "sketchfab_uid": "82c13f3487f84657bff6ae9a028eec49",
+  "objaverse_path": "glbs/000-004/82c13f3487f84657bff6ae9a028eec49.glb",
+  "notes": "school backpack, 3 materials; reels/school"
+ },
+ "american_house": {
+  "title": "American style house",
+  "author": "pkishikov",
+  "license": "CC BY 4.0",
+  "sketchfab_uid": "fb722ab0446d45a8829d55f436e3c2ba",
+  "objaverse_path": "glbs/000-015/fb722ab0446d45a8829d55f436e3c2ba.glb",
+  "notes": "low-poly suburban house, fit to 8.5 m; reels/school"
+ },
+ "fire_hydrant": {
+  "title": "Fire Hydrant",
+  "author": "TraianDumbrava",
+  "license": "CC BY 4.0",
+  "sketchfab_uid": "d012d05e8bca49928a2944e043d93fb7",
+  "objaverse_path": "glbs/000-006/d012d05e8bca49928a2944e043d93fb7.glb",
+  "notes": "red US hydrant, fit to 0.75 m; reels/school"
  }
 }

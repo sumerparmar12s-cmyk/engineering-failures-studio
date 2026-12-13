@@ -177,6 +177,7 @@ Used already (do NOT reuse these styles next):
 - "What if" personal road-trip question ("What if... to get home, in your own state, you first had to drive into another one?") (Kentucky Bend)
 - Imperative "Watch this lake. In three hours, it's gone." over a photoreal whirlpool swallowing a barge (Lake Peigneur; destruction = lake drain vortex)
 - Second-person problem "If your roommate sleeps through every alarm..." over a photoreal US bedroom, alarm ringing, he turns away (Tickle machine; Format E over-engineered DIY hack, no destruction; payoff = feather-duster machines)
+- Second-person parent problem "If your kid won't get out of bed for school..." over a sleeping kid + ringing alarm (School-bed reel; Format E: treadmill under the mattress, backpack on the ceiling fan, toaster to the mouth; twist = it's Saturday)
 - Step-by-step "directions" hook ("Want to visit this town in Minnesota? Easy. First... leave the United States.") (Northwest Angle)
 - Shock-first cold open: 1 s real 3D physical event, then the line ("One step... and the ground disappeared beneath him.") (Centralia 3D reel; shock = ground gives way / sinkhole)
 - Assumption-breaker over the shock: a brown liquid wave fills a 1919 street, then "That brown wave? Yeah... it's not water." (Great Molasses Flood 3D reel; shock = liquid wave / flood surge)

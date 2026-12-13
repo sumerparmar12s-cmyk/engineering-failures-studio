@@ -203,6 +203,7 @@ for o in kms:
     if n.endswith('.short04'):
         o.hide_render = True; o.hide_viewport = True                         # opaque hair cards looked like flaps; strands only
 hx.strand_hair(kbody, length=0.055, melanin=0.5, redness=0.45, comb=(0.1, 0.55, 0.05), count=16000, children=18, hairline=0.075, back_drop=0.15)
+hx.scalp_tint(kbody, 'hair_scalp', (0.07, 0.04, 0.02))
 kid.rotation_mode = 'XYZ'; kid.parent = MAT
 KLOC = Vector((-0.05, MLEN / 2 - 1.2, MTH + 0.17)); KROT = Euler((math.radians(-90), math.radians(90), 0), 'XYZ')
 kid.location = KLOC; kid.rotation_euler = KROT
@@ -587,8 +588,8 @@ lib.house('NH4', EX + 9.0, -30.5, 9.0, 7.0, 5.4, lib.pbr('sid3', 'weathered_plan
 # school bus stop sign + taped note, hydrant, curbside mailbox
 STOP = Vector((EX - 1.0, -7.45, 0.0))
 cyl('sign_post', 0.025, 2.4, STOP + Vector((0, 0, 1.2)), mat=ALU, v=12)
-card('bus_sign', f'{R}/assets/bus_sign.jpg', 0.45, 0.6, STOP + Vector((0, -0.03, 2.05)), (math.radians(90), 0, 0), rough=0.35)
-lib.box('bus_sign_back', STOP.x - 0.225, STOP.x + 0.225, STOP.y - 0.028, STOP.y - 0.02, 1.75, 2.35, ALU)
+card('bus_sign', f'{R}/assets/bus_sign.jpg', 0.45, 0.6, STOP + Vector((0.03, 0, 2.05)), (math.radians(90), 0, math.radians(90)), rough=0.35)   # faces along the sidewalk, like a real stop sign
+lib.box('bus_sign_back', STOP.x + 0.02, STOP.x + 0.028, STOP.y - 0.225, STOP.y + 0.225, 1.75, 2.35, ALU)
 note = card('note', f'{R}/assets/note.jpg', 0.28, 0.21, STOP + Vector((0, -0.04, 1.32)), (math.radians(88), math.radians(4), 0), rough=0.7)
 for dx in (-0.12, 0.12):
     card('tape', f'{R}/assets/note.jpg', 0.07, 0.025, STOP + Vector((dx, -0.045, 1.42)), (math.radians(88), 0, math.radians(20 * dx / 0.12)), rough=0.3).data.materials[0] = lib.flat('tapem', (0.9, 0.88, 0.8), 0.3)
@@ -691,9 +692,9 @@ shot('s7', 14.1, 15.0, [(14.1, (0.7, 1.98, 1.05), MOUTH + Vector((0.12, 0, 0.04)
 shot('s8', 15.0, 16.4, [(15.0, (BX + 0.9, 2.0, 1.7), (BX, -1.0, 0.45)), (16.4, (BX + 0.7, 1.6, 1.55), (BX, -3.5, 0.6))], 18, 5.6)
 shot('s9', 16.4, 18.1, [(16.4, (EX + 6.5, -13.5, 2.6), (EX - 0.2, -3.0, 0.9)), (18.1, (EX + 6.2, -13.2, 2.4), (EX, -4.5, 0.6))], 20, 8.0)
 HEAD_EXT = STOP_POS + HEAD_LOCAL + Vector((0, 0, 0.02))
-shot('s10', 18.1, 20.4, [(18.1, HEAD_EXT + Vector((1.45, 0.35, 0.55)), HEAD_EXT + Vector((-0.6, -0.05, 0.25))), (20.4, HEAD_EXT + Vector((1.2, 0.3, 0.5)), HEAD_EXT + Vector((-0.6, -0.05, 0.25)))], 26, 4.0)
+shot('s10', 18.1, 20.4, [(18.1, HEAD_EXT + Vector((1.6, 0.4, 0.68)), HEAD_EXT + Vector((-0.6, -0.05, 0.42))), (20.4, HEAD_EXT + Vector((1.35, 0.35, 0.62)), HEAD_EXT + Vector((-0.6, -0.05, 0.42)))], 26, 4.0)
 NOTE_W = STOP + Vector((0, -0.05, 1.32))
-shot('s11', 20.4, 22.0, [(20.4, HEAD_EXT + Vector((1.2, 0.3, 0.5)), HEAD_EXT + Vector((-0.6, -0.05, 0.25))), (21.1, NOTE_W + Vector((0.6, -1.45, -0.1)), NOTE_W + Vector((0, 0, 0.18))), (22.0, NOTE_W + Vector((0.5, -1.3, -0.08)), NOTE_W + Vector((0, 0, 0.2)))], 28, 4.0)
+shot('s11', 20.4, 22.0, [(20.4, HEAD_EXT + Vector((1.35, 0.35, 0.62)), HEAD_EXT + Vector((-0.6, -0.05, 0.42))), (21.1, NOTE_W + Vector((0.6, -1.45, -0.1)), NOTE_W + Vector((0, 0, 0.18))), (22.0, NOTE_W + Vector((0.5, -1.3, -0.08)), NOTE_W + Vector((0, 0, 0.2)))], 28, 4.0)
 shot('side', 0.0, DUR, [(0.0, (2.6, -2.0, 2.4), (BX, 0.8, 0.5))], 16)
 shot('ext', 0.0, DUR, [(0.0, (EX + 9, -16, 4.0), (EX, -3.5, 1.0))], 18)
 

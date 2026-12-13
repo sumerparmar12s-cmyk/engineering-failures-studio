@@ -185,3 +185,28 @@ def aim(rig, n, d, f=None, roll=0.0):
     if roll: qq = qq @ Quaternion((0, 1, 0), roll)
     b.rotation_mode = 'QUATERNION'; b.rotation_quaternion = qq
     if f is not None: b.keyframe_insert('rotation_quaternion', frame=f)
+
+
+def scalp_tint(body, vg='hair_scalp', rgb=(0.05, 0.03, 0.015), power=0.6):
+    """darken the skin under strand hair (no bald/orange patches where the strands thin out)"""
+    for slot in body.material_slots:
+        m = slot.material
+        if not m or not m.use_nodes: continue
+        grp = next((n for n in m.node_tree.nodes if n.type == 'GROUP'), None)
+        t = grp.node_tree if grp else m.node_tree
+        b = next((n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if not b or t.get('scalp'): continue
+        t['scalp'] = 1
+        at = t.nodes.new('ShaderNodeAttribute'); at.attribute_name = vg
+        pw = t.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = power; pw.use_clamp = True
+        t.links.new(at.outputs['Fac'], pw.inputs[0])
+        mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*rgb, 1)
+        t.links.new(pw.outputs[0], mx.inputs['Factor'])
+        bc = b.inputs['Base Color']
+        if bc.is_linked: t.links.new(bc.links[0].from_socket, mx.inputs['A'])
+        else: mx.inputs['A'].default_value = bc.default_value
+        t.links.new(mx.outputs['Result'], bc)
+        sw = t.nodes.new('ShaderNodeMath'); sw.operation = 'MULTIPLY'; t.links.new(pw.outputs[0], sw.inputs[0]); sw.inputs[1].default_value = -1
+        sa = t.nodes.new('ShaderNodeMath'); sa.operation = 'ADD'; sa.use_clamp = True; t.links.new(sw.outputs[0], sa.inputs[0])
+        sb = b.inputs['Subsurface Weight']; sa.inputs[1].default_value = sb.default_value
+        if not sb.is_linked: t.links.new(sa.outputs[0], sb)
