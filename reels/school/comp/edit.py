@@ -21,7 +21,7 @@ CAP = [(0.00, 1.18, 'If your kid won\'t get out'), (1.18, 2.50, 'of bed for scho
        (10.50, 11.80, 'Point it at the front door...'), (11.92, 12.85, '...and press start.'),
        (18.00, 18.98, "Now he's first"), (18.98, 19.95, 'at the bus stop...'), (20.05, 21.90, '...even on Saturday.')]
 CAP_Y = 1600
-LIFT = {}   # (gamma, gain) per shot, filled after the luma QC
+LIFT = {'s4': (0.82, 1.04)}   # (gamma, gain) per shot: s4 failed the luma QC (0.375 mean, 9 % dark)
 
 
 def caption(img, t):
