@@ -15,17 +15,23 @@ def _mat_fire():
         if n.type != 'OUTPUT_MATERIAL': N.remove(n)
     out = next(n for n in N if n.type == 'OUTPUT_MATERIAL')
     pv = N.new('ShaderNodeVolumePrincipled'); L.new(pv.outputs[0], out.inputs['Volume'])
-    pv.inputs['Color'].default_value = (0.06, 0.055, 0.05, 1); pv.inputs['Absorption Color'].default_value = (0.02, 0.02, 0.02, 1)
+    pv.inputs['Color'].default_value = (0.025, 0.023, 0.022, 1); pv.inputs['Absorption Color'].default_value = (0.02, 0.02, 0.02, 1)
     ad = N.new('ShaderNodeAttribute'); ad.attribute_name = 'density'
-    md = N.new('ShaderNodeMath'); md.operation = 'MULTIPLY'; md.inputs[1].default_value = 6.0
+    md = N.new('ShaderNodeMath'); md.operation = 'MULTIPLY'; md.inputs[1].default_value = float(os.environ.get('SMOKE_K', 20.0))
     L.new(ad.outputs['Fac'], md.inputs[0]); L.new(md.outputs[0], pv.inputs['Density'])
     af = N.new('ShaderNodeAttribute'); af.attribute_name = 'flame'
     cr = N.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements
-    e[0].position = 0.0; e[0].color = (0, 0, 0, 1); e[1].position = 1.0; e[1].color = (1.0, 0.85, 0.45, 1)
-    el = e.new(0.25); el.color = (0.9, 0.18, 0.02, 1); el2 = e.new(0.55); el2.color = (1.0, 0.5, 0.08, 1)
+    e[0].position = 0.0; e[0].color = (0, 0, 0, 1); e[1].position = 1.0; e[1].color = (1.0, 0.42, 0.05, 1)
+    el = e.new(0.25); el.color = (0.55, 0.04, 0.0, 1); el2 = e.new(0.6); el2.color = (1.0, 0.18, 0.0, 1)
     L.new(af.outputs['Fac'], cr.inputs[0]); L.new(cr.outputs[0], pv.inputs['Emission Color'])
-    ms = N.new('ShaderNodeMath'); ms.operation = 'MULTIPLY'; ms.inputs[1].default_value = 14.0
-    L.new(af.outputs['Fac'], ms.inputs[0]); L.new(ms.outputs[0], pv.inputs['Emission Strength'])
+    ms = N.new('ShaderNodeMath'); ms.operation = 'MULTIPLY'; ms.inputs[1].default_value = float(os.environ.get('FLAME_K', 60.0))
+    pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = float(os.environ.get('FLAME_P', 4.0))
+    L.new(af.outputs['Fac'], pw.inputs[0]); L.new(pw.outputs[0], ms.inputs[0])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.2; nz.inputs['Detail'].default_value = 8; nz.inputs['Roughness'].default_value = 0.65
+    nr = N.new('ShaderNodeMapRange'); nr.inputs['From Min'].default_value = 0.3; nr.inputs['From Max'].default_value = 0.7
+    nr.inputs['To Min'].default_value = 0.15; nr.inputs['To Max'].default_value = 1.6; L.new(nz.outputs['Fac'], nr.inputs['Value'])
+    m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L.new(ms.outputs[0], m2.inputs[0]); L.new(nr.outputs[0], m2.inputs[1])
+    L.new(m2.outputs[0], pv.inputs['Emission Strength'])
     return m
 
 
@@ -166,7 +172,7 @@ def boom(sc, E, grill, truck, N, FPS, cache=None, res=110, append=None):
         grill.rotation_euler = (r0.x, r0.y - rx, r0.z); grill.location = (l0.x + dx, l0.y, l0.z)
         grill.keyframe_insert('rotation_euler', frame=f); grill.keyframe_insert('location', frame=f)
     fire_light(sc, (gx + 1.0, gy - 1.5, 1.6), [(0, 150), (IGN - 1, 150), (IGN + 3, 1500), (BLAST - 2, 900)])
-    fire_light(sc, (tx - 1.5, ty - 2.0, 2.0), [(0, 0), (BLAST - 1, 0), (BLAST + 2, 9000), (BLAST + 12, 4000), (N + 40, 1500)])
+    fire_light(sc, (tx - 1.5, ty - 2.0, 2.0), [(0, 0), (BLAST - 1, 0), (BLAST + 2, 3500), (BLAST + 12, 2200), (N + 40, 1500)])
     # fluid: 1) burner flames always on 2) gasoline whoosh at the grill 3) truck blast 4) burning wreck
     domain_mod(dom, res, cache)
     _flow(burner, 'FIRE', fuel=0.6, temp=1.5, surf=0.05)
@@ -183,6 +189,9 @@ def bake(sc, dom):
     ds = dom.modifiers['fluid'].domain_settings
     ds.cache_frame_start = sc.frame_start; ds.cache_frame_end = sc.frame_end
     os.makedirs(ds.cache_directory, exist_ok=True)
+    if os.environ.get('FIRE_REUSE'):
+        import shutil; shutil.copytree(ds.cache_directory.rstrip('/') + '_keep', ds.cache_directory, dirs_exist_ok=True)
+        print('FLUID REUSE', ds.cache_directory); return
     with bpy.context.temp_override(scene=sc, object=dom, active_object=dom, selected_objects=[dom]):
         bpy.ops.fluid.bake_all()
     print('FLUID BAKED', ds.cache_directory)
