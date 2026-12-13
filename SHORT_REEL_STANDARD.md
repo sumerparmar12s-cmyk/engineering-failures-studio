@@ -82,3 +82,7 @@ When the user asks for the funny / अटपटी type: follow STYLE_LIBRARY.md
 - CHANNEL WATERMARK IN THE WORLD: put the channel name **FactSphere** inside the 3D scene in every video, as a natural object
   (barn sign, T-shirt print, mug, crate stencil, truck door, shop sign, label), visible in at least 2 shots, readable but natural.
   This protects the video from re-uploads. Keep it in the scene, not as a flat overlay.
+
+### TEXT RULE (user, Dec 13 2026) — overrides older caption/HUD rules
+- Only ONE caption line at the bottom (the spoken words), small size, plain WHITE text with a thin BLACK outline.
+- No yellow/coloured words, no pills, no HUD counters, no tags/labels, no pop words (BURRP/CLINK), no titles on screen.
