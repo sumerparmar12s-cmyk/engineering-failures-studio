@@ -1,0 +1,26 @@
+[
+ {
+  "id": "L1",
+  "text": "If an elephant drank a gallon of coffee, would its trunk spray espresso?",
+  "start": 0.15,
+  "end": 3.592
+ },
+ {
+  "id": "L2",
+  "text": "Truth is, a trunk is a vacuum and a fire hose in one. It sucks up about two gallons at a time.",
+  "start": 3.942,
+  "end": 9.144
+ },
+ {
+  "id": "L3",
+  "text": "And whatever goes into that trunk... comes right back out.",
+  "start": 9.444,
+  "end": 12.112
+ },
+ {
+  "id": "L4",
+  "text": "So... what if it drank gasoline?",
+  "start": 12.462,
+  "end": 14.07
+ }
+]

@@ -1,0 +1,233 @@
+"""Blender (Cycles) script: builds simple, clean 3D models from primitives and renders transparent sprite loops.
+usage: blender -b --python assets3d.py -- NAME   (NAME in ASSETS below, or 'all')
+Self-made models only (no third-party assets): Continental soldiers, congressmen, a Pennsylvania official,
+a horse-drawn carriage, Independence Hall, Nassau Hall, the Capitol (1800 north wing) and a suitcase."""
+import bpy, math, sys, os
+from mathutils import Vector, Euler
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['all']
+ELEV = 40   # camera elevation (deg above horizon) — matches the tilted map camera
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True); MATS.clear()
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 28; sc.cycles.use_denoising = True
+    sc.render.film_transparent = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.75, 0.82, 0.95, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.55
+    bpy.ops.object.light_add(type='SUN', rotation=(math.radians(40), math.radians(-25), math.radians(-35))); s = bpy.context.object; s.data.energy = 3.6; s.data.angle = math.radians(8)
+    bpy.ops.mesh.primitive_plane_add(size=60); p = bpy.context.object; p.is_shadow_catcher = True
+    return sc
+MATS = {}
+def mat(name, col, rough=0.55, metal=0.0, emit=None):
+    if name in MATS: return MATS[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; col = tuple(c ** 2.2 for c in col)
+    b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
+    if emit: b.inputs['Emission Color'].default_value = (*[c ** 2.2 for c in emit], 1); b.inputs['Emission Strength'].default_value = 1.0
+    MATS[name] = m; return m
+def _fin(o, m, parent=None, smooth=True, sub=0):
+    o.data.materials.append(m)
+    if smooth:
+        for p in o.data.polygons: p.use_smooth = True
+    if sub: md = o.modifiers.new('s', 'SUBSURF'); md.levels = sub; md.render_levels = sub
+    if parent: o.parent = parent
+    return o
+def cube(loc, size, m, parent=None, rot=(0, 0, 0), bevel=0.0, sub=0):
+    bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot); o = bpy.context.object; o.scale = (size[0] / 2, size[1] / 2, size[2] / 2)
+    bpy.ops.object.transform_apply(scale=True)
+    if bevel: md = o.modifiers.new('b', 'BEVEL'); md.width = bevel; md.segments = 3
+    return _fin(o, m, parent, smooth=bool(bevel or sub), sub=sub)
+def cyl(loc, r, d, m, parent=None, rot=(0, 0, 0), verts=24, r2=None):
+    if r2 is None: bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=d, location=loc, rotation=rot)
+    else: bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r, radius2=r2, depth=d, location=loc, rotation=rot)
+    return _fin(bpy.context.object, m, parent, smooth=verts > 12)
+def sph(loc, r, m, parent=None, scale=(1, 1, 1)):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=24, ring_count=16); o = bpy.context.object; o.scale = scale
+    return _fin(o, m, parent)
+def prism(x0, x1, yh, z, h, m, parent=None, hip=0.0):
+    me = bpy.data.meshes.new('roof'); v = [(x0, -yh, z), (x1, -yh, z), (x1, yh, z), (x0, yh, z), (x0 + hip, 0, z + h), (x1 - hip, 0, z + h)]
+    f = [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5), (0, 3, 2, 1)]; me.from_pydata(v, [], f); me.update()
+    o = bpy.data.objects.new('roof', me); bpy.context.collection.objects.link(o); o.data.materials.append(m)
+    if parent: o.parent = parent
+    return o
+def empty(loc, parent=None):
+    bpy.ops.object.empty_add(location=loc); e = bpy.context.object
+    if parent: e.parent = parent
+    return e
+def cam(ortho, tz=0.9, ty=0.0, tx=0.0, res=(400, 560), elev=None):
+    sc = bpy.context.scene; sc.render.resolution_x, sc.render.resolution_y = res; d = 30
+    el = math.radians(elev or ELEV); bpy.ops.object.camera_add(location=(tx, ty - d * math.cos(el), tz + d * math.sin(el)), rotation=(math.pi / 2 - el, 0, 0))
+    c = bpy.context.object; c.data.type = 'ORTHO'; c.data.ortho_scale = ortho; sc.camera = c
+def key(obj, frame, rot=None, loc=None):
+    if rot is not None: obj.rotation_euler = rot; obj.keyframe_insert('rotation_euler', frame=frame)
+    if loc is not None: obj.location = loc; obj.keyframe_insert('location', frame=frame)
+def linear_all():
+    for a in bpy.data.actions:
+        for fc in a.fcurves:
+            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+def render(name, frames):
+    sc = bpy.context.scene; d = os.path.join(OUT, name); os.makedirs(d, exist_ok=True); sc.frame_start, sc.frame_end = 0, frames - 1
+    sc.render.filepath = d + '/'; bpy.ops.render.render(animation=True)
+# ---------------- people ----------------
+SKIN = (0.93, 0.72, 0.58)
+def person(kind):
+    """returns dict of pivots. Built facing +X. kind: soldier | congress | official"""
+    root = empty((0, 0, 0)); body = empty((0, 0, 0.95), root)
+    if kind == 'soldier': coat, trim, legc, hat = (0.07, 0.13, 0.35), (0.85, 0.72, 0.5), (0.9, 0.86, 0.75), (0.05, 0.05, 0.06)
+    elif kind == 'congress': coat, trim, legc, hat = (0.12, 0.09, 0.07), (0.9, 0.9, 0.88), (0.15, 0.12, 0.1), None
+    else: coat, trim, legc, hat = (0.25, 0.12, 0.1), (0.95, 0.95, 0.92), (0.2, 0.15, 0.12), None
+    Mc, Mt, Ml, Ms, Msh = mat(kind + 'coat', coat), mat(kind + 'trim', trim), mat(kind + 'leg', legc), mat('skin', SKIN, 0.6), mat('shoe', (0.03, 0.03, 0.03), 0.3)
+    cube((0, 0, 0.3), (0.26, 0.38, 0.62), Mc, body, bevel=0.08, sub=1)                       # torso
+    cube((-0.05, 0, -0.05), (0.2, 0.4, 0.4), Mc, body, bevel=0.05)                            # coat skirt
+    cube((0.12, 0, 0.32), (0.04, 0.16, 0.5), Mt, body, bevel=0.015)                           # waistcoat / facings
+    for y in (-0.06, 0.06): sph((0.145, y, 0.42), 0.018, mat('btn', (0.85, 0.75, 0.3), 0.3, 0.8), body)
+    neck = empty((0, 0, 0.62), body); head = empty((0, 0, 0.1), neck)
+    sph((0, 0, 0.08), 0.135, Ms, head, (1, 0.95, 1.08))
+    sph((0.12, 0, 0.06), 0.03, Ms, head)                                                      # nose
+    for y in (-0.05, 0.05): sph((0.115, y, 0.11), 0.018, mat('eye', (0.02, 0.02, 0.02), 0.2), head)
+    if hat:
+        cyl((0, 0, 0.2), 0.24, 0.05, mat('hat', hat, 0.5), head, verts=3, rot=(0, 0, math.radians(60)))
+        cyl((0, 0, 0.26), 0.13, 0.1, mat('hat', hat, 0.5), head, r2=0.11)
+        sph((0.0, 0, 0.18), 0.12, mat('hair', (0.25, 0.18, 0.12), 0.7), head, (1, 1, 0.5))
+    else:
+        sph((-0.03, 0, 0.12), 0.15, mat('wig', (0.93, 0.93, 0.92), 0.8), head, (1.0, 1.05, 0.9))
+        for y in (-0.13, 0.13): cyl((-0.02, y, 0.04), 0.035, 0.12, mat('wig', (0.93, 0.93, 0.92)), head, rot=(math.pi / 2, 0, 0))
+    P = {'root': root, 'body': body, 'neck': neck, 'head': head}
+    for side, y in (('L', 0.1), ('R', -0.1)):
+        hip = empty((0, y, 0.0), body); cyl((0, 0, -0.22), 0.075, 0.44, Ml, hip)
+        knee = empty((0, 0, -0.44), hip); cyl((0, 0, -0.22), 0.06, 0.44, mat('stock', (0.95, 0.95, 0.93)), knee)
+        cube((0.05, 0, -0.47), (0.24, 0.1, 0.07), Msh, knee, bevel=0.03)
+        sh = empty((0, y * 2.3, 0.55), body); cyl((0, 0, -0.15), 0.06, 0.3, Mc, sh)
+        el = empty((0, 0, -0.3), sh); cyl((0, 0, -0.13), 0.05, 0.26, Mc, el); sph((0, 0, -0.29), 0.055, Ms, el); cyl((0, 0, -0.24), 0.058, 0.04, Mt, el)
+        P['hip' + side], P['knee' + side], P['sh' + side], P['el' + side] = hip, knee, sh, el
+    return P
+SIGN_YAW = [0]
+def sign(P, text='PAY US'):
+    """protest sign held up with both hands"""
+    g = empty((0.05, 0, 0.95), P['body'])
+    cyl((0, 0, 0.05), 0.025, 1.3, mat('pole', (0.45, 0.3, 0.15)), g)
+    g.rotation_euler = (0, 0, math.radians(SIGN_YAW[0]))
+    cube((0, 0, 0.78), (0.7, 0.04, 0.42), mat('board', (0.97, 0.95, 0.88), 0.7), g, bevel=0.01)
+    bpy.ops.object.text_add(location=(0, -0.025, 0.78), rotation=(math.pi / 2, 0, 0)); t = bpy.context.object
+    t.data.body = text; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.size = 0.17; t.data.extrude = 0.006; t.parent = g
+    t.data.materials.append(mat('ink', (0.6, 0.05, 0.05), 0.5)); return g
+def walk(P, n, amp=1.0, arms=True, run=False):
+    for f in range(n + 1):
+        ph = 2 * math.pi * f / n; s = math.sin(ph); A = math.radians(28 if not run else 42) * amp
+        key(P['hipL'], f, (0, A * s, 0)); key(P['hipR'], f, (0, -A * s, 0))
+        key(P['kneeL'], f, (0, -max(0, math.cos(ph)) * A * 1.4 if True else 0, 0)); key(P['kneeR'], f, (0, -max(0, -math.cos(ph)) * A * 1.4, 0))
+        key(P['body'], f, (0, math.radians(8 if run else 3), 0), (0, 0, 0.95 + abs(math.cos(ph)) * (0.05 if run else 0.03)))
+        if arms:
+            key(P['shL'], f, (0, -A * s * 0.9, 0)); key(P['shR'], f, (0, A * s * 0.9, 0))
+            key(P['elL'], f, (0, -math.radians(25 if not run else 70), 0)); key(P['elR'], f, (0, -math.radians(25 if not run else 70), 0))
+        key(P['head'], f, (0, 0, math.sin(ph) * 0.05))
+def hold_sign(P, n, pump=False):
+    for f in range(n + 1):
+        ph = 2 * math.pi * f / n; up = (math.sin(ph * (2 if pump else 1)) * 0.5 + 0.5) if pump else 0.3
+        key(P['shL'], f, (math.radians(-10), -math.radians(150 + 15 * up), 0)); key(P['shR'], f, (math.radians(10), -math.radians(150 + 15 * up), 0))
+        key(P['elL'], f, (0, -math.radians(25), 0)); key(P['elR'], f, (0, -math.radians(25), 0))
+def face_cam(P, yaw):   # yaw: 0 = moving right; positive turns toward camera
+    P['root'].rotation_euler = (0, 0, -math.radians(yaw))
+def build(name):
+    sc = reset()
+    if name in ('soldier_sign', 'soldier_walk', 'soldier_protest'):
+        P = person('soldier'); face_cam(P, 30 if name != 'soldier_protest' else 70); n = 20
+        if name != 'soldier_walk':
+            SIGN_YAW[0] = 30 if name != 'soldier_protest' else 70; sign(P, 'PAY US!'); hold_sign(P, n, pump=name == 'soldier_protest')
+            walk(P, n, arms=False, amp=1.0 if name == 'soldier_sign' else 0.0)
+        else: walk(P, n)
+        if name == 'soldier_protest':
+            for f in range(n + 1): key(P['body'], f, (0, 0, 0), (0, 0, 0.95 + 0.04 * abs(math.sin(2 * math.pi * f / n))))
+        linear_all(); cam(3.0, tz=1.15, res=(360, 480)); render(name, n)
+    elif name == 'congress_run':
+        P = person('congress'); face_cam(P, 30); n = 14
+        cube((0.0, 0.32, -0.25), (0.3, 0.06, 0.22), mat('case', (0.42, 0.22, 0.1), 0.5), P['elL'], bevel=0.02)   # little case in hand
+        walk(P, n, run=True); linear_all(); cam(3.0, tz=1.05, res=(360, 480)); render(name, n)
+    elif name == 'official_no':
+        P = person('official'); face_cam(P, 90); n = 24
+        for f in range(n + 1):
+            ph = 2 * math.pi * f / n; key(P['head'], f, (0, 0, math.sin(ph * 2) * math.radians(28)))
+            key(P['shL'], f, (math.radians(-35), -math.radians(55), 0)); key(P['shR'], f, (math.radians(35), -math.radians(55), 0))
+            key(P['elL'], f, (0, -math.radians(95), math.radians(40))); key(P['elR'], f, (0, -math.radians(95), -math.radians(40)))
+        linear_all(); cam(2.6, tz=1.1, res=(360, 480)); render(name, n)
+    elif name == 'carriage':
+        root = empty((0, 0, 0)); root.rotation_euler = (0, 0, math.radians(-20)); n = 12
+        Mb, Mw, Mg = mat('cbody', (0.06, 0.2, 0.12), 0.35), mat('wood', (0.35, 0.2, 0.08), 0.6), mat('gold', (0.85, 0.68, 0.25), 0.3, 0.8)
+        car = empty((0, 0, 0), root)
+        cube((0, 0, 1.25), (1.7, 1.15, 1.0), Mb, car, bevel=0.1)
+        cube((0, 0, 1.82), (1.85, 1.25, 0.12), mat('roof', (0.05, 0.05, 0.05)), car, bevel=0.04)
+        for x in (-0.4, 0.4): cube((x, -0.58, 1.38), (0.45, 0.02, 0.38), mat('glass', (0.12, 0.16, 0.2), 0.1), car)
+        cube((0, -0.585, 1.0), (1.4, 0.02, 0.05), Mg, car)
+        cube((1.1, 0, 1.15), (0.5, 0.9, 0.12), Mw, car)
+        for x, r in ((-0.6, 0.55), (0.65, 0.42)):
+            for y in (-0.65, 0.65):
+                w = empty((x, y, r), car); cyl((0, 0, 0), r, 0.07, Mw, w, rot=(math.pi / 2, 0, 0), verts=32); cyl((0, 0, 0), r * 0.82, 0.08, mat('tire_in', (0.2, 0.12, 0.05)), w, rot=(math.pi / 2, 0, 0), verts=32)
+                for k in range(6): cube((0, 0, 0), (r * 1.6, 0.06, 0.04), Mw, w, rot=(0, k * math.pi / 6, 0))
+                cyl((0, 0, 0), 0.08, 0.14, Mg, w, rot=(math.pi / 2, 0, 0))
+                for f in range(n + 1): key(w, f, (0, f / n * 2 * math.pi * (0.55 / r) * 1.0, 0))
+        cube((1.9, 0, 0.75), (1.6, 0.06, 0.06), Mw, car)   # shaft
+        for hi, hy in enumerate((-0.38, 0.38)):
+            H = horse(root, (3.0, hy, 0), n, phase=hi * 0.15)
+        linear_all(); cam(7.2, tz=1.1, tx=1.2, res=(900, 560)); render(name, n)
+    elif name in ('indep_hall', 'nassau_hall', 'capitol', 'suitcase'):
+        globals()['b_' + name](); render(name, 1)
+def horse(parent, loc, n, phase=0.0):
+    Mh, Md = mat('horse', (0.45, 0.26, 0.13), 0.5), mat('mane', (0.08, 0.05, 0.03), 0.7)
+    r = empty(loc, parent); body = empty((0, 0, 1.25), r)
+    sph((0, 0, 0), 0.35, Mh, body, (2.1, 0.95, 1.0))
+    nk = empty((0.62, 0, 0.18), body); cyl((0.12, 0, 0.22), 0.16, 0.6, Mh, nk, rot=(0, math.radians(40), 0)); cube((0.1, 0, 0.42), (0.35, 0.06, 0.12), Md, nk, rot=(0, math.radians(40), 0))
+    hd = empty((0.36, 0, 0.5), nk); sph((0.14, 0, -0.04), 0.14, Mh, hd, (1.9, 0.85, 1.0))
+    for y in (-0.06, 0.06): cyl((-0.02, y, 0.12), 0.035, 0.12, Mh, hd, r2=0.005); sph((0.12, y * 1.25, 0.03), 0.025, mat('eye', (0.02, 0.02, 0.02)), hd)
+    cyl((-0.75, 0, 0.0), 0.07, 0.6, Md, body, rot=(0, math.radians(-30), 0))
+    legs = []
+    for lx, ly, off in ((0.5, 0.17, 0.0), (0.5, -0.17, 0.1), (-0.5, 0.17, 0.5), (-0.5, -0.17, 0.6)):
+        up = empty((lx, ly, -0.15), body); cyl((0, 0, -0.27), 0.08, 0.55, Mh, up)
+        lo = empty((0, 0, -0.55), up); cyl((0, 0, -0.22), 0.05, 0.45, Mh, lo); cyl((0, 0, -0.47), 0.065, 0.08, Md, lo)
+        legs.append((up, lo, off))
+    for f in range(n + 1):
+        ph = 2 * math.pi * (f / n + phase)
+        for up, lo, off in legs:
+            a = ph + off * 2 * math.pi; key(up, f, (0, math.sin(a) * math.radians(38), 0)); key(lo, f, (0, -max(0, math.cos(a)) * math.radians(60), 0))
+        key(body, f, (0, math.sin(ph * 2) * math.radians(4), 0), (0, 0, 1.25 + 0.08 * abs(math.sin(ph))))
+        key(nk, f, (0, math.sin(ph * 2) * math.radians(6), 0))
+    return r
+def windows(m_glass, m_frame, x0, x1, zrows, y, nx, w=0.22, h=0.36, parent=None):
+    for z in zrows:
+        for i in range(nx):
+            x = x0 + (x1 - x0) * (i + 0.5) / nx; cube((x, y - 0.01, z), (w + 0.07, 0.04, h + 0.07), m_frame, parent); cube((x, y - 0.03, z), (w, 0.03, h), m_glass, parent)
+def b_indep_hall():
+    reset(); Mb, Mw, Mg, Mr = mat('brick', (0.55, 0.2, 0.12), 0.8), mat('white', (0.95, 0.94, 0.9), 0.5), mat('glass', (0.12, 0.16, 0.2), 0.1), mat('roofg', (0.22, 0.22, 0.24), 0.7)
+    cube((0, 0, 1.0), (6.0, 2.4, 2.0), Mb); cube((0, 0, 2.05), (6.1, 2.5, 0.1), Mw)
+    prism(-3.05, 3.05, 1.25, 2.1, 0.9, Mr)
+    windows(Mg, Mw, -2.9, 2.9, (0.6, 1.5), -1.2, 9)
+    cube((0, -1.21, 0.45), (0.5, 0.04, 0.85), mat('door', (0.25, 0.12, 0.06)))
+    cube((0, 1.5, 2.0), (1.4, 1.2, 4.0), Mb)                       # tower (behind, as on the real building)
+    cube((0, 1.6, 4.4), (1.2, 1.0, 0.8), Mw); cyl((0, 1.6, 5.2), 0.5, 0.8, Mw, verts=8); cyl((0, 1.6, 5.9), 0.38, 0.6, Mw, verts=8)
+    cyl((0, 1.6, 6.6), 0.32, 0.8, Mr, verts=8, r2=0.02); cyl((0, 0.88, 4.4), 0.26, 0.05, mat('clock', (0.98, 0.97, 0.9), 0.4), rot=(math.pi / 2, 0, 0), verts=32); cyl((0, 0.86, 4.4), 0.2, 0.04, mat('clockf', (0.1, 0.1, 0.1), 0.4), rot=(math.pi / 2, 0, 0), verts=32)
+    for x in (-2.6, 2.6): cube((x, 0, 3.0), (0.35, 0.35, 0.9), Mb)
+    cam(9.5, tz=2.6, res=(900, 820), elev=42)
+def b_nassau_hall():
+    reset(); Ms, Mw, Mg, Mr = mat('stone', (0.62, 0.52, 0.38), 0.85), mat('white', (0.95, 0.94, 0.9), 0.5), mat('glass', (0.12, 0.16, 0.2), 0.1), mat('roofg', (0.22, 0.22, 0.24), 0.7)
+    cube((0, 0, 1.4), (7.0, 2.2, 2.8), Ms); cube((0, -1.25, 1.4), (1.6, 0.3, 2.8), Ms)
+    prism(-3.55, 3.55, 1.15, 2.8, 0.8, Mr, hip=0.6)
+    windows(Mg, Mw, -3.4, -0.9, (0.6, 1.4, 2.2), -1.1, 4); windows(Mg, Mw, 0.9, 3.4, (0.6, 1.4, 2.2), -1.1, 4)
+    cube((0, -1.41, 0.45), (0.55, 0.04, 0.85), mat('door', (0.25, 0.12, 0.06)))
+    cyl((0, 0, 3.7), 0.45, 0.6, Mw, verts=8); cyl((0, 0, 4.2), 0.47, 0.4, Mr, verts=8, r2=0.05)
+    cam(9.5, tz=2.0, res=(900, 720), elev=42)
+def b_capitol():
+    reset(); Ms, Mg = mat('sand', (0.93, 0.9, 0.82), 0.6), mat('glass', (0.12, 0.16, 0.2), 0.1)
+    cube((0, 0, 1.2), (6.0, 2.6, 2.4), Ms); cube((0, 0, 2.5), (6.2, 2.8, 0.2), Ms)
+    for i in range(8): cyl((-1.4 + i * 0.4, -1.55, 1.1), 0.12, 2.2, Ms, verts=16)
+    cube((0, -1.55, 2.35), (3.4, 0.5, 0.3), Ms)
+    pd = prism(-1.75, 1.75, 0.3, 2.5, 0.5, Ms); pd.location = (0, -1.55, 0)
+    windows(Mg, Ms, -2.9, -1.7, (0.7, 1.6), -1.3, 2); windows(Mg, Ms, 1.7, 2.9, (0.7, 1.6), -1.3, 2)
+    sph((0, 0.2, 2.6), 1.0, mat('dome', (0.85, 0.84, 0.8), 0.5), scale=(1, 1, 0.55))
+    cam(8.5, tz=1.8, res=(900, 700), elev=38)
+def b_suitcase():
+    reset(); Mc, Mb = mat('leather', (0.45, 0.24, 0.1), 0.45), mat('strap', (0.2, 0.1, 0.04), 0.5)
+    root = empty((0, 0, 0)); root.rotation_euler = (0, 0, math.radians(-25))
+    cube((0, 0, 0.45), (1.2, 0.4, 0.85), Mc, root, bevel=0.07)
+    for x in (-0.3, 0.3): cube((x, 0, 0.45), (0.1, 0.43, 0.88), Mb, root, bevel=0.02)
+    bpy.ops.mesh.primitive_torus_add(location=(0, 0, 0.95), major_radius=0.15, minor_radius=0.03, rotation=(math.pi / 2, 0, 0)); _fin(bpy.context.object, Mb, root)
+    cube((0.0, -0.21, 0.55), (0.45, 0.02, 0.28), mat('label', (0.95, 0.9, 0.7), 0.7), root)
+    cam(2.0, tz=0.5, res=(420, 400), elev=35)
+ASSETS = ['soldier_sign', 'soldier_walk', 'soldier_protest', 'congress_run', 'official_no', 'carriage', 'indep_hall', 'nassau_hall', 'capitol', 'suitcase']
+for nm in (ASSETS if argv[0] == 'all' else argv): build(nm); print('ASSET_DONE', nm)

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "L1",
+  "text": "Thirty-seven seconds after its engines lit, this rocket blew up. The killer? One number.",
+  "start": 0.15,
+  "end": 4.585
+ },
+ {
+  "id": "L2",
+  "text": "Rewind. Its very first flight.",
+  "start": 4.835,
+  "end": 6.244
+ },
+ {
+  "id": "L3",
+  "text": "Its computer stored a speed in a box too small. The number didn't fit.",
+  "start": 6.364,
+  "end": 9.903
+ },
+ {
+  "id": "L4",
+  "text": "You'd think the backup would save it. Nope. Same code.",
+  "start": 10.103,
+  "end": 12.727
+ },
+ {
+  "id": "L5",
+  "text": "It swerved... and tore apart.",
+  "start": 12.927,
+  "end": 14.289
+ },
+ {
+  "id": "L6",
+  "text": "And that number? It wasn't even needed after liftoff.",
+  "start": 14.539,
+  "end": 17.071
+ }
+]

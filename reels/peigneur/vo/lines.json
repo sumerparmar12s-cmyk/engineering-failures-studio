@@ -1,0 +1,38 @@
+[
+ {
+  "id": "L1",
+  "text": "Watch this lake. In three hours, it's gone.",
+  "start": 0.15,
+  "end": 2.591
+ },
+ {
+  "id": "L2",
+  "text": "Nineteen eighty, Louisiana. An oil crew drilled one small hole... into a salt mine below.",
+  "start": 2.891,
+  "end": 8.572
+ },
+ {
+  "id": "L3",
+  "text": "The water rushed in, and the hole became a giant drain.",
+  "start": 8.722,
+  "end": 11.826
+ },
+ {
+  "id": "L4",
+  "text": "You'd think the miners drowned. Nope. They all got out.",
+  "start": 12.026,
+  "end": 14.994
+ },
+ {
+  "id": "L5",
+  "text": "But the rig and eleven barges went down.",
+  "start": 15.194,
+  "end": 17.57
+ },
+ {
+  "id": "L6",
+  "text": "Two days later... nine barges popped back up. Like corks.",
+  "start": 17.87,
+  "end": 21.46
+ }
+]
